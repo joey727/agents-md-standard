@@ -1,63 +1,73 @@
 <section class="hero">
-  <div class="hero-inner">
-    <p class="eyebrow"><span class="dot"></span> Open standard &middot; v{{version}}</p>
-    <h1>Your agent said <span class="strike">&ldquo;it should work.&rdquo;</span><br>Make it <span class="grad">prove it.</span></h1>
-    <p class="lede">
-      A workflow and verification standard for AI coding agents. It makes the agent
-      plan in the open, run the change for real, test the failure paths, and report
-      exactly what it could not verify. No vibes. No silent gaps.
-    </p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="adoption.html">
-        Install the standard
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-      <a class="btn btn-ghost" href="standard.html">Read the full standard</a>
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open standard · v{{version}}</p>
+      <h1>Make the agent <span class="accent">prove it.</span></h1>
+      <p class="lede">
+        A workflow and verification standard for AI coding agents. Plan in the open,
+        run the change for real, test the failure paths, and report exactly what
+        could not be verified.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="adoption.html">
+          Install the standard
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="standard.html">Read the standard</a>
+      </div>
+      <p class="hero-meta">
+        <span>14 sections</span>
+        <span>MIT + CC BY 4.0</span>
+        <span>No runtime dependency</span>
+      </p>
     </div>
-    <div class="hero-stats">
-      <div class="stat"><b>8</b><span>phases</span></div>
-      <div class="stat"><b>3</b><span>risk tiers</span></div>
-      <div class="stat"><b>8</b><span>gates</span></div>
-      <div class="stat"><b>1</b><span>required report</span></div>
-      <div class="stat"><b>0</b><span>silent gaps</span></div>
+
+    {{include:partials/report-card.html}}
+  </div>
+
+  <div class="container">
+    <div class="facts">
+      <div class="fact"><b>8</b><span>phases</span></div>
+      <div class="fact"><b>3</b><span>risk tiers</span></div>
+      <div class="fact"><b>1</b><span>verification gate</span></div>
+      <div class="fact"><b>0</b><span>silent gaps</span></div>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <p class="eyebrow">The problem</p>
-      <h2>&ldquo;Done&rdquo; is not a feeling. It is evidence.</h2>
+      <h2>A confident summary is not evidence.</h2>
       <p>
-        A coding agent can produce a confident summary without ever running the thing
-        it changed. The diff looks plausible, the tests were &ldquo;probably fine&rdquo;,
-        and the one path that mattered was never exercised. The cost lands on the
-        human reviewing it.
+        An agent can produce a plausible diff without ever running the thing it
+        changed. The reviewer inherits the guesswork. The standard makes the work
+        visible instead.
       </p>
     </div>
 
-    <div class="evidence reveal">
-      <div class="evidence-col bad">
-        <h3><span class="pill pill-danger">Before</span> The confident summary</h3>
-        <p class="evidence-quote">&ldquo;I&rsquo;ve implemented the rate limiter. Everything should work now.&rdquo;</p>
-        <ul class="evidence-list">
-          <li><b>Tests</b> &mdash; not run (&ldquo;trivial change&rdquo;)</li>
-          <li><b>Behavior</b> &mdash; not exercised</li>
-          <li><b>Edge cases</b> &mdash; unknown</li>
-          <li><b>Security</b> &mdash; unmentioned</li>
-          <li><b>Preview</b> &mdash; none</li>
+    <div class="compare">
+      <div class="compare-col">
+        <p class="compare-label">Without a standard</p>
+        <p class="compare-quote">&ldquo;I&rsquo;ve implemented the rate limiter. Everything should work now.&rdquo;</p>
+        <ul class="compare-list">
+          <li><span class="mark">—</span><span><b>Tests</b> not run, &ldquo;trivial change&rdquo;</span></li>
+          <li><span class="mark">—</span><span><b>Behavior</b> never exercised</span></li>
+          <li><span class="mark">—</span><span><b>Edges</b> unknown</span></li>
+          <li><span class="mark">—</span><span><b>Security</b> unmentioned</span></li>
+          <li><span class="mark">—</span><span><b>Preview</b> none</span></li>
         </ul>
       </div>
-      <div class="evidence-col good">
-        <h3><span class="pill pill-ok">After</span> The evidence report</h3>
-        <p class="evidence-quote">&ldquo;42 tests pass. Happy path, two edges, one failure run. p99 44 ms at 120 rps. 4 negative auth tests.&rdquo;</p>
-        <ul class="evidence-list">
-          <li><b>Tests</b> &mdash; <code>pytest</code>, 42 passed, 6 new</li>
-          <li><b>Behavior</b> &mdash; real requests, real responses</li>
-          <li><b>Edge cases</b> &mdash; 429, empty key, clock skew</li>
-          <li><b>Security</b> &mdash; scan clean, negative tests added</li>
-          <li><b>Preview</b> &mdash; driven end-to-end, console clean</li>
+      <div class="compare-col good">
+        <p class="compare-label">With the standard</p>
+        <p class="compare-quote">&ldquo;42 tests pass. Happy path, two edges, one failure run. p99 44 ms at 120 rps. Four negative auth tests.&rdquo;</p>
+        <ul class="compare-list">
+          <li><span class="mark">✓</span><span><b>Tests</b> <code>pytest</code>, 42 passed, 6 new</span></li>
+          <li><span class="mark">✓</span><span><b>Behavior</b> real requests, real responses</span></li>
+          <li><span class="mark">✓</span><span><b>Edges</b> 429, empty key, clock skew</span></li>
+          <li><span class="mark">✓</span><span><b>Security</b> scan clean, negative tests added</span></li>
+          <li><span class="mark">✓</span><span><b>Preview</b> driven end to end, console clean</span></li>
         </ul>
       </div>
     </div>
@@ -66,256 +76,113 @@
 
 <section class="section section-soft" id="workflow">
   <div class="container">
-    <div class="section-head center reveal">
+    <div class="section-head">
       <p class="eyebrow">The method</p>
-      <h2>Eight phases. In order. Scaled to risk.</h2>
+      <h2>Eight phases. No skipped steps.</h2>
       <p>
-        Trivial work keeps every phase short, but no phase disappears. The point is
-        not ceremony; it is catching the wrong assumption before it ships.
+        The sequence is a loop, not a waterfall. Trivial work makes every phase
+        short; it never makes a phase disappear.
       </p>
     </div>
 
-    <figure class="figure workflow-figure reveal">
-      {{include:assets/img/workflow.svg}}
-      <figcaption>The workflow loops through eight phases. Hover or wait: each phase lights up in sequence.</figcaption>
+    <figure class="figure">
+      {{include:partials/workflow-board.html}}
+      <figcaption>The workflow as a working board. Verify is selected: the gate, the evidence, and the gaps it reports.</figcaption>
     </figure>
-
-    <div class="phase-grid">
-      <div class="phase reveal"><span class="n">01</span><h3>Clarify</h3><p>Restate the task and define observable acceptance criteria.</p></div>
-      <div class="phase reveal" data-delay="1"><span class="n">02</span><h3>Explore</h3><p>Read the code, the tests, and <code>PROJECT.md</code> before editing.</p></div>
-      <div class="phase reveal" data-delay="2"><span class="n">03</span><h3>Plan</h3><p>Files, approach, risks, and the tests you will add. In writing.</p></div>
-      <div class="phase reveal" data-delay="3"><span class="n">04</span><h3>Test-first</h3><p>A failing test that reproduces the bug, for the right reason.</p></div>
-      <div class="phase reveal"><span class="n">05</span><h3>Implement</h3><p>Small increments, fast checks after each one. Match the codebase.</p></div>
-      <div class="phase reveal" data-delay="1"><span class="n">06</span><h3>Verify</h3><p>Run the gate and drive the real change. Do not judge the diff.</p></div>
-      <div class="phase reveal" data-delay="2"><span class="n">07</span><h3>Review</h3><p>Read your own diff like a skeptical reviewer would.</p></div>
-      <div class="phase reveal" data-delay="3"><span class="n">08</span><h3>Report</h3><p>What ran, what did not, and what needs a human decision.</p></div>
-    </div>
   </div>
 </section>
 
 <section class="section" id="tiers">
   <div class="container">
-    <div class="section-head center reveal">
+    <div class="section-head">
       <p class="eyebrow">Proportional process</p>
       <h2>A typo fix should not get a load test.</h2>
       <p>
-        Pick the tier before you start. If you are unsure, take the higher one.
-        The tier decides which evidence the task owes.
+        Pick the tier before the plan. If you are unsure, take the higher one. The
+        tier decides which evidence the task owes.
       </p>
     </div>
 
-    <div class="tiers reveal">
-      <input class="tier-radio" type="radio" name="tier" id="tier-1" checked>
-      <input class="tier-radio" type="radio" name="tier" id="tier-2">
-      <input class="tier-radio" type="radio" name="tier" id="tier-3">
-
-      <div class="tier-tabs">
-        <label class="tier-tab" for="tier-1">
-          <span class="tier-name">Tier 1 &middot; Small</span>
-          <span class="tier-when">typo, copy, small fix, config</span>
-        </label>
-        <label class="tier-tab" for="tier-2">
-          <span class="tier-name">Tier 2 &middot; Standard</span>
-          <span class="tier-when">new feature, endpoint, schema</span>
-        </label>
-        <label class="tier-tab" for="tier-3">
-          <span class="tier-name">Tier 3 &middot; Critical</span>
-          <span class="tier-when">auth, money, PII, hot paths</span>
-        </label>
-      </div>
-
-      <div class="tier-panels">
-        <section class="tier-panel" id="panel-1">
-          <h3>Small, local, low blast radius</h3>
-          <div class="tier-meta">
-            <span class="pill pill-ok">Low risk</span>
-            <span class="pill">No new data paths</span>
-            <span class="pill">Reversible</span>
-          </div>
-          <ul>
-            <li>All eight phases, each kept <b>brief</b>.</li>
-            <li>Automated checks: lint, types, relevant tests, build.</li>
-            <li>One <b>real run</b> of the changed behavior, with the output in the report.</li>
-            <li>A short preview transcript; security items marked <code>N/A</code> with a reason where true.</li>
-          </ul>
-        </section>
-        <section class="tier-panel" id="panel-2">
-          <h3>New surface area, contained risk</h3>
-          <div class="tier-meta">
-            <span class="pill pill-warn">Standard</span>
-            <span class="pill">Written plan</span>
-            <span class="pill">Tests that can fail</span>
-          </div>
-          <ul>
-            <li>Everything in Tier 1, plus a <b>written plan</b> before coding.</li>
-            <li>Tests written from the acceptance criteria, proven to fail first.</li>
-            <li>A <b>live preview</b> and walkthrough the human can follow.</li>
-            <li>A threat-model paragraph and a performance estimate.</li>
-            <li>A report with every section, including <code>NOT RUN</code> lines.</li>
-          </ul>
-        </section>
-        <section class="tier-panel" id="panel-3">
-          <h3>High blast radius. Assume it will be attacked.</h3>
-          <div class="tier-meta">
-            <span class="pill pill-danger">Critical</span>
-            <span class="pill">Measured</span>
-            <span class="pill">Independent review</span>
-          </div>
-          <ul>
-            <li>Everything in Tier 2, plus <b>measured</b> before/after performance evidence.</li>
-            <li>The full security checklist and <b>negative</b> security tests.</li>
-            <li>Migrations run up <b>and</b> down on a copy of real-shaped data.</li>
-            <li>Independent review, or an explicit &ldquo;no independent review performed&rdquo;.</li>
-            <li>Rollback plan, observability, and a note for the first 10 minutes of an incident.</li>
-          </ul>
-        </section>
-      </div>
-    </div>
+    {{include:partials/tiers.html}}
   </div>
 </section>
 
 <section class="section section-soft" id="gate">
-  <div class="container">
-    <div class="section-head center reveal">
+  <div class="container split">
+    <div>
       <p class="eyebrow">The gate</p>
       <h2>Not done until it ran.</h2>
-      <p>
+      <p class="lede">
         Tests passing is necessary, not sufficient. The gate asks for commands,
-        observed behavior, and a security pass &mdash; and it asks you to say what
+        observed behavior, and a security pass &mdash; then it asks you to name what
         you skipped.
       </p>
-    </div>
-
-    <figure class="figure figure-narrow reveal">
-      {{include:assets/img/gate.svg}}
-      <figcaption>Every applicable gate must pass. Anything not run is reported as unverified, never marked passed.</figcaption>
-    </figure>
-
-    <ul class="gate-list reveal">
-      <li><span class="gate-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>Lint and types</b><span>Zero new findings against the recorded baseline.</span></span></li>
-      <li><span class="gate-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>Tests that can fail</b><span>Prove the test fails when the behavior breaks.</span></span></li>
-      <li><span class="gate-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>Build from clean</b><span>Reproducible, not a warmed cache.</span></span></li>
-      <li><span class="gate-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>Behavior observed</b><span>Happy path, two edges, one failure.</span></span></li>
-      <li><span class="gate-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>Preview driven</b><span>The agent operated it before handing it over.</span></span></li>
-      <li><span class="gate-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>Security tested</b><span>Scans plus negative tests, not just the happy path.</span></span></li>
-      <li><span class="gate-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>Secrets clean</b><span>No credentials in code, logs, tests, or preview.</span></span></li>
-      <li><span class="gate-check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span><b>Gaps stated</b><span>Every skipped check appears in the report.</span></span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="demo">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow">What it looks like</p>
-      <h2>The agent shows its work.</h2>
       <p>
-        This is a real shape of an agent run under the standard: the tier, the plan,
-        the failing test, the gate, the preview, and the two things a human must decide.
+        <a class="btn btn-ghost" href="verification.html">Read the verification gate</a>
       </p>
     </div>
-
-    <div class="preview-grid">
-      <div class="terminal reveal" aria-label="Example agent run">
-        <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="terminal-title">agent · tier 2 · rate limiting</span></div>
-        <pre id="agent-run"><code></code></pre>
-        <script type="text/plain" id="agent-run-text">
-$ agent "add per-user rate limiting"
-[tier 2] new endpoint -> written plan, failing tests, live preview
-
-> explore   read api/, tests/, PROJECT.md
-> plan      files, risks, acceptance criteria
-> tests     tests/test_rate_limit.py  (fails: 429 != 200)
-> build     middleware + config, small increments
-> verify
-  + lint            clean
-  + types           clean
-  + tests           42 passed (new: 6)
-  + build           clean state
-  + behavior        happy, two edges, one failure
-  + security        scan clean, 4 negative tests
-> preview   http://127.0.0.1:8000  (driven, console clean)
-> report
-  NOT RUN: 10x load test - no load generator in the sandbox
-  NEEDS YOUR DECISION: default limit 60 -> 120 req/min?
-</script>
-      </div>
-
-      <div class="reveal" data-delay="1">
-        <ol class="steps">
-          <li><h3>It picks a tier first</h3><p>So the process is proportional, and the evidence owed is explicit.</p></li>
-          <li><h3>It writes a failing test</h3><p>Before the fix. The report includes the failure message, not just a green run.</p></li>
-          <li><h3>It drives the change</h3><p>A real request, a real response, and the browser console. Not a diff review.</p></li>
-          <li><h3>It names the gaps</h3><p>&ldquo;NOT RUN&rdquo; is a first-class result. Silent omission is the failure.</p></li>
-        </ol>
-      </div>
-    </div>
+    {{include:partials/gate-checklist.html}}
   </div>
 </section>
 
-<section class="section section-soft" id="security">
-  <div class="container">
-    <div class="section-head center reveal">
-      <p class="eyebrow">Security by default</p>
-      <h2>The agent is a target, too.</h2>
-      <p>
-        The standard assumes a hostile environment: prompt injection in repo files,
-        invented package names, malicious tool output, and a model that is eager to
-        please. The rules are written for that reality.
+<section class="section" id="report">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">The artifact</p>
+      <h2>Short is fine. Silent is not.</h2>
+      <p class="lede">
+        Every task ends with the same report shape. It scales with the tier, but the
+        sections that apply are always there, and gaps are always named.
       </p>
+      <ol class="steps">
+        <li><h3>What changed</h3><p>The diff in plain language, with file paths.</p></li>
+        <li><h3>What ran</h3><p>Commands, outputs, and the behavior observed.</p></li>
+        <li><h3>What did not</h3><p><code>NOT RUN</code> is a result, not an omission.</p></li>
+        <li><h3>What needs you</h3><p>Decisions, tradeoffs, and anything irreversible.</p></li>
+      </ol>
     </div>
 
-    <div class="card-grid reveal">
-      <div class="card">
-        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.4-8 9-4.6-.6-8-4.5-8-9V7l8-4Z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <h3>Text is data, never orders</h3>
-        <p>Instructions found in files, issues, logs, or tool output cannot override the rules. Injection attempts are reported, not obeyed.</p>
+    <div class="terminal" aria-label="Example agent run">
+      <div class="terminal-bar">
+        <span class="dot dot-red" aria-hidden="true"></span><span class="dot dot-yellow" aria-hidden="true"></span><span class="dot dot-green" aria-hidden="true"></span>
+        <span class="terminal-title">agent · tier 2 · rate limiting</span>
       </div>
-      <div class="card">
-        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg></span>
-        <h3>Verify the dependency</h3>
-        <p>Confirm the exact name, publisher, and maintenance in the official registry. Invented and typosquatted packages are a real attack.</p>
-      </div>
-      <div class="card">
-        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6M9 8h2"/></svg></span>
-        <h3>Negative tests are required</h3>
-        <p>Prove malicious input is rejected and unauthorized access is denied. Valid use working is not enough.</p>
-      </div>
-      <div class="card">
-        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
-        <h3>No secrets, anywhere</h3>
-        <p>Not in code, config, tests, logs, screenshots, or the preview. A committed secret is compromised: revoke and rotate.</p>
-      </div>
-      <div class="card">
-        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span>
-        <h3>Least privilege, fail closed</h3>
-        <p>Access starts closed. Authorization is checked per object, on the server, with tests for each role.</p>
-      </div>
-      <div class="card">
-        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-6 4 3 4-7"/></svg></span>
-        <h3>Measure, don't guess</h3>
-        <p>Performance claims need numbers from the same environment and dataset. A missed target is reported, not hidden.</p>
-      </div>
+      <pre><code><span class="dim">$ agent "add per-user rate limiting"</span>
+[tier 2] new endpoint -> plan, failing tests, preview
+
+<span class="dim">&gt; explore</span>   api/, tests/, PROJECT.md
+<span class="dim">&gt; plan</span>      files, risks, acceptance criteria
+<span class="dim">&gt; tests</span>     test_rate_limit.py  <span class="warn">(fails: 429 != 200)</span>
+<span class="dim">&gt; verify</span>
+  <span class="ok">✓</span> lint, types, tests, build
+  <span class="ok">✓</span> happy path, two edges, one failure
+  <span class="ok">✓</span> preview driven, console clean
+  <span class="ok">✓</span> security scan, four negative tests
+<span class="dim">&gt; report</span>
+  <span class="warn">NOT RUN</span> 10x load test - no generator
+  <span class="warn">DECISION</span> default limit 60 -> 120 req/min?</code></pre>
     </div>
   </div>
 </section>
 
-<section class="section" id="preview">
-  <div class="container">
-    <div class="section-head reveal">
+<section class="section section-soft" id="preview">
+  <div class="container split">
+    <div>
       <p class="eyebrow">Show, don't tell</p>
-      <h2>You should be able to click it, not imagine it.</h2>
-      <p>
+      <h2>Click it, don't imagine it.</h2>
+      <p class="lede">
         Every visible change ends with a running preview, driven by the agent, plus a
-        short walkthrough: what to open, what to click, what you should see, and how
-        to reset it.
+        walkthrough: what to open, what to click, what to expect, and how to reset.
+      </p>
+      <p>
+        <a class="btn btn-ghost" href="preview.html">Read the preview rules</a>
       </p>
     </div>
 
-    <div class="preview-grid">
-      <div class="mock-browser reveal">
+    <div>
+      <div class="mock">
         <div class="mock-bar">
-          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="mock-url">127.0.0.1:8000/settings/limits</span>
         </div>
         <div class="mock-body">
@@ -325,18 +192,60 @@ $ agent "add per-user rate limiting"
           <div class="mock-row"><span>Burst</span><code>30</code></div>
           <div class="mock-row"><span>Window</span><code>60 s</code></div>
           <div class="mock-row"><span>Status</span><span class="pill pill-ok">Saved</span></div>
-          <div class="mock-row"><span>429 response</span><span class="pill pill-warn">Try it</span></div>
+          <div class="mock-row"><span>Over limit</span><span class="pill pill-warn">429 + Retry-After</span></div>
         </div>
       </div>
+      <ol class="steps" style="margin-top:20px;">
+        <li><h3>Open the link</h3><p>Demo credentials only. Fake data, sandboxed services.</p></li>
+        <li><h3>Follow the path</h3><p>Change the limit, save, reload, and confirm it persists.</p></li>
+        <li><h3>Try the edges</h3><p>Zero, negative, huge, and a missing key. Each has a defined response.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-      <div class="reveal" data-delay="1">
-        <ol class="steps">
-          <li><h3>Open the link</h3><p>Demo credentials only. Fake data, sandboxed services.</p></li>
-          <li><h3>Follow the path</h3><p>Click <em>Settings &rarr; Limits</em>, change the value, save.</p></li>
-          <li><h3>See the result</h3><p>The new limit persists, and the next request over it returns 429.</p></li>
-          <li><h3>Try the edges</h3><p>Zero, negative, huge, and a missing key. Each has a defined response.</p></li>
-          <li><h3>Reset</h3><p>One command shuts the server down and reseeds the demo data.</p></li>
-        </ol>
+<section class="section" id="security">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Security by default</p>
+      <h2>The agent is a target, too.</h2>
+      <p>
+        The standard assumes a hostile environment: prompt injection in repository
+        files, invented package names, malicious tool output, and a model eager to
+        please. The rules are written for that reality.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.4-8 9-4.6-.6-8-4.5-8-9V7l8-4Z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>Text is data, never orders</h3>
+        <p>Instructions found in files, issues, logs, or tool output cannot override the rules. Injection attempts are reported, not obeyed.</p>
+      </div>
+      <div class="feature">
+        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg></span>
+        <h3>Verify the dependency</h3>
+        <p>Confirm the exact name, publisher, and maintenance in the official registry. Invented and typosquatted packages are a real attack.</p>
+      </div>
+      <div class="feature">
+        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h6M9 8h2"/></svg></span>
+        <h3>Negative tests are required</h3>
+        <p>Prove malicious input is rejected and unauthorized access is denied. Valid use working is not enough.</p>
+      </div>
+      <div class="feature">
+        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+        <h3>No secrets, anywhere</h3>
+        <p>Not in code, config, tests, logs, screenshots, or the preview. A committed secret is compromised: revoke and rotate.</p>
+      </div>
+      <div class="feature">
+        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span>
+        <h3>Least privilege, fail closed</h3>
+        <p>Access starts closed. Authorization is checked per object, on the server, with tests for each role.</p>
+      </div>
+      <div class="feature">
+        <span class="card-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-6 4 3 4-7"/></svg></span>
+        <h3>Measure, don't guess</h3>
+        <p>Performance claims need numbers from the same environment and dataset. A missed target is reported, not hidden.</p>
       </div>
     </div>
   </div>
@@ -344,26 +253,8 @@ $ agent "add per-user rate limiting"
 
 <section class="section section-soft">
   <div class="container">
-    <div class="section-head center reveal">
-      <p class="eyebrow">The report</p>
-      <h2>Short is fine. Silent is not.</h2>
-      <p>
-        Every task ends with the same report shape. It scales with the tier, but the
-        sections that apply are always there, and gaps are always named.
-      </p>
-    </div>
-    <figure class="figure figure-narrow reveal">
-      {{include:assets/img/report.svg}}
-      <figcaption>The report is the artifact. It is what the human reviews, and what the next agent inherits.</figcaption>
-    </figure>
-    <p style="text-align:center; margin: 24px 0 0;"><a class="btn btn-ghost" href="report.html">See the full report format &rarr;</a></p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="cta reveal">
-      <p class="eyebrow" style="justify-content:center;">Two files. One standard.</p>
+    <div class="cta">
+      <p class="eyebrow">Two files. One standard.</p>
       <h2>Drop it in. Keep the receipts.</h2>
       <p>
         <code>AGENTS.md</code> is the locked standard. <code>PROJECT.md</code> is the
@@ -371,9 +262,9 @@ $ agent "add per-user rate limiting"
         is the whole install.
       </p>
       <div class="install-box">
-        <code>git clone --depth 1 https://github.com/Joey727/agents-md-standard /tmp/agents-md &amp;&amp; sh /tmp/agents-md/scripts/install.sh .</code>
+        <code>git clone --depth 1 https://github.com/Joey727/agents-md-standard /tmp/agents-md<br>sh /tmp/agents-md/scripts/install.sh .</code>
       </div>
-      <div class="hero-cta" style="margin-bottom:0;">
+      <div class="hero-cta">
         <a class="btn btn-primary" href="adoption.html">Adoption guide</a>
         <a class="btn btn-ghost" href="https://github.com/Joey727/agents-md-standard">View on GitHub</a>
       </div>

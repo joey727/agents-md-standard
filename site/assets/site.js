@@ -3,7 +3,6 @@
   "use strict";
 
   var root = document.documentElement;
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Theme ---------- */
   var themeBtn = document.querySelector(".js-theme");
@@ -14,12 +13,15 @@
     if (persist !== false) {
       try { localStorage.setItem("agents-theme", theme); } catch (e) { /* ignore */ }
     }
-    if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#070b16" : "#ffffff");
+    if (themeColor) {
+      themeColor.setAttribute("content", theme === "dark" ? "#0f0f0e" : "#ffffff");
+    }
     if (themeBtn) {
       themeBtn.setAttribute(
         "aria-label",
         theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
       );
+      themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
     }
   }
 
@@ -37,22 +39,22 @@
   function closeMenu() {
     if (!panel || !menuBtn) return;
     panel.hidden = true;
-    panel.dataset.open = "false";
     menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", "Open menu");
   }
 
   if (menuBtn && panel) {
     menuBtn.addEventListener("click", function () {
       var willOpen = panel.hidden;
       panel.hidden = !willOpen;
-      panel.dataset.open = willOpen ? "true" : "false";
       menuBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      menuBtn.setAttribute("aria-label", willOpen ? "Close menu" : "Open menu");
     });
     panel.addEventListener("click", function (e) {
       if (e.target.closest("a")) closeMenu();
     });
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 980) closeMenu();
+      if (window.innerWidth > 960) closeMenu();
     });
   }
 
@@ -105,24 +107,6 @@
     });
     box.appendChild(btn);
   });
-
-  /* ---------- Reveal on scroll ---------- */
-  var revealEls = document.querySelectorAll(".reveal");
-  if (revealEls.length) {
-    if (reduced || !("IntersectionObserver" in window)) {
-      Array.prototype.forEach.call(revealEls, function (el) { el.classList.add("is-visible"); });
-    } else {
-      var revealObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      Array.prototype.forEach.call(revealEls, function (el) { revealObserver.observe(el); });
-    }
-  }
 
   /* ---------- Table of contents ---------- */
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
@@ -210,6 +194,12 @@
   if (dialog) {
     dialog.addEventListener("click", function (e) {
       if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        dialog.close();
+      }
     });
     dialog.addEventListener("close", function () { selected = -1; });
   }
@@ -313,32 +303,4 @@
       }
     }
   });
-
-  /* ---------- Typewriter agent run ---------- */
-  var terminal = document.getElementById("agent-run");
-  var source = document.getElementById("agent-run-text");
-  if (terminal && source) {
-    var text = source.textContent.replace(/^\n/, "").replace(/\s+$/, "");
-    var target = terminal.querySelector("code") || terminal;
-    if (reduced) {
-      target.textContent = text;
-    } else {
-      var caret = document.createElement("span");
-      caret.className = "caret";
-      caret.setAttribute("aria-hidden", "true");
-      terminal.appendChild(caret);
-      var pos = 0;
-      var tick = function () {
-        target.appendChild(document.createTextNode(text.slice(pos, pos + 2)));
-        pos += 2;
-        if (pos < text.length) {
-          window.setTimeout(tick, 12);
-        } else if (caret.parentNode) {
-          caret.remove();
-        }
-      };
-      target.textContent = "";
-      window.setTimeout(tick, 450);
-    }
-  }
 })();

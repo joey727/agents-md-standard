@@ -93,6 +93,16 @@ class UnitTests(unittest.TestCase):
             "Name",
         )
 
+    def test_snippet_short_text_is_unchanged(self):
+        self.assertEqual(build_site.snippet("A short description."), "A short description.")
+
+    def test_snippet_cuts_at_a_word_boundary(self):
+        text = "alpha beta gamma delta epsilon zeta eta theta"
+        cut = build_site.snippet(text, 16)
+        self.assertTrue(cut.endswith("…"))
+        self.assertTrue(cut[:-1].endswith("beta"))
+        self.assertLessEqual(len(cut), 17)
+
 
 if __name__ == "__main__":
     unittest.main()

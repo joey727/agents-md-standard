@@ -6,8 +6,8 @@
   <title>The workflow · AGENTS.md Standard</title>
   <meta name="description" content="Eight phases, in order, scaled to risk. No phase is skipped; trivial work just makes each one short.">
   <link rel="canonical" href="https://joey727.github.io/agents-md-standard/workflow.html">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AGENTS.md Standard">
   <meta property="og:title" content="The workflow · AGENTS.md Standard">
@@ -28,11 +28,9 @@
       document.documentElement.classList.add("js");
       try {
         var stored = localStorage.getItem("agents-theme");
-        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme =
-          stored === "light" || stored === "dark" ? stored : dark ? "dark" : "light";
+        document.documentElement.dataset.theme = stored === "dark" ? "dark" : "light";
       } catch (e) {
-        document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.theme = "light";
       }
     })();
   </script>
@@ -44,25 +42,26 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="AGENTS.md Standard home">
-        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        <img src="assets/img/logo.svg" alt="" width="24" height="24">
         <span>AGENTS.md <b>Standard</b></span>
       </a>
 
       <nav class="top-nav" aria-label="Primary"><a class="nav-link" href="workflow.html" aria-current="page">Workflow</a>
-<a class="nav-link" href="tiers.html">Tiers</a>
 <a class="nav-link" href="verification.html">Verify</a>
 <a class="nav-link" href="security.html">Security</a>
 <a class="nav-link" href="standard.html">The standard</a></nav>
 
       <div class="header-actions">
-        <button class="icon-btn js-search" type="button" aria-label="Search" title="Search (Ctrl or Cmd + K)">
+        <button class="search-trigger js-search" type="button" aria-label="Search the documentation" title="Search (Ctrl or Cmd + K)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span>Search</span>
+          <kbd>⌘K</kbd>
         </button>
-        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" title="Toggle light and dark">
+        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" aria-pressed="false" title="Toggle light and dark">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg>
         </button>
-        <a class="icon-btn" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
+        <a class="icon-btn icon-github" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
         </a>
         <button class="icon-btn js-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
@@ -73,7 +72,6 @@
 
     <div class="mobile-panel" id="mobile-panel" hidden>
       <nav aria-label="Mobile primary"><a class="nav-link" href="workflow.html" aria-current="page">Workflow</a>
-<a class="nav-link" href="tiers.html">Tiers</a>
 <a class="nav-link" href="verification.html">Verify</a>
 <a class="nav-link" href="security.html">Security</a>
 <a class="nav-link" href="standard.html">The standard</a></nav>
@@ -105,7 +103,7 @@
     </div>
   </header>
 
-  <div class="shell"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
+  <div class="shell no-toc"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
 <p class="sidebar-title">Start here</p><ul>
 <li><a href="why.html">Why</a></li>
 <li><a href="adoption.html">Adoption</a></li>
@@ -128,138 +126,72 @@
 <li><a href="changelog.html">Changelog</a></li>
 <li><a href="contributing.html">Contributing</a></li>
 </ul>
-</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">The method</p><h1>The workflow</h1><p class="lede">Eight phases, in order, scaled to risk. No phase is skipped; trivial work just makes each one short.</p></header><div class="prose-flow"><figure class="figure reveal">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-labelledby="wf-title wf-desc">
-  <title id="wf-title">The eight-phase agent workflow</title>
-  <desc id="wf-desc">A snake-shaped diagram of eight phases: clarify, explore, plan, test-first, implement, verify, review, report. Each phase pulses in sequence.</desc>
-  <style>
-    .bg { fill: #0a1020; stroke: #1c2942; }
-    .grid { stroke: #141d30; stroke-width: 1; }
-    .eyebrow { fill: #7c8aa8; font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; }
-    .head { fill: #e8eefb; font: 650 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-    .note { fill: #64748b; font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .card { fill: #0d1424; stroke: #223049; stroke-width: 1.2; }
-    .card-hot { animation: hot 8s ease-in-out infinite; }
-    .num-bg { fill: rgba(139,147,255,.13); stroke: #8b93ff; stroke-width: 1; }
-    .num { fill: #a5b4fc; font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .phase { fill: #eef3ff; font: 640 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-    .sub { fill: #93a1bb; font: 400 9.8px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-    .wire { fill: none; stroke: #2a3a5a; stroke-width: 1.4; stroke-dasharray: 4 6; animation: dash 1.4s linear infinite; }
-    .arrow { fill: none; stroke: #3b4c70; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
-    .dot { fill: #22d3ee; filter: drop-shadow(0 0 4px #22d3ee); }
-    @keyframes hot {
-      0%, 100% { stroke: #223049; }
-      5%, 10% { stroke: #8b93ff; }
-      18% { stroke: #223049; }
-    }
-    @keyframes dash { to { stroke-dashoffset: -20; } }
-    @keyframes travel {
-      0% { offset-distance: 0%; opacity: 0; }
-      8% { opacity: 1; }
-      92% { opacity: 1; }
-      100% { offset-distance: 100%; opacity: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .card-hot, .wire, .dot { animation: none !important; }
-    }
-  </style>
-
-  <rect class="bg" x="0.5" y="0.5" width="879" height="379" rx="20"/>
-  <g class="grid" opacity=".55">
-    <path d="M0 76h880M0 304h880"/>
-    <path d="M220 0v380M440 0v380M660 0v380"/>
-  </g>
-
-  <text class="eyebrow" x="24" y="34">THE WORKFLOW</text>
-  <text class="head" x="24" y="59">Eight phases. No silent skips.</text>
-  <text class="note" x="856" y="34" text-anchor="end">risk-tiered · evidence-first</text>
-
-  <!-- Row 1 -->
-  <g>
-    <rect class="card card-hot" x="21" y="96" width="196" height="92" rx="13" style="animation-delay:0s"/>
-    <circle class="num-bg" cx="45" cy="122" r="12"/>
-    <text class="num" x="45" y="126" text-anchor="middle">1</text>
-    <text class="phase" x="67" y="127">Clarify</text>
-    <text class="sub" x="37" y="157">Restate the task and define</text>
-    <text class="sub" x="37" y="172">what “done” looks like.</text>
-  </g>
-  <g>
-    <rect class="card card-hot" x="235" y="96" width="196" height="92" rx="13" style="animation-delay:1s"/>
-    <circle class="num-bg" cx="259" cy="122" r="12"/>
-    <text class="num" x="259" y="126" text-anchor="middle">2</text>
-    <text class="phase" x="281" y="127">Explore</text>
-    <text class="sub" x="251" y="157">Read the code, tests and</text>
-    <text class="sub" x="251" y="172">PROJECT.md before changing.</text>
-  </g>
-  <g>
-    <rect class="card card-hot" x="449" y="96" width="196" height="92" rx="13" style="animation-delay:2s"/>
-    <circle class="num-bg" cx="473" cy="122" r="12"/>
-    <text class="num" x="473" y="126" text-anchor="middle">3</text>
-    <text class="phase" x="495" y="127">Plan</text>
-    <text class="sub" x="465" y="157">Files, approach, risks,</text>
-    <text class="sub" x="465" y="172">tests. In writing.</text>
-  </g>
-  <g>
-    <rect class="card card-hot" x="663" y="96" width="196" height="92" rx="13" style="animation-delay:3s"/>
-    <circle class="num-bg" cx="687" cy="122" r="12"/>
-    <text class="num" x="687" y="126" text-anchor="middle">4</text>
-    <text class="phase" x="709" y="127">Test-first</text>
-    <text class="sub" x="679" y="157">A failing test before the fix,</text>
-    <text class="sub" x="679" y="172">for the right reason.</text>
-  </g>
-
-  <!-- Row 1 connectors -->
-  <path class="wire" d="M217 142h18"/>
-  <path class="wire" d="M431 142h18"/>
-  <path class="wire" d="M645 142h18"/>
-  <path class="arrow" d="M228 138l4 4-4 4M442 138l4 4-4 4M656 138l4 4-4 4"/>
-
-  <!-- Snake down -->
-  <path class="wire" d="M761 188v50"/>
-  <path class="arrow" d="M757 234l4 4-4 4"/>
-
-  <!-- Row 2: right to left -->
-  <g>
-    <rect class="card card-hot" x="663" y="238" width="196" height="92" rx="13" style="animation-delay:4s"/>
-    <circle class="num-bg" cx="687" cy="264" r="12"/>
-    <text class="num" x="687" y="268" text-anchor="middle">5</text>
-    <text class="phase" x="709" y="269">Implement</text>
-    <text class="sub" x="679" y="299">Small increments. Fast checks</text>
-    <text class="sub" x="679" y="314">after each one.</text>
-  </g>
-  <g>
-    <rect class="card card-hot" x="449" y="238" width="196" height="92" rx="13" style="animation-delay:5s"/>
-    <circle class="num-bg" cx="473" cy="264" r="12"/>
-    <text class="num" x="473" y="268" text-anchor="middle">6</text>
-    <text class="phase" x="495" y="269">Verify</text>
-    <text class="sub" x="465" y="299">Run the gate. Drive the real</text>
-    <text class="sub" x="465" y="314">app, don't judge the diff.</text>
-  </g>
-  <g>
-    <rect class="card card-hot" x="235" y="238" width="196" height="92" rx="13" style="animation-delay:6s"/>
-    <circle class="num-bg" cx="259" cy="264" r="12"/>
-    <text class="num" x="259" y="268" text-anchor="middle">7</text>
-    <text class="phase" x="281" y="269">Review</text>
-    <text class="sub" x="251" y="299">Read your own diff like a</text>
-    <text class="sub" x="251" y="314">skeptical reviewer.</text>
-  </g>
-  <g>
-    <rect class="card card-hot" x="21" y="238" width="196" height="92" rx="13" style="animation-delay:7s"/>
-    <circle class="num-bg" cx="45" cy="264" r="12"/>
-    <text class="num" x="45" y="268" text-anchor="middle">8</text>
-    <text class="phase" x="67" y="269">Report</text>
-    <text class="sub" x="37" y="299">What ran, what didn't,</text>
-    <text class="sub" x="37" y="314">what needs a decision.</text>
-  </g>
-
-  <!-- Row 2 connectors (leftward) -->
-  <path class="wire" d="M645 284h-18"/>
-  <path class="wire" d="M431 284h-18"/>
-  <path class="wire" d="M217 284h-18"/>
-  <path class="arrow" d="M634 280l-4 4 4 4M420 280l-4 4 4 4M206 280l-4 4 4 4"/>
-
-  <circle class="dot" cx="761" cy="220" r="3"/>
-</svg>
+</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">The method</p><h1>The workflow</h1><p class="lede">Eight phases, in order, scaled to risk. No phase is skipped; trivial work just makes each one short.</p></header><div class="prose-flow"><figure class="figure">
+<div class="board" role="img" aria-label="A Figma-style workflow board with eight frames: clarify, explore, plan, test-first, implement, verify, review, and report. The verify frame is selected and shows the gate, evidence, and reported gaps.">
+  <div class="board-bar">
+    <span class="board-file">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M4 9h16M9 9v11"></path></svg>
+      workflow
+    </span>
+    <span class="board-meta">8 frames · Tier 2</span>
+    <span class="board-zoom">100%</span>
+  </div>
+  <div class="board-canvas">
+    <ol class="board-flow">
+      <li class="board-node">
+        <span class="node-num">01</span>
+        <span class="node-body"><b>Clarify</b><small>acceptance criteria</small></span>
+        <span class="node-kind" aria-hidden="true" data-kind="text"></span>
+      </li>
+      <li class="board-node">
+        <span class="node-num">02</span>
+        <span class="node-body"><b>Explore</b><small>code, tests, PROJECT.md</small></span>
+        <span class="node-kind" aria-hidden="true" data-kind="text"></span>
+      </li>
+      <li class="board-node">
+        <span class="node-num">03</span>
+        <span class="node-body"><b>Plan</b><small>files, risks, tests</small></span>
+        <span class="node-kind" aria-hidden="true" data-kind="plan"></span>
+      </li>
+      <li class="board-node">
+        <span class="node-num">04</span>
+        <span class="node-body"><b>Test-first</b><small>watch it fail</small></span>
+        <span class="node-kind" aria-hidden="true" data-kind="code"></span>
+      </li>
+      <li class="board-node">
+        <span class="node-num">05</span>
+        <span class="node-body"><b>Implement</b><small>smallest correct change</small></span>
+        <span class="node-kind" aria-hidden="true" data-kind="code"></span>
+      </li>
+      <li class="board-node selected">
+        <span class="node-num">06</span>
+        <span class="node-body"><b>Verify</b><small>gate + real run</small></span>
+        <span class="node-kind" aria-hidden="true" data-kind="check"></span>
+      </li>
+      <li class="board-node">
+        <span class="node-num">07</span>
+        <span class="node-body"><b>Review</b><small>read your own diff</small></span>
+        <span class="node-kind" aria-hidden="true" data-kind="check"></span>
+      </li>
+      <li class="board-node">
+        <span class="node-num">08</span>
+        <span class="node-body"><b>Report</b><small>name every gap</small></span>
+        <span class="node-kind" aria-hidden="true" data-kind="text"></span>
+      </li>
+    </ol>
+    <aside class="board-panel">
+      <p class="panel-label">Selected frame</p>
+      <h3>06 · Verify</h3>
+      <p>Run the gate, then drive the change the way a user will.</p>
+      <div class="panel-rows">
+        <div><span>Gate</span><span>8 checks</span></div>
+        <div><span>Evidence</span><span>commands + transcript</span></div>
+        <div><span>Gaps</span><span>reported, not hidden</span></div>
+      </div>
+      <span class="pill pill-ok">Gate</span>
+    </aside>
+  </div>
+</div>
 
   <figcaption>Eight phases, in order. The sequence is a loop: verification can send you back to plan or implement.</figcaption>
 </figure>
@@ -395,13 +327,13 @@
 </ul>
 
 <p style="margin-top:2rem;"><a class="btn btn-ghost" href="verification.html">Next: the verification gate &rarr;</a></p>
-</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="adoption.html"><span>Previous</span>Adoption</a><a class="pager-next" href="tiers.html"><span>Next</span>Tiers</a></nav></main><aside class="toc-col"></aside></div>
+</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="adoption.html"><span>Previous</span>Adoption</a><a class="pager-next" href="tiers.html"><span>Next</span>Tiers</a></nav></main></div>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo.svg" alt="" width="26" height="26">
+          <img src="assets/img/logo.svg" alt="" width="24" height="24">
           <span>AGENTS.md <b>Standard</b></span>
         </a>
         <p>A workflow and verification standard for AI coding agents.</p>

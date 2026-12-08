@@ -43,7 +43,7 @@
     "description": "Scale the process to the risk. A typo fix should not get a load test; a payments change should.",
     "layout": "doc",
     "section": "The method",
-    "top": true
+    "top": false
   },
   {
     "slug": "verification",

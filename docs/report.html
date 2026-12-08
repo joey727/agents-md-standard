@@ -6,8 +6,8 @@
   <title>Report format · AGENTS.md Standard</title>
   <meta name="description" content="The end-of-task report that makes gaps visible instead of silent.">
   <link rel="canonical" href="https://joey727.github.io/agents-md-standard/report.html">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AGENTS.md Standard">
   <meta property="og:title" content="Report format · AGENTS.md Standard">
@@ -28,11 +28,9 @@
       document.documentElement.classList.add("js");
       try {
         var stored = localStorage.getItem("agents-theme");
-        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme =
-          stored === "light" || stored === "dark" ? stored : dark ? "dark" : "light";
+        document.documentElement.dataset.theme = stored === "dark" ? "dark" : "light";
       } catch (e) {
-        document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.theme = "light";
       }
     })();
   </script>
@@ -44,25 +42,26 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="AGENTS.md Standard home">
-        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        <img src="assets/img/logo.svg" alt="" width="24" height="24">
         <span>AGENTS.md <b>Standard</b></span>
       </a>
 
       <nav class="top-nav" aria-label="Primary"><a class="nav-link" href="workflow.html">Workflow</a>
-<a class="nav-link" href="tiers.html">Tiers</a>
 <a class="nav-link" href="verification.html">Verify</a>
 <a class="nav-link" href="security.html">Security</a>
 <a class="nav-link" href="standard.html">The standard</a></nav>
 
       <div class="header-actions">
-        <button class="icon-btn js-search" type="button" aria-label="Search" title="Search (Ctrl or Cmd + K)">
+        <button class="search-trigger js-search" type="button" aria-label="Search the documentation" title="Search (Ctrl or Cmd + K)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span>Search</span>
+          <kbd>⌘K</kbd>
         </button>
-        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" title="Toggle light and dark">
+        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" aria-pressed="false" title="Toggle light and dark">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg>
         </button>
-        <a class="icon-btn" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
+        <a class="icon-btn icon-github" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
         </a>
         <button class="icon-btn js-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
@@ -73,7 +72,6 @@
 
     <div class="mobile-panel" id="mobile-panel" hidden>
       <nav aria-label="Mobile primary"><a class="nav-link" href="workflow.html">Workflow</a>
-<a class="nav-link" href="tiers.html">Tiers</a>
 <a class="nav-link" href="verification.html">Verify</a>
 <a class="nav-link" href="security.html">Security</a>
 <a class="nav-link" href="standard.html">The standard</a></nav>
@@ -105,7 +103,7 @@
     </div>
   </header>
 
-  <div class="shell"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
+  <div class="shell no-toc"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
 <p class="sidebar-title">Start here</p><ul>
 <li><a href="why.html">Why</a></li>
 <li><a href="adoption.html">Adoption</a></li>
@@ -128,87 +126,31 @@
 <li><a href="changelog.html">Changelog</a></li>
 <li><a href="contributing.html">Contributing</a></li>
 </ul>
-</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">The method</p><h1>Report format</h1><p class="lede">The end-of-task report that makes gaps visible instead of silent.</p></header><div class="prose-flow"><figure class="figure reveal">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="r-title r-desc">
-  <title id="r-title">The end-of-task report</title>
-  <desc id="r-desc">A mock report with summary, changes, verification checks, performance, security notes, and a clearly marked decision needed. A stamp reads: not run is not passed.</desc>
-  <style>
-    .bg { fill: #0a1020; stroke: #1c2942; }
-    .eyebrow { fill: #7c8aa8; font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; }
-    .head { fill: #e8eefb; font: 650 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-    .doc { fill: #0d1424; stroke: #223049; stroke-width: 1.2; }
-    .doc-eyebrow { fill: #8b93ff; font: 700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.4px; }
-    .doc-title { fill: #eef3ff; font: 650 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-    .sec { fill: #e8eefb; font: 640 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-    .txt { fill: #93a1bb; font: 400 9.8px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-    .bar { fill: #1c2942; }
-    .ok { fill: none; stroke: #34d399; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-    .pill { fill: rgba(139,147,255,.12); stroke: #3b4c70; }
-    .pill-text { fill: #a5b4fc; font: 600 9px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .warn-box { fill: rgba(251,191,36,.08); stroke: #fbbf24; stroke-width: 1; }
-    .warn-text { fill: #fbbf24; font: 600 9.6px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .stamp { fill: none; stroke: #f87171; stroke-width: 1.4; }
-    .stamp-text { fill: #f87171; font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; }
-    .rail { fill: #56657f; font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.4px; }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-  </style>
-  <rect class="bg" x="0.5" y="0.5" width="879" height="429" rx="20"/>
-  <text class="eyebrow" x="24" y="34">THE REPORT</text>
-  <text class="head" x="24" y="59">Short is fine. Silent is not.</text>
-
-  <text class="rail" transform="translate(40 330) rotate(-90)">NO SILENT OMISSIONS</text>
-
-  <rect class="doc" x="150" y="78" width="580" height="320" rx="14"/>
-  <text class="doc-eyebrow" x="174" y="106">REPORT · TIER 2 · STANDARD</text>
-  <text class="doc-title" x="174" y="132">Add per-user rate limiting</text>
-  <rect class="pill" x="610" y="92" width="96" height="24" rx="12"/>
-  <text class="pill-text" x="658" y="108" text-anchor="middle">LIVE PREVIEW</text>
-  <path d="M174 148h532" stroke="#1c2942"/>
-
-  <!-- Summary -->
-  <text class="sec" x="174" y="174">Summary</text>
-  <rect class="bar" x="256" y="166" width="360" height="6" rx="3"/>
-  <rect class="bar" x="256" y="178" width="290" height="6" rx="3"/>
-
-  <!-- Changes -->
-  <text class="sec" x="174" y="208">Changes</text>
-  <text class="txt" x="256" y="205">api/rate_limit.py · middleware.py · tests/test_rate_limit.py</text>
-  <text class="txt" x="256" y="219">+3 files · +186 −12 · no new dependencies</text>
-
-  <!-- Verification -->
-  <text class="sec" x="174" y="251">Verification</text>
-  <path class="ok" d="M258 246l4 4 7-8"/><text class="txt" x="278" y="251">lint, types, tests, build</text>
-  <path class="ok" d="M420 246l4 4 7-8"/><text class="txt" x="440" y="251">happy + 2 edges + failure</text>
-  <path class="ok" d="M258 266l4 4 7-8"/><text class="txt" x="278" y="271">preview driven end-to-end</text>
-  <path class="ok" d="M420 266l4 4 7-8"/><text class="txt" x="440" y="271">negative auth tests</text>
-
-  <!-- Performance -->
-  <text class="sec" x="174" y="300">Performance</text>
-  <text class="txt" x="256" y="300">p99 41 ms before → 44 ms after at 120 rps; see table</text>
-
-  <!-- Security -->
-  <text class="sec" x="174" y="324">Security</text>
-  <text class="txt" x="256" y="324">secret scan clean · 1 dep finding fixed · threat model attached</text>
-
-  <!-- Decision -->
-  <rect class="warn-box" x="174" y="342" width="532" height="34" rx="8"/>
-  <text class="warn-text" x="188" y="363">NEEDS YOUR DECISION</text>
-  <text class="txt" x="330" y="363">raise the default limit from 60 to 120 req/min?</text>
-
-  <!-- Stamp -->
-  <g transform="rotate(-8 780 330)">
-    <rect class="stamp" x="706" y="300" width="150" height="60" rx="8"/>
-    <text class="stamp-text" x="781" y="326" text-anchor="middle">NOT RUN</text>
-    <text class="stamp-text" x="781" y="344" text-anchor="middle">≠ PASSED</text>
-  </g>
-
-  <text class="txt" x="174" y="416">Every claim is a command, an output, or an explicit gap.</text>
-</svg>
+</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">The method</p><h1>Report format</h1><p class="lede">The end-of-task report that makes gaps visible instead of silent.</p></header><div class="prose-flow"><figure class="figure">
+<aside class="report-demo" aria-label="Example end-of-task report">
+  <div class="report-head">
+    <span class="report-dot" aria-hidden="true"></span>
+    <span>task report</span>
+    <span class="report-tag">Tier 2</span>
+  </div>
+  <div class="report-body">
+    <p class="report-kicker">Rate limiting</p>
+    <h3>Add per-user rate limits</h3>
+    <ul class="report-checks">
+      <li><span class="check" aria-hidden="true">✓</span> Lint, types, tests, build</li>
+      <li><span class="check" aria-hidden="true">✓</span> Happy path, two edges, one failure</li>
+      <li><span class="check" aria-hidden="true">✓</span> Preview driven end to end</li>
+      <li><span class="check" aria-hidden="true">✓</span> Four negative auth tests</li>
+    </ul>
+    <div class="report-note"><b>Not run</b>10× load test — no generator in the sandbox.</div>
+    <div class="report-decision"><b>Decision</b>Default limit 60 → 120 requests/min?</div>
+  </div>
+</aside>
 
   <figcaption>The report is the artifact the human reviews and the next agent inherits.</figcaption>
 </figure>
 
-<div class="callout callout-info reveal">
+<div class="callout callout-info">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
   <p><b>The report is not paperwork.</b> It is how the agent proves the work and how the next person knows what is safe to touch. A short report with real evidence beats a long one with adjectives.</p>
 </div>
@@ -393,13 +335,13 @@ BLOCKED: the security scanner needs a token I do not have; CI will run it.</code
   not to approve.
 </p>
 <p><a class="btn btn-ghost" href="https://github.com/Joey727/agents-md-standard/blob/main/REVIEW-PROMPT.md">Open REVIEW-PROMPT.md &rarr;</a></p>
-</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="preview.html"><span>Previous</span>Live preview</a><a class="pager-next" href="security.html"><span>Next</span>Security</a></nav></main><aside class="toc-col"></aside></div>
+</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="preview.html"><span>Previous</span>Live preview</a><a class="pager-next" href="security.html"><span>Next</span>Security</a></nav></main></div>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo.svg" alt="" width="26" height="26">
+          <img src="assets/img/logo.svg" alt="" width="24" height="24">
           <span>AGENTS.md <b>Standard</b></span>
         </a>
         <p>A workflow and verification standard for AI coding agents.</p>

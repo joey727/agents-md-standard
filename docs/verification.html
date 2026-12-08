@@ -6,8 +6,8 @@
   <title>Verification gate · AGENTS.md Standard</title>
   <meta name="description" content="What “done” actually means: commands that ran, behavior that was observed, security that was tested.">
   <link rel="canonical" href="https://joey727.github.io/agents-md-standard/verification.html">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AGENTS.md Standard">
   <meta property="og:title" content="Verification gate · AGENTS.md Standard">
@@ -28,11 +28,9 @@
       document.documentElement.classList.add("js");
       try {
         var stored = localStorage.getItem("agents-theme");
-        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme =
-          stored === "light" || stored === "dark" ? stored : dark ? "dark" : "light";
+        document.documentElement.dataset.theme = stored === "dark" ? "dark" : "light";
       } catch (e) {
-        document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.theme = "light";
       }
     })();
   </script>
@@ -44,25 +42,26 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="AGENTS.md Standard home">
-        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        <img src="assets/img/logo.svg" alt="" width="24" height="24">
         <span>AGENTS.md <b>Standard</b></span>
       </a>
 
       <nav class="top-nav" aria-label="Primary"><a class="nav-link" href="workflow.html">Workflow</a>
-<a class="nav-link" href="tiers.html">Tiers</a>
 <a class="nav-link" href="verification.html" aria-current="page">Verify</a>
 <a class="nav-link" href="security.html">Security</a>
 <a class="nav-link" href="standard.html">The standard</a></nav>
 
       <div class="header-actions">
-        <button class="icon-btn js-search" type="button" aria-label="Search" title="Search (Ctrl or Cmd + K)">
+        <button class="search-trigger js-search" type="button" aria-label="Search the documentation" title="Search (Ctrl or Cmd + K)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span>Search</span>
+          <kbd>⌘K</kbd>
         </button>
-        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" title="Toggle light and dark">
+        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" aria-pressed="false" title="Toggle light and dark">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg>
         </button>
-        <a class="icon-btn" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
+        <a class="icon-btn icon-github" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
         </a>
         <button class="icon-btn js-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
@@ -73,7 +72,6 @@
 
     <div class="mobile-panel" id="mobile-panel" hidden>
       <nav aria-label="Mobile primary"><a class="nav-link" href="workflow.html">Workflow</a>
-<a class="nav-link" href="tiers.html">Tiers</a>
 <a class="nav-link" href="verification.html" aria-current="page">Verify</a>
 <a class="nav-link" href="security.html">Security</a>
 <a class="nav-link" href="standard.html">The standard</a></nav>
@@ -105,7 +103,7 @@
     </div>
   </header>
 
-  <div class="shell"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
+  <div class="shell no-toc"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
 <p class="sidebar-title">Start here</p><ul>
 <li><a href="why.html">Why</a></li>
 <li><a href="adoption.html">Adoption</a></li>
@@ -128,96 +126,17 @@
 <li><a href="changelog.html">Changelog</a></li>
 <li><a href="contributing.html">Contributing</a></li>
 </ul>
-</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">The method</p><h1>Verification gate</h1><p class="lede">What “done” actually means: commands that ran, behavior that was observed, security that was tested.</p></header><div class="prose-flow"><figure class="figure reveal">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" role="img" aria-labelledby="g-title g-desc">
-  <title id="g-title">The verification gate</title>
-  <desc id="g-desc">Six gates — lint, types, tests, build, behavior, security — must pass before a change is done. Anything not run is reported as unverified.</desc>
-  <style>
-    .bg { fill: #0a1020; stroke: #1c2942; }
-    .eyebrow { fill: #7c8aa8; font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; }
-    .head { fill: #e8eefb; font: 650 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-    .group { fill: #7c8aa8; font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.3px; }
-    .node { fill: #0d1424; stroke: #2a3a5a; stroke-width: 1.4; }
-    .node-hot { animation: pass 6s ease-in-out infinite; }
-    .icon { stroke: #34d399; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-    .label { fill: #dbe6f7; font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-    .sub { fill: #7c8aa8; font: 400 9.4px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
-    .line { stroke: #2a3a5a; stroke-width: 1.4; stroke-dasharray: 4 6; animation: dash 1.6s linear infinite; }
-    .brace { stroke: #26324c; stroke-width: 1.2; fill: none; }
-    .done { fill: rgba(52,211,153,.12); stroke: #34d399; stroke-width: 1.4; }
-    .done-text { fill: #34d399; font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; }
-    .fail { fill: rgba(248,113,113,.08); stroke: #f87171; stroke-width: 1.2; stroke-dasharray: 4 4; }
-    .fail-text { fill: #f87171; font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
-    @keyframes pass { 0%,100% { stroke: #2a3a5a; } 10%,18% { stroke: #34d399; } 30% { stroke: #2a3a5a; } }
-    @keyframes dash { to { stroke-dashoffset: -20; } }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-  </style>
-  <rect class="bg" x="0.5" y="0.5" width="879" height="329" rx="20"/>
-  <text class="eyebrow" x="24" y="34">THE GATE</text>
-  <text class="head" x="24" y="59">Not done until it ran.</text>
-
-  <text class="group" x="60" y="96">AUTOMATED</text>
-  <text class="group" x="470" y="96">OBSERVED</text>
-  <text class="group" x="640" y="96">SECURITY</text>
-  <path class="brace" d="M60 104v8h300v-8M470 104v8h80v-8M640 104v8h120v-8"/>
-
-  <path class="line" d="M52 158h760"/>
-
-  <!-- Lint -->
-  <g>
-    <circle class="node node-hot" cx="80" cy="158" r="25" style="animation-delay:0s"/>
-    <path class="icon" d="M70 158l7 7 13-14"/>
-    <text class="label" x="80" y="202" text-anchor="middle">Lint</text>
-    <text class="sub" x="80" y="218" text-anchor="middle">zero new findings</text>
-  </g>
-  <!-- Types -->
-  <g>
-    <circle class="node node-hot" cx="205" cy="158" r="25" style="animation-delay:.7s"/>
-    <path class="icon" d="M195 158l7 7 13-14"/>
-    <text class="label" x="205" y="202" text-anchor="middle">Types</text>
-    <text class="sub" x="205" y="218" text-anchor="middle">zero errors</text>
-  </g>
-  <!-- Tests -->
-  <g>
-    <circle class="node node-hot" cx="330" cy="158" r="25" style="animation-delay:1.4s"/>
-    <path class="icon" d="M320 158l7 7 13-14"/>
-    <text class="label" x="330" y="202" text-anchor="middle">Tests</text>
-    <text class="sub" x="330" y="218" text-anchor="middle">new + full suite</text>
-  </g>
-  <!-- Build -->
-  <g>
-    <circle class="node node-hot" cx="455" cy="158" r="25" style="animation-delay:2.1s"/>
-    <path class="icon" d="M445 158l7 7 13-14"/>
-    <text class="label" x="455" y="202" text-anchor="middle">Build</text>
-    <text class="sub" x="455" y="218" text-anchor="middle">from a clean state</text>
-  </g>
-  <!-- Behavior -->
-  <g>
-    <circle class="node node-hot" cx="580" cy="158" r="25" style="animation-delay:2.8s"/>
-    <path class="icon" d="M570 158l7 7 13-14"/>
-    <text class="label" x="580" y="202" text-anchor="middle">Behavior</text>
-    <text class="sub" x="580" y="218" text-anchor="middle">drive the real flow</text>
-  </g>
-  <!-- Security -->
-  <g>
-    <circle class="node node-hot" cx="705" cy="158" r="25" style="animation-delay:3.5s"/>
-    <path class="icon" d="M695 158l7 7 13-14"/>
-    <text class="label" x="705" y="202" text-anchor="middle">Security</text>
-    <text class="sub" x="705" y="218" text-anchor="middle">scans + negative tests</text>
-  </g>
-
-  <!-- Done -->
-  <rect class="done" x="770" y="128" width="86" height="60" rx="12"/>
-  <text class="done-text" x="813" y="154" text-anchor="middle">DONE</text>
-  <text class="sub" x="813" y="172" text-anchor="middle">claims backed</text>
-  <path class="icon" d="M800 144l5 5 9-10" transform="translate(0,18)"/>
-
-  <!-- Off ramp -->
-  <rect class="fail" x="60" y="258" width="760" height="44" rx="10"/>
-  <path d="M82 280l8 8M90 280l-8 8" stroke="#f87171" stroke-width="1.8" stroke-linecap="round"/>
-  <text class="fail-text" x="110" y="284">Anything not run is “unverified”. Say it. Never mark it passed.</text>
-  <text class="sub" x="800" y="284" text-anchor="end">report the gap</text>
-</svg>
+</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">The method</p><h1>Verification gate</h1><p class="lede">What “done” actually means: commands that ran, behavior that was observed, security that was tested.</p></header><div class="prose-flow"><figure class="figure">
+<ul class="checklist">
+  <li><span class="check">✓</span><span><b>Lint and types</b><span>Zero new findings against the baseline.</span></span></li>
+  <li><span class="check">✓</span><span><b>Tests that can fail</b><span>Proven to fail when the behavior breaks.</span></span></li>
+  <li><span class="check">✓</span><span><b>Build from clean</b><span>Reproducible, not a warmed cache.</span></span></li>
+  <li><span class="check">✓</span><span><b>Behavior observed</b><span>Happy path, two edges, one failure.</span></span></li>
+  <li><span class="check">✓</span><span><b>Preview driven</b><span>Operated by the agent before handover.</span></span></li>
+  <li><span class="check">✓</span><span><b>Security tested</b><span>Scans plus negative tests.</span></span></li>
+  <li><span class="check">✓</span><span><b>Secrets clean</b><span>No credentials in code, logs, or preview.</span></span></li>
+  <li><span class="check">✓</span><span><b>Gaps stated</b><span>Every skipped check appears in the report.</span></span></li>
+</ul>
 
   <figcaption>The gate is a set of questions with evidence, not a feeling of readiness.</figcaption>
 </figure>
@@ -323,13 +242,13 @@
 </ul>
 
 <p style="margin-top:2rem;"><a class="btn btn-ghost" href="preview.html">Next: the live preview &rarr;</a></p>
-</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="tiers.html"><span>Previous</span>Tiers</a><a class="pager-next" href="preview.html"><span>Next</span>Live preview</a></nav></main><aside class="toc-col"></aside></div>
+</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="tiers.html"><span>Previous</span>Tiers</a><a class="pager-next" href="preview.html"><span>Next</span>Live preview</a></nav></main></div>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo.svg" alt="" width="26" height="26">
+          <img src="assets/img/logo.svg" alt="" width="24" height="24">
           <span>AGENTS.md <b>Standard</b></span>
         </a>
         <p>A workflow and verification standard for AI coding agents.</p>

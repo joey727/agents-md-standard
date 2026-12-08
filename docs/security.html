@@ -6,8 +6,8 @@
   <title>Security engineering · AGENTS.md Standard</title>
   <meta name="description" content="Assume a hostile environment. Treat the agent as a target as well as a tool.">
   <link rel="canonical" href="https://joey727.github.io/agents-md-standard/security.html">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AGENTS.md Standard">
   <meta property="og:title" content="Security engineering · AGENTS.md Standard">
@@ -28,11 +28,9 @@
       document.documentElement.classList.add("js");
       try {
         var stored = localStorage.getItem("agents-theme");
-        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme =
-          stored === "light" || stored === "dark" ? stored : dark ? "dark" : "light";
+        document.documentElement.dataset.theme = stored === "dark" ? "dark" : "light";
       } catch (e) {
-        document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.theme = "light";
       }
     })();
   </script>
@@ -44,25 +42,26 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html" aria-label="AGENTS.md Standard home">
-        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        <img src="assets/img/logo.svg" alt="" width="24" height="24">
         <span>AGENTS.md <b>Standard</b></span>
       </a>
 
       <nav class="top-nav" aria-label="Primary"><a class="nav-link" href="workflow.html">Workflow</a>
-<a class="nav-link" href="tiers.html">Tiers</a>
 <a class="nav-link" href="verification.html">Verify</a>
 <a class="nav-link" href="security.html" aria-current="page">Security</a>
 <a class="nav-link" href="standard.html">The standard</a></nav>
 
       <div class="header-actions">
-        <button class="icon-btn js-search" type="button" aria-label="Search" title="Search (Ctrl or Cmd + K)">
+        <button class="search-trigger js-search" type="button" aria-label="Search the documentation" title="Search (Ctrl or Cmd + K)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span>Search</span>
+          <kbd>⌘K</kbd>
         </button>
-        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" title="Toggle light and dark">
+        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" aria-pressed="false" title="Toggle light and dark">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg>
         </button>
-        <a class="icon-btn" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
+        <a class="icon-btn icon-github" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
         </a>
         <button class="icon-btn js-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
@@ -73,7 +72,6 @@
 
     <div class="mobile-panel" id="mobile-panel" hidden>
       <nav aria-label="Mobile primary"><a class="nav-link" href="workflow.html">Workflow</a>
-<a class="nav-link" href="tiers.html">Tiers</a>
 <a class="nav-link" href="verification.html">Verify</a>
 <a class="nav-link" href="security.html" aria-current="page">Security</a>
 <a class="nav-link" href="standard.html">The standard</a></nav>
@@ -105,7 +103,7 @@
     </div>
   </header>
 
-  <div class="shell"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
+  <div class="shell no-toc"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
 <p class="sidebar-title">Start here</p><ul>
 <li><a href="why.html">Why</a></li>
 <li><a href="adoption.html">Adoption</a></li>
@@ -128,7 +126,7 @@
 <li><a href="changelog.html">Changelog</a></li>
 <li><a href="contributing.html">Contributing</a></li>
 </ul>
-</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">Reference</p><h1>Security engineering</h1><p class="lede">Assume a hostile environment. Treat the agent as a target as well as a tool.</p></header><div class="prose-flow"><div class="callout callout-danger reveal">
+</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">Reference</p><h1>Security engineering</h1><p class="lede">Assume a hostile environment. Treat the agent as a target as well as a tool.</p></header><div class="prose-flow"><div class="callout callout-danger">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8.4-8 9-4.6-.6-8-4.5-8-9V7l8-4Z"/><path d="M9 12l2 2 4-4"/></svg>
   <p><b>Assume a hostile environment.</b> The agent reads untrusted text, runs tools, installs packages, and writes code that will face the internet. Treat it as a target as well as a tool.</p>
 </div>
@@ -270,13 +268,13 @@
   private advisory flow, described in
   <a href="https://github.com/Joey727/agents-md-standard/blob/main/SECURITY.md">SECURITY.md</a>.
 </p>
-</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="report.html"><span>Previous</span>Report</a><a class="pager-next" href="modular.html"><span>Next</span>Modular variant</a></nav></main><aside class="toc-col"></aside></div>
+</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="report.html"><span>Previous</span>Report</a><a class="pager-next" href="modular.html"><span>Next</span>Modular variant</a></nav></main></div>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <a class="brand" href="index.html">
-          <img src="assets/img/logo.svg" alt="" width="26" height="26">
+          <img src="assets/img/logo.svg" alt="" width="24" height="24">
           <span>AGENTS.md <b>Standard</b></span>
         </a>
         <p>A workflow and verification standard for AI coding agents.</p>

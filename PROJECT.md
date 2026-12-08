@@ -12,22 +12,22 @@
 | Purpose | Command | Status |
 |---|---|---|
 | Install (no dependencies) | `python3 --version` (3.9+) | verified 2026-12-05 |
-| Build site | `make build` | verified 2026-12-05 |
+| Build site | `make build` | verified 2026-12-08 |
 | Dev server | `make serve` (http://localhost:8000) | verified 2026-12-05 |
-| Lint | `make lint` (Python compile, shell syntax, secret scan) | verified 2026-12-05 |
+| Lint | `make lint` (Python compile, shell syntax, secret scan) | verified 2026-12-08 |
 | Format check | N/A: no formatter; generated HTML is deterministic | N/A: no formatter |
 | Type check | N/A: Python scripts are standard-library and untyped by policy | N/A: no type checker |
-| Unit tests | `make test` (stdlib `unittest`) | verified 2026-12-05 |
-| Integration / E2E tests | `make smoke` (serves `docs/` over loopback and fetches every page) | verified 2026-12-05 |
-| Build | `make build` | verified 2026-12-05 |
+| Unit tests | `make test` (stdlib `unittest`) | verified 2026-12-08 |
+| Integration / E2E tests | `make smoke` (serves `docs/` over loopback and fetches every page) | verified 2026-12-08 |
+| Build | `make build` | verified 2026-12-08 |
 | Seed demo data | N/A: static site, no data store | N/A: no data store |
 | Start preview (0.0.0.0, known port) | `make serve` (port 8000) | verified 2026-12-05 |
 | Benchmark | N/A: no hot path; site is static | N/A: no runtime |
 | Load test | N/A: static files served by GitHub Pages | N/A: no runtime |
-| Secret scan | `make secrets` (`scripts/check_secrets.py`; no network) | verified 2026-12-05 |
+| Secret scan | `make secrets` (`scripts/check_secrets.py`; no network) | verified 2026-12-08 |
 | Dependency vuln scan | N/A: zero runtime dependencies | N/A: no dependencies |
-| Static analysis (SAST) | `make check` (HTML structure, links, anchors, metadata, checksums) | verified 2026-12-05 |
-| Full gate | `make gate` (lint, tests, checks, HTTP smoke test) | verified 2026-12-05 |
+| Static analysis (SAST) | `make check` (HTML structure, links, anchors, metadata, checksums) | verified 2026-12-08 |
+| Full gate | `make gate` (lint, tests, checks, HTTP smoke test) | verified 2026-12-08 |
 
 ## Environment notes
 
@@ -56,3 +56,7 @@
   it, so there is one source of truth.  [agent]
 - 2026-12-05: Use GitHub Pages branch deployment from `/docs`; no Pages build
   action, so the served files are exactly the reviewed files.  [agent]
+- 2026-12-08: Replace the dark blueprint/gradient presentation with a
+  light-first editorial documentation system: off-white canvas, near-black
+  text, one blue accent, thin rules, and HTML/CSS diagrams instead of
+  decorative workflow SVGs. Keep the static build and all existing content.  [human]

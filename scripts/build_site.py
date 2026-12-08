@@ -127,12 +127,14 @@ def render_shell(page: dict, page_head: str, content: str, toc: str, sidebar: st
         return f'<main id="main" class="home-main">{content}</main>'
     if page.get("layout") == "bare":
         return f'<main id="main" class="bare-main">{page_head}{content}</main>'
+    shell_class = "shell" if toc else "shell no-toc"
+    toc_html = f'<aside class="toc-col">{toc}</aside>' if toc else ""
     return (
-        '<div class="shell">'
+        f'<div class="{shell_class}">'
         f'<aside class="sidebar" id="sidebar">{sidebar}</aside>'
         f'<main id="main" class="content">{page_head}'
         f'<div class="prose-flow">{content}</div>{pager}</main>'
-        f'<aside class="toc-col">{toc}</aside>'
+        f'{toc_html}'
         "</div>"
     )
 
@@ -193,6 +195,14 @@ def jsonld(page: dict, canonical: str) -> str:
     )
 
 
+def snippet(text: str, limit: int = 220) -> str:
+    text = re.sub(r"\s+([.,;:!?])", r"\1", plain(text))
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(" ,.;:")
+    return cut + "…"
+
+
 def search_entries(page: dict, content: str) -> list[dict]:
     entries = [
         {
@@ -206,7 +216,7 @@ def search_entries(page: dict, content: str) -> list[dict]:
     for idx, m in enumerate(matches):
         start = m.end()
         end = matches[idx + 1].start() if idx + 1 < len(matches) else len(content)
-        body = plain(content[start:end])[:220]
+        body = snippet(content[start:end])
         entries.append(
             {
                 "t": heading_label(m.group(3)),
