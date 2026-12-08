@@ -1,0 +1,7 @@
+# The standard is prose with a long history and is published verbatim.
+# Lint the project documentation, not the standard itself.
+AGENTS.md
+docs/
+variants/
+site/pages/
+node_modules/

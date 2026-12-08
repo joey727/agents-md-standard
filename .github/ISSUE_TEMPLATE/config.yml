@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the standard
+    url: https://joey727.github.io/agents-md-standard/standard.html
+    about: The full AGENTS.md text, with anchors and a table of contents.
+  - name: Adoption guide
+    url: https://joey727.github.io/agents-md-standard/adoption.html
+    about: Install the standard, protect it, and roll it out to a team.
+  - name: Report a security issue
+    url: https://github.com/Joey727/agents-md-standard/security/policy
+    about: Please report vulnerabilities privately, not in a public issue.

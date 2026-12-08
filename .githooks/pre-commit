@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Fast local checks before a commit.
+#
+# Enable once per clone:
+#   git config core.hooksPath .githooks
+#
+# This hook is intentionally not the full gate. Run `make gate` before pushing.
+set -euo pipefail
+
+ROOT=$(git rev-parse --show-toplevel)
+cd "$ROOT"
+
+fail() {
+  printf '\npre-commit: %s\n' "$*" >&2
+  exit 1
+}
+
+# Whitespace errors in the staged diff.
+git diff --cached --check || fail "whitespace errors in the staged diff"
+
+# A changed standard must come with an updated checksum, deliberately.
+staged=$(git diff --cached --name-only)
+if printf '%s\n' "$staged" | grep -qx 'AGENTS.md' &&
+   ! printf '%s\n' "$staged" | grep -qx 'AGENTS.sha256'; then
+  fail "AGENTS.md changed without AGENTS.sha256; update the checksum intentionally"
+fi
+if printf '%s\n' "$staged" | grep -qx 'variants/modular/AGENTS.md' &&
+   ! printf '%s\n' "$staged" | grep -qx 'variants/modular/AGENTS.sha256'; then
+  fail "the modular core changed without its checksum; run make build"
+fi
+
+# No obvious secrets.
+python3 scripts/check_secrets.py >/dev/null ||
+  fail "possible secret detected; run python3 scripts/check_secrets.py"
+
+# Checksums and download copies, when docs/ is present.
+if [ -f docs/AGENTS.md ]; then
+  python3 scripts/check_integrity.py >/dev/null ||
+    fail "integrity check failed; run python3 scripts/check_integrity.py"
+fi
+
+printf 'pre-commit: ok\n'

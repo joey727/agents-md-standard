@@ -1,0 +1,82 @@
+name: Bug report
+description: Report a problem with the standard, the site, or the scripts.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Do not include secrets, credentials, or real
+        personal data in an issue. For a security vulnerability, use the
+        private process in `SECURITY.md` instead.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the problem and where you saw it.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - The standard text (AGENTS.md)
+        - The documentation site
+        - Build or validation scripts
+        - The modular variant
+        - An example PROJECT.md
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The release tag or commit SHA you are looking at.
+      placeholder: v1.0.0 or a commit SHA
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How to reproduce
+      description: Exact steps, commands, or a link. If it is a site issue, include the page and browser.
+      placeholder: |
+        1. Run `make build`
+        2. Open ...
+        3. See ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: Include the full error or screenshot if relevant.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, browser, and anything else that matters.
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I removed secrets, credentials, and real personal data from this report.
+          required: true
+        - label: I searched existing issues before opening this one.
+          required: true

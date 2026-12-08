@@ -1,0 +1,76 @@
+name: Rule change
+description: Propose a change to the standard itself (AGENTS.md).
+title: "[Rule change]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `AGENTS.md` is human-owned and locked for agents. A rule change is a
+        deliberate process, not a pull request that edits the file first. State
+        the problem, the exact wording, and a real case where the current rule
+        fails.
+
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: The section number and title, for example "3.5 Performance, Load & Scalability".
+      placeholder: "3.5 Performance, Load & Scalability"
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      description: Quote the rule you want to change. Do not paraphrase.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What fails today? Give a concrete case, not a preference.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed wording
+      description: The exact replacement text, or the smallest edit that fixes the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Does this change existing work, invalidate a report, or require a major version? What must adopters do?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: version
+    attributes:
+      label: Version impact
+      options:
+        - Patch: clarification, no change in meaning
+        - Minor: adds a rule or section, existing work stays valid
+        - Major: changes or removes an existing rule
+        - Unsure, please advise
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I read GOVERNANCE.md and the contribution rules.
+          required: true
+        - label: I did not open this to bypass a rule that is inconvenient for one task.
+          required: true
+        - label: This proposal does not weaken a safety or verification rule without saying so explicitly.
+          required: true

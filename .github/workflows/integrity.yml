@@ -1,0 +1,41 @@
+name: Standard integrity
+
+on:
+  push:
+    paths:
+      - AGENTS.md
+      - AGENTS.sha256
+      - PROJECT.template.md
+      - VERSION
+      - docs/**
+      - variants/**
+      - examples/**
+      - scripts/check_integrity.py
+      - site/assets/img/social-preview.png
+  pull_request:
+    paths:
+      - AGENTS.md
+      - AGENTS.sha256
+      - PROJECT.template.md
+      - VERSION
+      - docs/**
+      - variants/**
+      - examples/**
+      - scripts/check_integrity.py
+      - site/assets/img/social-preview.png
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify checksums and download copies
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Verify
+        run: python3 scripts/check_integrity.py

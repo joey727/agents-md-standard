@@ -1,0 +1,13 @@
+# The human owner decides changes to the standard and the published output.
+* @Joey727
+
+AGENTS.md @Joey727
+AGENTS.sha256 @Joey727
+variants/ @Joey727
+docs/ @Joey727
+site/ @Joey727
+scripts/ @Joey727
+.github/ @Joey727
+
+# Examples can be changed by contributors, but still need a review.
+examples/ @Joey727

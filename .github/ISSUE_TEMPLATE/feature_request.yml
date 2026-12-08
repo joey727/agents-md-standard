@@ -1,0 +1,61 @@
+name: Feature request
+description: Propose a change to the standard, the docs, or the tooling.
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The standard is deliberately small and stable. A good proposal names the
+        problem, the smallest change that solves it, and the cost of the change.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can an agent or a human not do today? Who is affected?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: The smallest concrete change. Quote the section or file if you can.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What else did you consider, and why is this better?
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - The standard text (AGENTS.md)
+        - The documentation site
+        - Build or validation scripts
+        - The modular variant
+        - An example PROJECT.md
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: cost
+    attributes:
+      label: Cost and compatibility
+      description: Does it add a dependency, a mandatory step, or break existing adopters?
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Confirmations
+      options:
+        - label: I read the relevant section of AGENTS.md and the FAQ.
+          required: true
+        - label: This proposal does not weaken a safety or verification rule.
+          required: true

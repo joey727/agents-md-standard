@@ -1,0 +1,19 @@
+# Normalize text so a Windows checkout does not rewrite the standard.
+* text=auto eol=lf
+
+# Binary media
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+
+# Generated output: keep the diff available, but do not count it as source.
+docs/** linguist-generated=true
+docs/** linguist-documentation=true
+variants/modular/** linguist-generated=true
+AGENTS.md linguist-documentation=true
