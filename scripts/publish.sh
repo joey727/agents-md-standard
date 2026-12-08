@@ -146,6 +146,7 @@ fi
 say "Creating tag $TAG"
 if git rev-parse "$TAG" >/dev/null 2>&1; then
   echo "tag already exists"
+  run git push origin "$TAG"
 else
   run git tag -a "$TAG" -m "AGENTS.md Standard $VERSION"
   run git push origin "$TAG"
