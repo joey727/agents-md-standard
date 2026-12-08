@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "AGENTS.md Standard"
+message: "If you use this standard in your projects, please cite it as below."
+type: software
+authors:
+  - family-names: Sackey
+    given-names: Joshua
+    alias: Joey727
+    website: "https://github.com/Joey727"
+repository-code: "https://github.com/Joey727/agents-md-standard"
+url: "https://joey727.github.io/agents-md-standard/"
+abstract: >-
+  A workflow and verification standard for AI coding agents. It defines a
+  risk-tiered workflow, a mandatory verification gate, live-preview evidence,
+  a security baseline (including prompt-injection and supply-chain rules), and
+  a required end-of-task report. The standard text is licensed CC BY 4.0; the
+  scripts and templates are licensed MIT.
+version: "1.0.0"
+date-released: "2026-12-08"
+license: MIT
+license-url: "https://github.com/Joey727/agents-md-standard/blob/main/LICENSE"
+keywords:
+  - ai-agents
+  - coding-agents
+  - software-engineering
+  - code-review
+  - testing
+  - security
+  - prompt-injection
+  - agents-md
