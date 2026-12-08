@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The workflow · AGENTS.md Standard</title>
+  <meta name="description" content="Eight phases, in order, scaled to risk. No phase is skipped; trivial work just makes each one short.">
+  <link rel="canonical" href="https://joey727.github.io/agents-md-standard/workflow.html">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AGENTS.md Standard">
+  <meta property="og:title" content="The workflow · AGENTS.md Standard">
+  <meta property="og:description" content="Eight phases, in order, scaled to risk. No phase is skipped; trivial work just makes each one short.">
+  <meta property="og:url" content="https://joey727.github.io/agents-md-standard/workflow.html">
+  <meta property="og:image" content="https://joey727.github.io/agents-md-standard/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The workflow · AGENTS.md Standard">
+  <meta name="twitter:description" content="Eight phases, in order, scaled to risk. No phase is skipped; trivial work just makes each one short.">
+  <meta name="twitter:image" content="https://joey727.github.io/agents-md-standard/assets/img/social-preview.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="alternate" type="text/markdown" href="AGENTS.md" title="AGENTS.md">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var stored = localStorage.getItem("agents-theme");
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          stored === "light" || stored === "dark" ? stored : dark ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"The workflow","name":"The workflow","description":"Eight phases, in order, scaled to risk. No phase is skipped; trivial work just makes each one short.","url":"https://joey727.github.io/agents-md-standard/workflow.html","inLanguage":"en","author":{"@type":"Person","name":"Joshua Sackey","url":"https://github.com/Joey727"},"publisher":{"@type":"Person","name":"Joshua Sackey","url":"https://github.com/Joey727"},"isPartOf":{"@type":"WebSite","name":"AGENTS.md Standard","url":"https://joey727.github.io/agents-md-standard/"}}</script>
+</head>
+<body class="layout-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="AGENTS.md Standard home">
+        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        <span>AGENTS.md <b>Standard</b></span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary"><a class="nav-link" href="workflow.html" aria-current="page">Workflow</a>
+<a class="nav-link" href="tiers.html">Tiers</a>
+<a class="nav-link" href="verification.html">Verify</a>
+<a class="nav-link" href="security.html">Security</a>
+<a class="nav-link" href="standard.html">The standard</a></nav>
+
+      <div class="header-actions">
+        <button class="icon-btn js-search" type="button" aria-label="Search" title="Search (Ctrl or Cmd + K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        </button>
+        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" title="Toggle light and dark">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
+        </a>
+        <button class="icon-btn js-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-panel" id="mobile-panel" hidden>
+      <nav aria-label="Mobile primary"><a class="nav-link" href="workflow.html" aria-current="page">Workflow</a>
+<a class="nav-link" href="tiers.html">Tiers</a>
+<a class="nav-link" href="verification.html">Verify</a>
+<a class="nav-link" href="security.html">Security</a>
+<a class="nav-link" href="standard.html">The standard</a></nav>
+      <div class="mobile-docs"><nav class="sidebar-nav" aria-label="Documentation">
+<p class="sidebar-title">Start here</p><ul>
+<li><a href="why.html">Why</a></li>
+<li><a href="adoption.html">Adoption</a></li>
+</ul>
+<p class="sidebar-title">The method</p><ul>
+<li class="current"><a href="workflow.html">Workflow</a></li>
+<li><a href="tiers.html">Tiers</a></li>
+<li><a href="verification.html">Verify</a></li>
+<li><a href="preview.html">Live preview</a></li>
+<li><a href="report.html">Report</a></li>
+</ul>
+<p class="sidebar-title">Reference</p><ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="modular.html">Modular variant</a></li>
+<li><a href="examples.html">Examples</a></li>
+<li><a href="standard.html">The standard</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul>
+<p class="sidebar-title">Project</p><ul>
+<li><a href="changelog.html">Changelog</a></li>
+<li><a href="contributing.html">Contributing</a></li>
+</ul>
+</nav></div>
+      <a class="mobile-docs-link" href="why.html">All documentation &rarr;</a>
+    </div>
+  </header>
+
+  <div class="shell"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
+<p class="sidebar-title">Start here</p><ul>
+<li><a href="why.html">Why</a></li>
+<li><a href="adoption.html">Adoption</a></li>
+</ul>
+<p class="sidebar-title">The method</p><ul>
+<li class="current"><a href="workflow.html">Workflow</a></li>
+<li><a href="tiers.html">Tiers</a></li>
+<li><a href="verification.html">Verify</a></li>
+<li><a href="preview.html">Live preview</a></li>
+<li><a href="report.html">Report</a></li>
+</ul>
+<p class="sidebar-title">Reference</p><ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="modular.html">Modular variant</a></li>
+<li><a href="examples.html">Examples</a></li>
+<li><a href="standard.html">The standard</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul>
+<p class="sidebar-title">Project</p><ul>
+<li><a href="changelog.html">Changelog</a></li>
+<li><a href="contributing.html">Contributing</a></li>
+</ul>
+</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">The method</p><h1>The workflow</h1><p class="lede">Eight phases, in order, scaled to risk. No phase is skipped; trivial work just makes each one short.</p></header><div class="prose-flow"><figure class="figure reveal">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">The eight-phase agent workflow</title>
+  <desc id="wf-desc">A snake-shaped diagram of eight phases: clarify, explore, plan, test-first, implement, verify, review, report. Each phase pulses in sequence.</desc>
+  <style>
+    .bg { fill: #0a1020; stroke: #1c2942; }
+    .grid { stroke: #141d30; stroke-width: 1; }
+    .eyebrow { fill: #7c8aa8; font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; }
+    .head { fill: #e8eefb; font: 650 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .note { fill: #64748b; font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .card { fill: #0d1424; stroke: #223049; stroke-width: 1.2; }
+    .card-hot { animation: hot 8s ease-in-out infinite; }
+    .num-bg { fill: rgba(139,147,255,.13); stroke: #8b93ff; stroke-width: 1; }
+    .num { fill: #a5b4fc; font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .phase { fill: #eef3ff; font: 640 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .sub { fill: #93a1bb; font: 400 9.8px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .wire { fill: none; stroke: #2a3a5a; stroke-width: 1.4; stroke-dasharray: 4 6; animation: dash 1.4s linear infinite; }
+    .arrow { fill: none; stroke: #3b4c70; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #22d3ee; filter: drop-shadow(0 0 4px #22d3ee); }
+    @keyframes hot {
+      0%, 100% { stroke: #223049; }
+      5%, 10% { stroke: #8b93ff; }
+      18% { stroke: #223049; }
+    }
+    @keyframes dash { to { stroke-dashoffset: -20; } }
+    @keyframes travel {
+      0% { offset-distance: 0%; opacity: 0; }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { offset-distance: 100%; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-hot, .wire, .dot { animation: none !important; }
+    }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="879" height="379" rx="20"/>
+  <g class="grid" opacity=".55">
+    <path d="M0 76h880M0 304h880"/>
+    <path d="M220 0v380M440 0v380M660 0v380"/>
+  </g>
+
+  <text class="eyebrow" x="24" y="34">THE WORKFLOW</text>
+  <text class="head" x="24" y="59">Eight phases. No silent skips.</text>
+  <text class="note" x="856" y="34" text-anchor="end">risk-tiered · evidence-first</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect class="card card-hot" x="21" y="96" width="196" height="92" rx="13" style="animation-delay:0s"/>
+    <circle class="num-bg" cx="45" cy="122" r="12"/>
+    <text class="num" x="45" y="126" text-anchor="middle">1</text>
+    <text class="phase" x="67" y="127">Clarify</text>
+    <text class="sub" x="37" y="157">Restate the task and define</text>
+    <text class="sub" x="37" y="172">what “done” looks like.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="235" y="96" width="196" height="92" rx="13" style="animation-delay:1s"/>
+    <circle class="num-bg" cx="259" cy="122" r="12"/>
+    <text class="num" x="259" y="126" text-anchor="middle">2</text>
+    <text class="phase" x="281" y="127">Explore</text>
+    <text class="sub" x="251" y="157">Read the code, tests and</text>
+    <text class="sub" x="251" y="172">PROJECT.md before changing.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="449" y="96" width="196" height="92" rx="13" style="animation-delay:2s"/>
+    <circle class="num-bg" cx="473" cy="122" r="12"/>
+    <text class="num" x="473" y="126" text-anchor="middle">3</text>
+    <text class="phase" x="495" y="127">Plan</text>
+    <text class="sub" x="465" y="157">Files, approach, risks,</text>
+    <text class="sub" x="465" y="172">tests. In writing.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="663" y="96" width="196" height="92" rx="13" style="animation-delay:3s"/>
+    <circle class="num-bg" cx="687" cy="122" r="12"/>
+    <text class="num" x="687" y="126" text-anchor="middle">4</text>
+    <text class="phase" x="709" y="127">Test-first</text>
+    <text class="sub" x="679" y="157">A failing test before the fix,</text>
+    <text class="sub" x="679" y="172">for the right reason.</text>
+  </g>
+
+  <!-- Row 1 connectors -->
+  <path class="wire" d="M217 142h18"/>
+  <path class="wire" d="M431 142h18"/>
+  <path class="wire" d="M645 142h18"/>
+  <path class="arrow" d="M228 138l4 4-4 4M442 138l4 4-4 4M656 138l4 4-4 4"/>
+
+  <!-- Snake down -->
+  <path class="wire" d="M761 188v50"/>
+  <path class="arrow" d="M757 234l4 4-4 4"/>
+
+  <!-- Row 2: right to left -->
+  <g>
+    <rect class="card card-hot" x="663" y="238" width="196" height="92" rx="13" style="animation-delay:4s"/>
+    <circle class="num-bg" cx="687" cy="264" r="12"/>
+    <text class="num" x="687" y="268" text-anchor="middle">5</text>
+    <text class="phase" x="709" y="269">Implement</text>
+    <text class="sub" x="679" y="299">Small increments. Fast checks</text>
+    <text class="sub" x="679" y="314">after each one.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="449" y="238" width="196" height="92" rx="13" style="animation-delay:5s"/>
+    <circle class="num-bg" cx="473" cy="264" r="12"/>
+    <text class="num" x="473" y="268" text-anchor="middle">6</text>
+    <text class="phase" x="495" y="269">Verify</text>
+    <text class="sub" x="465" y="299">Run the gate. Drive the real</text>
+    <text class="sub" x="465" y="314">app, don't judge the diff.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="235" y="238" width="196" height="92" rx="13" style="animation-delay:6s"/>
+    <circle class="num-bg" cx="259" cy="264" r="12"/>
+    <text class="num" x="259" y="268" text-anchor="middle">7</text>
+    <text class="phase" x="281" y="269">Review</text>
+    <text class="sub" x="251" y="299">Read your own diff like a</text>
+    <text class="sub" x="251" y="314">skeptical reviewer.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="21" y="238" width="196" height="92" rx="13" style="animation-delay:7s"/>
+    <circle class="num-bg" cx="45" cy="264" r="12"/>
+    <text class="num" x="45" y="268" text-anchor="middle">8</text>
+    <text class="phase" x="67" y="269">Report</text>
+    <text class="sub" x="37" y="299">What ran, what didn't,</text>
+    <text class="sub" x="37" y="314">what needs a decision.</text>
+  </g>
+
+  <!-- Row 2 connectors (leftward) -->
+  <path class="wire" d="M645 284h-18"/>
+  <path class="wire" d="M431 284h-18"/>
+  <path class="wire" d="M217 284h-18"/>
+  <path class="arrow" d="M634 280l-4 4 4 4M420 280l-4 4 4 4M206 280l-4 4 4 4"/>
+
+  <circle class="dot" cx="761" cy="220" r="3"/>
+</svg>
+
+  <figcaption>Eight phases, in order. The sequence is a loop: verification can send you back to plan or implement.</figcaption>
+</figure>
+
+<div class="callout callout-info">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  <p><b>This is not a waterfall.</b> If verification finds a wrong assumption, go back to the plan. If it finds a missing edge, go back to test-first. The order is there to stop you from coding before you understand, not to stop you from learning.</p>
+</div>
+
+<h2>1. Clarify</h2>
+<p>
+  Restate the task in your own words and define what observable result means
+  &ldquo;done&rdquo;. If the request is ambiguous, ask one focused question before
+  writing code. If you cannot ask, state the assumption and the cost of being wrong.
+</p>
+<ul>
+  <li><b>Produce:</b> a one-paragraph restatement and 2&ndash;5 acceptance criteria, each something you could demonstrate.</li>
+  <li><b>Check:</b> the criteria describe behavior, not implementation (&ldquo;expired tokens return 401&rdquo;, not &ldquo;add a check&rdquo;).</li>
+  <li><b>Fails when:</b> the agent starts editing during the restatement, or the criteria are so vague that any diff satisfies them.</li>
+</ul>
+
+<h2>2. Explore</h2>
+<p>
+  Read before you write. The relevant code, the tests around it, the conventions,
+  the error handling, and <code>PROJECT.md</code>. Find the existing pattern and
+  follow it. Find the thing that will break and say so now.
+</p>
+<ul>
+  <li><b>Produce:</b> the files and boundaries involved, the existing pattern you will match, and any surprising constraint.</li>
+  <li><b>Check:</b> you can explain how the current behavior works without hand-waving.</li>
+  <li><b>Fails when:</b> the agent invents a new pattern in a codebase that already has one, or edits a file it never read.</li>
+</ul>
+
+<h2>3. Plan</h2>
+<p>
+  Write the plan before the code: the files, the approach, the risks, the tests,
+  and the rollback. Keep it proportional. A Tier 1 plan is a few bullets; a Tier 3
+  plan is a short design note.
+</p>
+<ul>
+  <li><b>Produce:</b> ordered steps, the test list, the risk list, and the acceptance criteria mapped to evidence.</li>
+  <li><b>Check:</b> every step has a verification; every risk has a mitigation or an explicit acceptance.</li>
+  <li><b>Fails when:</b> the plan is a restatement of the request, or the tests are &ldquo;run the suite&rdquo; with no new case.</li>
+</ul>
+
+<h2>4. Test-first</h2>
+<p>
+  Write the test that should pass when the change is correct, and watch it fail for
+  the right reason. For a bug fix, reproduce the bug first. For a new behavior,
+  assert the behavior before implementing it.
+</p>
+<ul>
+  <li><b>Produce:</b> the failing test, its failure message, and why that message proves the test is exercising the change.</li>
+  <li><b>Check:</b> the test fails on the current code and would fail if the fix were reverted.</li>
+  <li><b>Fails when:</b> the test passes before the change, tests a mock instead of the behavior, or asserts so little that it cannot fail.</li>
+</ul>
+
+<h2>5. Implement</h2>
+<p>
+  Make the smallest change that satisfies the tests. Match the surrounding code:
+  naming, error style, logging, layering, and dependency choices. Do not refactor
+  unrelated code in the same change.
+</p>
+<ul>
+  <li><b>Produce:</b> the change, in small increments, with fast checks after each increment.</li>
+  <li><b>Check:</b> the diff contains only what the plan called for, plus justified discoveries.</li>
+  <li><b>Fails when:</b> scope grows silently, a dependency is added without verification, or the change is too large to review.</li>
+</ul>
+
+<h2>6. Verify</h2>
+<p>
+  Run the gate. Then drive the actual behavior: the real server, the real request,
+  the real browser, the real CLI. Passing tests are necessary but not sufficient.
+  Check the console and the network, not just the happy screen.
+</p>
+<ul>
+  <li><b>Produce:</b> commands, outputs, the behavioral transcript, and the preview link or a specific <code>NONE: &lt;reason&gt;</code>.</li>
+  <li><b>Check:</b> happy path, at least two edges, and at least one failure. Every applicable check has a result.</li>
+  <li><b>Fails when:</b> the agent reports &ldquo;tests pass&rdquo; and stops, or marks a check passed without running it.</li>
+</ul>
+
+<h2>7. Review</h2>
+<p>
+  Read your own diff as if someone else wrote it. Look for accidental scope,
+  leftover debug code, incomplete error handling, a test that cannot fail, a secret,
+  a race, or a behavior change for an existing caller.
+</p>
+<ul>
+  <li><b>Produce:</b> the review findings and the fixes, or a clear statement that you checked and found nothing.</li>
+  <li><b>Check:</b> you read every changed line and at least one adjacent file.</li>
+  <li><b>Fails when:</b> the review is &ldquo;looks good&rdquo; with no specifics, or the agent reviews the summary instead of the diff.</li>
+</ul>
+
+<h2>8. Report</h2>
+<p>
+  End with the report format. What changed, what was verified, what was not, what
+  needs a decision, and what you would do next. Short is fine. Silent is not.
+</p>
+<ul>
+  <li><b>Produce:</b> the report, using the tier&rsquo;s format, with real commands and outputs.</li>
+  <li><b>Check:</b> every claim maps to a command or an observation; every skipped item is named.</li>
+  <li><b>Fails when:</b> the report contains adjectives instead of evidence, or omits a failure the agent saw.</li>
+</ul>
+
+<h2>What each tier shortens</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Phase</th><th>Tier 1 &middot; Small</th><th>Tier 2 &middot; Standard</th><th>Tier 3 &middot; Critical</th></tr></thead>
+  <tbody>
+    <tr><td>Clarify</td><td>One sentence</td><td>Criteria written down</td><td>Criteria + threat model</td></tr>
+    <tr><td>Explore</td><td>The file and its test</td><td>Boundaries and callers</td><td>Data flow and trust boundaries</td></tr>
+    <tr><td>Plan</td><td>Bullets</td><td>Written plan</td><td>Design note + rollback</td></tr>
+    <tr><td>Test-first</td><td>One regression test</td><td>Acceptance + edges</td><td>Acceptance + edges + negative security</td></tr>
+    <tr><td>Implement</td><td>Minimal diff</td><td>Small increments</td><td>Feature-flagged, reversible</td></tr>
+    <tr><td>Verify</td><td>Gate + one real run</td><td>Gate + preview walkthrough</td><td>Gate + measured performance + independent review where possible</td></tr>
+    <tr><td>Review</td><td>Self-review of the diff</td><td>Self-review + a focused second pass</td><td>Independent review where possible, or an explicit note that none was performed</td></tr>
+    <tr><td>Report</td><td>Short form</td><td>Full form</td><td>Full form + operational notes</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>The phase checklist</h2>
+<ul>
+  <li>I can state the acceptance criteria without looking at the diff.</li>
+  <li>I read every file I changed, and the test around it.</li>
+  <li>The plan names the tests, the risks, and the rollback.</li>
+  <li>I saw the new test fail for the right reason before it passed.</li>
+  <li>The diff contains no unrelated changes.</li>
+  <li>I ran the full gate, not a subset I expected to pass.</li>
+  <li>I drove the changed behavior end to end, including a failure path.</li>
+  <li>I read my own diff line by line.</li>
+  <li>The report names everything I did not run.</li>
+</ul>
+
+<p style="margin-top:2rem;"><a class="btn btn-ghost" href="verification.html">Next: the verification gate &rarr;</a></p>
+</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="adoption.html"><span>Previous</span>Adoption</a><a class="pager-next" href="tiers.html"><span>Next</span>Tiers</a></nav></main><aside class="toc-col"></aside></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.svg" alt="" width="26" height="26">
+          <span>AGENTS.md <b>Standard</b></span>
+        </a>
+        <p>A workflow and verification standard for AI coding agents.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="footer-title">Method</p>
+          <a href="workflow.html">Workflow</a>
+          <a href="tiers.html">Tiers</a>
+          <a href="verification.html">Verification gate</a>
+          <a href="report.html">Report format</a>
+        </div>
+        <div>
+          <p class="footer-title">Reference</p>
+          <a href="security.html">Security</a>
+          <a href="standard.html">The standard</a>
+          <a href="examples.html">Examples</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div>
+          <p class="footer-title">Project</p>
+          <a href="https://github.com/Joey727/agents-md-standard">GitHub</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="contributing.html">Contributing</a>
+          <a href="https://github.com/Joey727/agents-md-standard/blob/main/LICENSE">License</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>v1.0.0</span>
+      <span>AGENTS.md sha256 <code>edb6f376d5ad&hellip;</code></span>
+      <span>Text CC BY 4.0 &middot; Code MIT</span>
+      <span>&copy; 2026 Joshua Sackey</span>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-label="Search the documentation">
+    <div class="search-form">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="search-input" type="search" placeholder="Search the standard&hellip;" autocomplete="off" spellcheck="false" aria-label="Search query">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
+    <p class="search-hint">Search titles, sections, and page text. <kbd>&uarr;</kbd> <kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open.</p>
+  </dialog>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

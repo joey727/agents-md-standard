@@ -1,0 +1,106 @@
+<figure class="figure reveal">
+  {{include:assets/img/gate.svg}}
+  <figcaption>The gate is a set of questions with evidence, not a feeling of readiness.</figcaption>
+</figure>
+
+<div class="callout callout-danger">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  <p><b>&ldquo;Tests pass&rdquo; is not verification.</b> It is one input. Verification asks whether the changed behavior was observed, whether the failure paths were exercised, and whether the security boundary was tested.</p>
+</div>
+
+<h2>What &ldquo;done&rdquo; means</h2>
+<p>
+  A change is done when every applicable check has a result, every result is backed
+  by something you can inspect, and every check that did not run is named in the
+  report. &ldquo;Applicable&rdquo; is decided by the tier and by the code you touched.
+</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Check</th><th>What counts as evidence</th><th>What does not count</th></tr></thead>
+  <tbody>
+    <tr><td><b>Lint</b></td><td>The command and its output, with zero new findings against the baseline.</td><td>&ldquo;The editor showed no squiggles.&rdquo;</td></tr>
+    <tr><td><b>Types</b></td><td>The type-check command and its exit status.</td><td>&ldquo;It compiles in my head.&rdquo;</td></tr>
+    <tr><td><b>Tests</b></td><td>The test command, the count, and the new cases. The failure message from before the fix.</td><td>&ldquo;The suite is green&rdquo; with no command or count.</td></tr>
+    <tr><td><b>Build</b></td><td>A build from a clean state, with the artifact or exit status.</td><td>A dev server that was already running.</td></tr>
+    <tr><td><b>Behavior</b></td><td>A real request, click, or CLI invocation with the observed result.</td><td>Reading the diff and concluding it should work.</td></tr>
+    <tr><td><b>Preview</b></td><td>A URL, credentials, steps, expected result, and the agent&rsquo;s transcript of driving it.</td><td>&ldquo;You can run it locally.&rdquo;</td></tr>
+    <tr><td><b>Performance</b></td><td>Numbers from the same environment and dataset, before and after, at the target load.</td><td>&ldquo;It feels fast.&rdquo; Or a microbenchmark of the wrong thing.</td></tr>
+    <tr><td><b>Security</b></td><td>Scan results, dependency verification, and negative tests that prove rejection.</td><td>&ldquo;No obvious issues.&rdquo;</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Test quality</h2>
+<p>A test that cannot fail is worse than no test: it creates false confidence. The standard asks for four things.</p>
+<ol>
+  <li><b>Write it first.</b> Watch it fail for the right reason. A test that passes before the change is not testing the change.</li>
+  <li><b>Mutate it once.</b> On a scratch copy, break the implementation and confirm the test fails. If the test still passes, it is decoration.</li>
+  <li><b>Cover the edges.</b> Empty, one, many, maximum, negative, expired, duplicate, missing, malformed. Pick the two that matter for this change.</li>
+  <li><b>Test the failure.</b> The error path, the denied role, the timeout, the retry, the partial write. Happy paths are the easy half.</li>
+</ol>
+
+<div class="callout callout-ok">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+  <p><b>Property tests and fuzzing are welcome, not mandatory.</b> Use them where the input space is large or the parser is security-sensitive. A focused example test is better than a vague property that only checks &ldquo;does not crash&rdquo;.</p>
+</div>
+
+<h2>Behavioral verification</h2>
+<p>
+  The agent must exercise the change the way a user or caller will. At minimum:
+</p>
+<ul>
+  <li><b>One happy path</b> that demonstrates the acceptance criteria.</li>
+  <li><b>Two edges</b> that are plausible in production, not contrived.</li>
+  <li><b>One failure</b> that proves the error handling or authorization works.</li>
+</ul>
+<p>
+  For a UI change, that means a browser: the page loads, the interaction works,
+  the console has no new errors, and the network tab shows the expected calls.
+  For an API, that means a real request with a real payload. For a CLI, that means
+  the command and its output. For a library, that means a small consumer program.
+</p>
+
+<h2>Performance and load</h2>
+<p>
+  Performance evidence is required when the change touches a hot path, a startup
+  path, a query, a serialization format, or anything with an SLO. Otherwise, say
+  <code>N/A: no hot path; this change only affects the settings page render</code>.
+</p>
+<ul>
+  <li>Measure the same thing before and after, on the same machine, with the same data.</li>
+  <li>Report the percentile that matters (p50, p95, p99), not the average alone.</li>
+  <li>State the load and the dataset size. A number without a load is not a result.</li>
+  <li>If you miss the target, report it with the gap. Do not round it away.</li>
+  <li>Never run a load test against production or a shared environment without permission.</li>
+</ul>
+
+<h2>Security checks</h2>
+<p>
+  The baseline is: secret scan, dependency verification, static analysis where
+  available, and negative tests for the authorization and input handling you
+  touched. Tier 3 adds the full checklist and independent review.
+  <a href="security.html">Read the security section &rarr;</a>
+</p>
+
+<h2>Record the baseline</h2>
+<p>
+  &ldquo;Zero new findings&rdquo; only means something if you know what the old
+  findings were. Before changing code, run the gate and record the failures in
+  <code>PROJECT.md</code>: failing tests, lint warnings, type errors, and open
+  vulnerabilities. The agent is responsible for not making the baseline worse, not
+  for fixing everything it inherits.
+</p>
+
+<h2>What does not count</h2>
+<ul>
+  <li>&ldquo;The tests should pass.&rdquo; Run them.</li>
+  <li>&ldquo;I added a test.&rdquo; Did you see it fail first?</li>
+  <li>&ldquo;The build works.&rdquo; From a clean state, or a warm cache?</li>
+  <li>&ldquo;The preview is running.&rdquo; Did you open it and follow the path?</li>
+  <li>&ldquo;No security issues.&rdquo; What did you scan, and what did you try to break?</li>
+  <li>&ldquo;Performance is fine.&rdquo; Compared to what, at what load?</li>
+  <li>&ldquo;It works on my machine.&rdquo; That is the sentence the standard exists to retire.</li>
+</ul>
+
+<p style="margin-top:2rem;"><a class="btn btn-ghost" href="preview.html">Next: the live preview &rarr;</a></p>

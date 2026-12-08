@@ -1,0 +1,78 @@
+<p class="lede" style="font-size:1.08rem;color:var(--muted);">
+  A good <code>PROJECT.md</code> is short, current, and copy-pasteable. These examples
+  show the shape for four common repository types. Steal the structure; replace
+  every command with your own.
+</p>
+
+<div class="card-grid two" style="margin-top:2rem;">
+  <a class="card" href="https://github.com/Joey727/agents-md-standard/blob/main/examples/web-app/PROJECT.md" style="text-decoration:none;">
+    <span class="pill">Next.js + Postgres</span>
+    <h3 style="margin-top:12px;">Web application &rarr;</h3>
+    <p>A server-rendered app with a database, auth, and a preview flow. Shows how to record migrations, seeds, and browser checks.</p>
+  </a>
+  <a class="card" href="https://github.com/Joey727/agents-md-standard/blob/main/examples/api/PROJECT.md" style="text-decoration:none;">
+    <span class="pill">FastAPI + Redis</span>
+    <h3 style="margin-top:12px;">HTTP API &rarr;</h3>
+    <p>A JSON API with background jobs and rate limits. Shows how to record load targets, contract tests, and negative auth tests.</p>
+  </a>
+  <a class="card" href="https://github.com/Joey727/agents-md-standard/blob/main/examples/monorepo/PROJECT.md" style="text-decoration:none;">
+    <span class="pill">pnpm workspaces</span>
+    <h3 style="margin-top:12px;">Monorepo &rarr;</h3>
+    <p>Several apps and packages with shared tooling. Shows scoped commands, affected-only tests, and ownership boundaries.</p>
+  </a>
+  <a class="card" href="https://github.com/Joey727/agents-md-standard/blob/main/examples/cli/PROJECT.md" style="text-decoration:none;">
+    <span class="pill">Go + cobra</span>
+    <h3 style="margin-top:12px;">Command-line tool &rarr;</h3>
+    <p>A distributable CLI. Shows how to verify output, exit codes, and cross-platform builds without a browser preview.</p>
+  </a>
+</div>
+
+<h2>An excerpt</h2>
+<p>This is the command table from the web-app example. Note the status column: it is a claim with a date, not a decoration.</p>
+<div class="code-block"><pre><code class="language-markdown">## Commands
+
+| Purpose | Command | Status (verified / UNVERIFIED / N/A: reason) |
+|---|---|---|
+| Install | `pnpm install --frozen-lockfile` | verified 2026-12-05 |
+| Dev server | `pnpm dev` (port 3000) | verified 2026-12-05 |
+| Lint | `pnpm lint` | verified 2026-12-05 |
+| Format check | `pnpm format:check` | verified 2026-12-05 |
+| Type check | `pnpm typecheck` | verified 2026-12-05 |
+| Unit tests | `pnpm test` | verified 2026-12-05 |
+| Integration / E2E tests | `pnpm test:e2e` | verified 2026-12-05 |
+| Build | `pnpm build` | verified 2026-12-05 |
+| Seed demo data | `pnpm db:seed` | verified 2026-12-05 |
+| Start preview | `pnpm preview --host 127.0.0.1 --port 4173` | verified 2026-12-05 |
+| Load test | `k6 run load/smoke.js` | UNVERIFIED: k6 not installed |
+| Secret scan | `gitleaks detect --no-banner --redact` | verified 2026-12-05 |
+| Dependency scan | `pnpm audit --prod` | verified 2026-12-05 |
+| Static analysis (SAST) | `semgrep ci --config p/typescript` | verified 2026-12-05 |
+| Full gate | `pnpm check` | verified 2026-12-05 |</code></pre></div>
+
+<h2>What makes a good PROJECT.md</h2>
+<ul>
+  <li><b>Every command is real.</b> If you have not run it, mark it <code>UNVERIFIED</code>. A plausible command is worse than a missing one.</li>
+  <li><b>The baseline is recorded.</b> Failing tests, lint warnings, type errors, and known vulnerabilities before the agent starts. Otherwise &ldquo;no new findings&rdquo; is meaningless.</li>
+  <li><b>Targets are numbers.</b> p99, requests per second, dataset size, SLO. &ldquo;Fast&rdquo; is not a target.</li>
+  <li><b>Constraints are explicit.</b> Compliance regime, data residency, no-go modules, ask-first areas.</li>
+  <li><b>Decisions are dated.</b> A short log stops the next agent from re-litigating a settled choice.</li>
+  <li><b>No secrets.</b> Environment variable names only. Never values.</li>
+  <li><b>It fits on a screen or two.</b> Detail belongs in the code, the tests, and the docs.</li>
+</ul>
+
+<h2>Write your own</h2>
+<p>
+  Start from the template. Fill in the commands by running them, in order, and
+  recording the actual output. Mark the ones you cannot run. Ten honest lines beat
+  a page of guesses.
+</p>
+<div class="code-block"><pre><code class="language-bash">cp PROJECT.template.md PROJECT.md
+$EDITOR PROJECT.md</code></pre></div>
+<p>
+  <a class="btn btn-ghost" href="https://github.com/Joey727/agents-md-standard/blob/main/PROJECT.template.md">Open PROJECT.template.md &rarr;</a>
+</p>
+
+<div class="callout callout-info">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  <p><b>PROJECT.md is agent-maintained, not agent-owned.</b> The agent updates the command status and the decisions log as it works. A human sets the targets, the constraints, and the baseline. When in doubt, the human edits it.</p>
+</div>

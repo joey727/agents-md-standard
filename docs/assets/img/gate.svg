@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" role="img" aria-labelledby="g-title g-desc">
+  <title id="g-title">The verification gate</title>
+  <desc id="g-desc">Six gates — lint, types, tests, build, behavior, security — must pass before a change is done. Anything not run is reported as unverified.</desc>
+  <style>
+    .bg { fill: #0a1020; stroke: #1c2942; }
+    .eyebrow { fill: #7c8aa8; font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; }
+    .head { fill: #e8eefb; font: 650 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .group { fill: #7c8aa8; font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.3px; }
+    .node { fill: #0d1424; stroke: #2a3a5a; stroke-width: 1.4; }
+    .node-hot { animation: pass 6s ease-in-out infinite; }
+    .icon { stroke: #34d399; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .label { fill: #dbe6f7; font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .sub { fill: #7c8aa8; font: 400 9.4px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .line { stroke: #2a3a5a; stroke-width: 1.4; stroke-dasharray: 4 6; animation: dash 1.6s linear infinite; }
+    .brace { stroke: #26324c; stroke-width: 1.2; fill: none; }
+    .done { fill: rgba(52,211,153,.12); stroke: #34d399; stroke-width: 1.4; }
+    .done-text { fill: #34d399; font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; }
+    .fail { fill: rgba(248,113,113,.08); stroke: #f87171; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .fail-text { fill: #f87171; font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @keyframes pass { 0%,100% { stroke: #2a3a5a; } 10%,18% { stroke: #34d399; } 30% { stroke: #2a3a5a; } }
+    @keyframes dash { to { stroke-dashoffset: -20; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="879" height="329" rx="20"/>
+  <text class="eyebrow" x="24" y="34">THE GATE</text>
+  <text class="head" x="24" y="59">Not done until it ran.</text>
+
+  <text class="group" x="60" y="96">AUTOMATED</text>
+  <text class="group" x="470" y="96">OBSERVED</text>
+  <text class="group" x="640" y="96">SECURITY</text>
+  <path class="brace" d="M60 104v8h300v-8M470 104v8h80v-8M640 104v8h120v-8"/>
+
+  <path class="line" d="M52 158h760"/>
+
+  <!-- Lint -->
+  <g>
+    <circle class="node node-hot" cx="80" cy="158" r="25" style="animation-delay:0s"/>
+    <path class="icon" d="M70 158l7 7 13-14"/>
+    <text class="label" x="80" y="202" text-anchor="middle">Lint</text>
+    <text class="sub" x="80" y="218" text-anchor="middle">zero new findings</text>
+  </g>
+  <!-- Types -->
+  <g>
+    <circle class="node node-hot" cx="205" cy="158" r="25" style="animation-delay:.7s"/>
+    <path class="icon" d="M195 158l7 7 13-14"/>
+    <text class="label" x="205" y="202" text-anchor="middle">Types</text>
+    <text class="sub" x="205" y="218" text-anchor="middle">zero errors</text>
+  </g>
+  <!-- Tests -->
+  <g>
+    <circle class="node node-hot" cx="330" cy="158" r="25" style="animation-delay:1.4s"/>
+    <path class="icon" d="M320 158l7 7 13-14"/>
+    <text class="label" x="330" y="202" text-anchor="middle">Tests</text>
+    <text class="sub" x="330" y="218" text-anchor="middle">new + full suite</text>
+  </g>
+  <!-- Build -->
+  <g>
+    <circle class="node node-hot" cx="455" cy="158" r="25" style="animation-delay:2.1s"/>
+    <path class="icon" d="M445 158l7 7 13-14"/>
+    <text class="label" x="455" y="202" text-anchor="middle">Build</text>
+    <text class="sub" x="455" y="218" text-anchor="middle">from a clean state</text>
+  </g>
+  <!-- Behavior -->
+  <g>
+    <circle class="node node-hot" cx="580" cy="158" r="25" style="animation-delay:2.8s"/>
+    <path class="icon" d="M570 158l7 7 13-14"/>
+    <text class="label" x="580" y="202" text-anchor="middle">Behavior</text>
+    <text class="sub" x="580" y="218" text-anchor="middle">drive the real flow</text>
+  </g>
+  <!-- Security -->
+  <g>
+    <circle class="node node-hot" cx="705" cy="158" r="25" style="animation-delay:3.5s"/>
+    <path class="icon" d="M695 158l7 7 13-14"/>
+    <text class="label" x="705" y="202" text-anchor="middle">Security</text>
+    <text class="sub" x="705" y="218" text-anchor="middle">scans + negative tests</text>
+  </g>
+
+  <!-- Done -->
+  <rect class="done" x="770" y="128" width="86" height="60" rx="12"/>
+  <text class="done-text" x="813" y="154" text-anchor="middle">DONE</text>
+  <text class="sub" x="813" y="172" text-anchor="middle">claims backed</text>
+  <path class="icon" d="M800 144l5 5 9-10" transform="translate(0,18)"/>
+
+  <!-- Off ramp -->
+  <rect class="fail" x="60" y="258" width="760" height="44" rx="10"/>
+  <path d="M82 280l8 8M90 280l-8 8" stroke="#f87171" stroke-width="1.8" stroke-linecap="round"/>
+  <text class="fail-text" x="110" y="284">Anything not run is “unverified”. Say it. Never mark it passed.</text>
+  <text class="sub" x="800" y="284" text-anchor="end">report the gap</text>
+</svg>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{meta_title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AGENTS.md Standard">
+  <meta property="og:title" content="{{meta_title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="https://joey727.github.io/agents-md-standard/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{meta_title}}">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="https://joey727.github.io/agents-md-standard/assets/img/social-preview.png">
+  <link rel="icon" href="{{base}}assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{base}}assets/site.css">
+  <link rel="alternate" type="text/markdown" href="{{base}}AGENTS.md" title="AGENTS.md">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var stored = localStorage.getItem("agents-theme");
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          stored === "light" || stored === "dark" ? stored : dark ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  {{jsonld}}
+</head>
+<body class="{{layout_class}}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{base}}index.html" aria-label="AGENTS.md Standard home">
+        <img src="{{base}}assets/img/logo.svg" alt="" width="30" height="30">
+        <span>AGENTS.md <b>Standard</b></span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary">{{nav}}</nav>
+
+      <div class="header-actions">
+        <button class="icon-btn js-search" type="button" aria-label="Search" title="Search (Ctrl or Cmd + K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        </button>
+        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" title="Toggle light and dark">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
+        </a>
+        <button class="icon-btn js-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-panel" id="mobile-panel" hidden>
+      <nav aria-label="Mobile primary">{{nav}}</nav>
+      <div class="mobile-docs">{{sidebar}}</div>
+      <a class="mobile-docs-link" href="{{base}}why.html">All documentation &rarr;</a>
+    </div>
+  </header>
+
+  {{content_shell}}
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="{{base}}index.html">
+          <img src="{{base}}assets/img/logo.svg" alt="" width="26" height="26">
+          <span>AGENTS.md <b>Standard</b></span>
+        </a>
+        <p>A workflow and verification standard for AI coding agents.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="footer-title">Method</p>
+          <a href="{{base}}workflow.html">Workflow</a>
+          <a href="{{base}}tiers.html">Tiers</a>
+          <a href="{{base}}verification.html">Verification gate</a>
+          <a href="{{base}}report.html">Report format</a>
+        </div>
+        <div>
+          <p class="footer-title">Reference</p>
+          <a href="{{base}}security.html">Security</a>
+          <a href="{{base}}standard.html">The standard</a>
+          <a href="{{base}}examples.html">Examples</a>
+          <a href="{{base}}faq.html">FAQ</a>
+        </div>
+        <div>
+          <p class="footer-title">Project</p>
+          <a href="https://github.com/Joey727/agents-md-standard">GitHub</a>
+          <a href="{{base}}changelog.html">Changelog</a>
+          <a href="{{base}}contributing.html">Contributing</a>
+          <a href="https://github.com/Joey727/agents-md-standard/blob/main/LICENSE">License</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>v{{version}}</span>
+      <span>AGENTS.md sha256 <code>{{agents_sha}}&hellip;</code></span>
+      <span>Text CC BY 4.0 &middot; Code MIT</span>
+      <span>&copy; {{year}} Joshua Sackey</span>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-label="Search the documentation">
+    <div class="search-form">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="search-input" type="search" placeholder="Search the standard&hellip;" autocomplete="off" spellcheck="false" aria-label="Search query">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
+    <p class="search-hint">Search titles, sections, and page text. <kbd>&uarr;</kbd> <kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open.</p>
+  </dialog>
+
+  <script src="{{base}}assets/site.js" defer></script>
+</body>
+</html>

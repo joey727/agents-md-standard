@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joey727.github.io/agents-md-standard/sitemap.xml

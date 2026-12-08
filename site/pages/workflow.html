@@ -1,0 +1,136 @@
+<figure class="figure reveal">
+  {{include:assets/img/workflow.svg}}
+  <figcaption>Eight phases, in order. The sequence is a loop: verification can send you back to plan or implement.</figcaption>
+</figure>
+
+<div class="callout callout-info">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  <p><b>This is not a waterfall.</b> If verification finds a wrong assumption, go back to the plan. If it finds a missing edge, go back to test-first. The order is there to stop you from coding before you understand, not to stop you from learning.</p>
+</div>
+
+<h2>1. Clarify</h2>
+<p>
+  Restate the task in your own words and define what observable result means
+  &ldquo;done&rdquo;. If the request is ambiguous, ask one focused question before
+  writing code. If you cannot ask, state the assumption and the cost of being wrong.
+</p>
+<ul>
+  <li><b>Produce:</b> a one-paragraph restatement and 2&ndash;5 acceptance criteria, each something you could demonstrate.</li>
+  <li><b>Check:</b> the criteria describe behavior, not implementation (&ldquo;expired tokens return 401&rdquo;, not &ldquo;add a check&rdquo;).</li>
+  <li><b>Fails when:</b> the agent starts editing during the restatement, or the criteria are so vague that any diff satisfies them.</li>
+</ul>
+
+<h2>2. Explore</h2>
+<p>
+  Read before you write. The relevant code, the tests around it, the conventions,
+  the error handling, and <code>PROJECT.md</code>. Find the existing pattern and
+  follow it. Find the thing that will break and say so now.
+</p>
+<ul>
+  <li><b>Produce:</b> the files and boundaries involved, the existing pattern you will match, and any surprising constraint.</li>
+  <li><b>Check:</b> you can explain how the current behavior works without hand-waving.</li>
+  <li><b>Fails when:</b> the agent invents a new pattern in a codebase that already has one, or edits a file it never read.</li>
+</ul>
+
+<h2>3. Plan</h2>
+<p>
+  Write the plan before the code: the files, the approach, the risks, the tests,
+  and the rollback. Keep it proportional. A Tier 1 plan is a few bullets; a Tier 3
+  plan is a short design note.
+</p>
+<ul>
+  <li><b>Produce:</b> ordered steps, the test list, the risk list, and the acceptance criteria mapped to evidence.</li>
+  <li><b>Check:</b> every step has a verification; every risk has a mitigation or an explicit acceptance.</li>
+  <li><b>Fails when:</b> the plan is a restatement of the request, or the tests are &ldquo;run the suite&rdquo; with no new case.</li>
+</ul>
+
+<h2>4. Test-first</h2>
+<p>
+  Write the test that should pass when the change is correct, and watch it fail for
+  the right reason. For a bug fix, reproduce the bug first. For a new behavior,
+  assert the behavior before implementing it.
+</p>
+<ul>
+  <li><b>Produce:</b> the failing test, its failure message, and why that message proves the test is exercising the change.</li>
+  <li><b>Check:</b> the test fails on the current code and would fail if the fix were reverted.</li>
+  <li><b>Fails when:</b> the test passes before the change, tests a mock instead of the behavior, or asserts so little that it cannot fail.</li>
+</ul>
+
+<h2>5. Implement</h2>
+<p>
+  Make the smallest change that satisfies the tests. Match the surrounding code:
+  naming, error style, logging, layering, and dependency choices. Do not refactor
+  unrelated code in the same change.
+</p>
+<ul>
+  <li><b>Produce:</b> the change, in small increments, with fast checks after each increment.</li>
+  <li><b>Check:</b> the diff contains only what the plan called for, plus justified discoveries.</li>
+  <li><b>Fails when:</b> scope grows silently, a dependency is added without verification, or the change is too large to review.</li>
+</ul>
+
+<h2>6. Verify</h2>
+<p>
+  Run the gate. Then drive the actual behavior: the real server, the real request,
+  the real browser, the real CLI. Passing tests are necessary but not sufficient.
+  Check the console and the network, not just the happy screen.
+</p>
+<ul>
+  <li><b>Produce:</b> commands, outputs, the behavioral transcript, and the preview link or a specific <code>NONE: &lt;reason&gt;</code>.</li>
+  <li><b>Check:</b> happy path, at least two edges, and at least one failure. Every applicable check has a result.</li>
+  <li><b>Fails when:</b> the agent reports &ldquo;tests pass&rdquo; and stops, or marks a check passed without running it.</li>
+</ul>
+
+<h2>7. Review</h2>
+<p>
+  Read your own diff as if someone else wrote it. Look for accidental scope,
+  leftover debug code, incomplete error handling, a test that cannot fail, a secret,
+  a race, or a behavior change for an existing caller.
+</p>
+<ul>
+  <li><b>Produce:</b> the review findings and the fixes, or a clear statement that you checked and found nothing.</li>
+  <li><b>Check:</b> you read every changed line and at least one adjacent file.</li>
+  <li><b>Fails when:</b> the review is &ldquo;looks good&rdquo; with no specifics, or the agent reviews the summary instead of the diff.</li>
+</ul>
+
+<h2>8. Report</h2>
+<p>
+  End with the report format. What changed, what was verified, what was not, what
+  needs a decision, and what you would do next. Short is fine. Silent is not.
+</p>
+<ul>
+  <li><b>Produce:</b> the report, using the tier&rsquo;s format, with real commands and outputs.</li>
+  <li><b>Check:</b> every claim maps to a command or an observation; every skipped item is named.</li>
+  <li><b>Fails when:</b> the report contains adjectives instead of evidence, or omits a failure the agent saw.</li>
+</ul>
+
+<h2>What each tier shortens</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Phase</th><th>Tier 1 &middot; Small</th><th>Tier 2 &middot; Standard</th><th>Tier 3 &middot; Critical</th></tr></thead>
+  <tbody>
+    <tr><td>Clarify</td><td>One sentence</td><td>Criteria written down</td><td>Criteria + threat model</td></tr>
+    <tr><td>Explore</td><td>The file and its test</td><td>Boundaries and callers</td><td>Data flow and trust boundaries</td></tr>
+    <tr><td>Plan</td><td>Bullets</td><td>Written plan</td><td>Design note + rollback</td></tr>
+    <tr><td>Test-first</td><td>One regression test</td><td>Acceptance + edges</td><td>Acceptance + edges + negative security</td></tr>
+    <tr><td>Implement</td><td>Minimal diff</td><td>Small increments</td><td>Feature-flagged, reversible</td></tr>
+    <tr><td>Verify</td><td>Gate + one real run</td><td>Gate + preview walkthrough</td><td>Gate + measured performance + independent review where possible</td></tr>
+    <tr><td>Review</td><td>Self-review of the diff</td><td>Self-review + a focused second pass</td><td>Independent review where possible, or an explicit note that none was performed</td></tr>
+    <tr><td>Report</td><td>Short form</td><td>Full form</td><td>Full form + operational notes</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>The phase checklist</h2>
+<ul>
+  <li>I can state the acceptance criteria without looking at the diff.</li>
+  <li>I read every file I changed, and the test around it.</li>
+  <li>The plan names the tests, the risks, and the rollback.</li>
+  <li>I saw the new test fail for the right reason before it passed.</li>
+  <li>The diff contains no unrelated changes.</li>
+  <li>I ran the full gate, not a subset I expected to pass.</li>
+  <li>I drove the changed behavior end to end, including a failure path.</li>
+  <li>I read my own diff line by line.</li>
+  <li>The report names everything I did not run.</li>
+</ul>
+
+<p style="margin-top:2rem;"><a class="btn btn-ghost" href="verification.html">Next: the verification gate &rarr;</a></p>

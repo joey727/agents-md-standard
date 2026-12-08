@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="r-title r-desc">
+  <title id="r-title">The end-of-task report</title>
+  <desc id="r-desc">A mock report with summary, changes, verification checks, performance, security notes, and a clearly marked decision needed. A stamp reads: not run is not passed.</desc>
+  <style>
+    .bg { fill: #0a1020; stroke: #1c2942; }
+    .eyebrow { fill: #7c8aa8; font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; }
+    .head { fill: #e8eefb; font: 650 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .doc { fill: #0d1424; stroke: #223049; stroke-width: 1.2; }
+    .doc-eyebrow { fill: #8b93ff; font: 700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.4px; }
+    .doc-title { fill: #eef3ff; font: 650 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .sec { fill: #e8eefb; font: 640 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .txt { fill: #93a1bb; font: 400 9.8px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .bar { fill: #1c2942; }
+    .ok { fill: none; stroke: #34d399; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .pill { fill: rgba(139,147,255,.12); stroke: #3b4c70; }
+    .pill-text { fill: #a5b4fc; font: 600 9px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .warn-box { fill: rgba(251,191,36,.08); stroke: #fbbf24; stroke-width: 1; }
+    .warn-text { fill: #fbbf24; font: 600 9.6px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .stamp { fill: none; stroke: #f87171; stroke-width: 1.4; }
+    .stamp-text { fill: #f87171; font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; }
+    .rail { fill: #56657f; font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.4px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="879" height="429" rx="20"/>
+  <text class="eyebrow" x="24" y="34">THE REPORT</text>
+  <text class="head" x="24" y="59">Short is fine. Silent is not.</text>
+
+  <text class="rail" transform="translate(40 330) rotate(-90)">NO SILENT OMISSIONS</text>
+
+  <rect class="doc" x="150" y="78" width="580" height="320" rx="14"/>
+  <text class="doc-eyebrow" x="174" y="106">REPORT · TIER 2 · STANDARD</text>
+  <text class="doc-title" x="174" y="132">Add per-user rate limiting</text>
+  <rect class="pill" x="610" y="92" width="96" height="24" rx="12"/>
+  <text class="pill-text" x="658" y="108" text-anchor="middle">LIVE PREVIEW</text>
+  <path d="M174 148h532" stroke="#1c2942"/>
+
+  <!-- Summary -->
+  <text class="sec" x="174" y="174">Summary</text>
+  <rect class="bar" x="256" y="166" width="360" height="6" rx="3"/>
+  <rect class="bar" x="256" y="178" width="290" height="6" rx="3"/>
+
+  <!-- Changes -->
+  <text class="sec" x="174" y="208">Changes</text>
+  <text class="txt" x="256" y="205">api/rate_limit.py · middleware.py · tests/test_rate_limit.py</text>
+  <text class="txt" x="256" y="219">+3 files · +186 −12 · no new dependencies</text>
+
+  <!-- Verification -->
+  <text class="sec" x="174" y="251">Verification</text>
+  <path class="ok" d="M258 246l4 4 7-8"/><text class="txt" x="278" y="251">lint, types, tests, build</text>
+  <path class="ok" d="M420 246l4 4 7-8"/><text class="txt" x="440" y="251">happy + 2 edges + failure</text>
+  <path class="ok" d="M258 266l4 4 7-8"/><text class="txt" x="278" y="271">preview driven end-to-end</text>
+  <path class="ok" d="M420 266l4 4 7-8"/><text class="txt" x="440" y="271">negative auth tests</text>
+
+  <!-- Performance -->
+  <text class="sec" x="174" y="300">Performance</text>
+  <text class="txt" x="256" y="300">p99 41 ms before → 44 ms after at 120 rps; see table</text>
+
+  <!-- Security -->
+  <text class="sec" x="174" y="324">Security</text>
+  <text class="txt" x="256" y="324">secret scan clean · 1 dep finding fixed · threat model attached</text>
+
+  <!-- Decision -->
+  <rect class="warn-box" x="174" y="342" width="532" height="34" rx="8"/>
+  <text class="warn-text" x="188" y="363">NEEDS YOUR DECISION</text>
+  <text class="txt" x="330" y="363">raise the default limit from 60 to 120 req/min?</text>
+
+  <!-- Stamp -->
+  <g transform="rotate(-8 780 330)">
+    <rect class="stamp" x="706" y="300" width="150" height="60" rx="8"/>
+    <text class="stamp-text" x="781" y="326" text-anchor="middle">NOT RUN</text>
+    <text class="stamp-text" x="781" y="344" text-anchor="middle">≠ PASSED</text>
+  </g>
+
+  <text class="txt" x="174" y="416">Every claim is a command, an output, or an explicit gap.</text>
+</svg>

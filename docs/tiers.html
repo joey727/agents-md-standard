@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiers · AGENTS.md Standard</title>
+  <meta name="description" content="Scale the process to the risk. A typo fix should not get a load test; a payments change should.">
+  <link rel="canonical" href="https://joey727.github.io/agents-md-standard/tiers.html">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AGENTS.md Standard">
+  <meta property="og:title" content="Tiers · AGENTS.md Standard">
+  <meta property="og:description" content="Scale the process to the risk. A typo fix should not get a load test; a payments change should.">
+  <meta property="og:url" content="https://joey727.github.io/agents-md-standard/tiers.html">
+  <meta property="og:image" content="https://joey727.github.io/agents-md-standard/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tiers · AGENTS.md Standard">
+  <meta name="twitter:description" content="Scale the process to the risk. A typo fix should not get a load test; a payments change should.">
+  <meta name="twitter:image" content="https://joey727.github.io/agents-md-standard/assets/img/social-preview.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="alternate" type="text/markdown" href="AGENTS.md" title="AGENTS.md">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var stored = localStorage.getItem("agents-theme");
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          stored === "light" || stored === "dark" ? stored : dark ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Tiers","name":"Tiers","description":"Scale the process to the risk. A typo fix should not get a load test; a payments change should.","url":"https://joey727.github.io/agents-md-standard/tiers.html","inLanguage":"en","author":{"@type":"Person","name":"Joshua Sackey","url":"https://github.com/Joey727"},"publisher":{"@type":"Person","name":"Joshua Sackey","url":"https://github.com/Joey727"},"isPartOf":{"@type":"WebSite","name":"AGENTS.md Standard","url":"https://joey727.github.io/agents-md-standard/"}}</script>
+</head>
+<body class="layout-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="AGENTS.md Standard home">
+        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        <span>AGENTS.md <b>Standard</b></span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary"><a class="nav-link" href="workflow.html">Workflow</a>
+<a class="nav-link" href="tiers.html" aria-current="page">Tiers</a>
+<a class="nav-link" href="verification.html">Verify</a>
+<a class="nav-link" href="security.html">Security</a>
+<a class="nav-link" href="standard.html">The standard</a></nav>
+
+      <div class="header-actions">
+        <button class="icon-btn js-search" type="button" aria-label="Search" title="Search (Ctrl or Cmd + K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        </button>
+        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" title="Toggle light and dark">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
+        </a>
+        <button class="icon-btn js-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-panel" id="mobile-panel" hidden>
+      <nav aria-label="Mobile primary"><a class="nav-link" href="workflow.html">Workflow</a>
+<a class="nav-link" href="tiers.html" aria-current="page">Tiers</a>
+<a class="nav-link" href="verification.html">Verify</a>
+<a class="nav-link" href="security.html">Security</a>
+<a class="nav-link" href="standard.html">The standard</a></nav>
+      <div class="mobile-docs"><nav class="sidebar-nav" aria-label="Documentation">
+<p class="sidebar-title">Start here</p><ul>
+<li><a href="why.html">Why</a></li>
+<li><a href="adoption.html">Adoption</a></li>
+</ul>
+<p class="sidebar-title">The method</p><ul>
+<li><a href="workflow.html">Workflow</a></li>
+<li class="current"><a href="tiers.html">Tiers</a></li>
+<li><a href="verification.html">Verify</a></li>
+<li><a href="preview.html">Live preview</a></li>
+<li><a href="report.html">Report</a></li>
+</ul>
+<p class="sidebar-title">Reference</p><ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="modular.html">Modular variant</a></li>
+<li><a href="examples.html">Examples</a></li>
+<li><a href="standard.html">The standard</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul>
+<p class="sidebar-title">Project</p><ul>
+<li><a href="changelog.html">Changelog</a></li>
+<li><a href="contributing.html">Contributing</a></li>
+</ul>
+</nav></div>
+      <a class="mobile-docs-link" href="why.html">All documentation &rarr;</a>
+    </div>
+  </header>
+
+  <div class="shell"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
+<p class="sidebar-title">Start here</p><ul>
+<li><a href="why.html">Why</a></li>
+<li><a href="adoption.html">Adoption</a></li>
+</ul>
+<p class="sidebar-title">The method</p><ul>
+<li><a href="workflow.html">Workflow</a></li>
+<li class="current"><a href="tiers.html">Tiers</a></li>
+<li><a href="verification.html">Verify</a></li>
+<li><a href="preview.html">Live preview</a></li>
+<li><a href="report.html">Report</a></li>
+</ul>
+<p class="sidebar-title">Reference</p><ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="modular.html">Modular variant</a></li>
+<li><a href="examples.html">Examples</a></li>
+<li><a href="standard.html">The standard</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul>
+<p class="sidebar-title">Project</p><ul>
+<li><a href="changelog.html">Changelog</a></li>
+<li><a href="contributing.html">Contributing</a></li>
+</ul>
+</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">The method</p><h1>Tiers</h1><p class="lede">Scale the process to the risk. A typo fix should not get a load test; a payments change should.</p></header><div class="prose-flow"><figure class="figure reveal">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-labelledby="t-title t-desc">
+  <title id="t-title">Three risk tiers</title>
+  <desc id="t-desc">Tier 1 Small: low-risk local changes. Tier 2 Standard: new features and endpoints. Tier 3 Critical: auth, payments, PII, hot paths, migrations and infrastructure.</desc>
+  <style>
+    .bg { fill: #0a1020; stroke: #1c2942; }
+    .eyebrow { fill: #7c8aa8; font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; }
+    .head { fill: #e8eefb; font: 650 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .card { fill: #0d1424; stroke: #223049; stroke-width: 1.2; }
+    .tier { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.2px; }
+    .name { fill: #eef3ff; font: 650 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .when { fill: #93a1bb; font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .item { fill: #c3cee2; font: 400 10.4px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .bar { fill: #223049; }
+    .axis { stroke: #2a3a5a; stroke-width: 1.2; }
+    .axis-label { fill: #64748b; font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="879" height="339" rx="20"/>
+  <text class="eyebrow" x="24" y="34">RISK TIERS</text>
+  <text class="head" x="24" y="59">Scale the process to the risk.</text>
+
+  <!-- Tier 1 -->
+  <g>
+    <rect class="card" x="15" y="88" width="270" height="208" rx="13"/>
+    <rect x="15" y="88" width="270" height="4" rx="2" fill="#34d399"/>
+    <text class="tier" x="35" y="116" fill="#34d399">TIER 1</text>
+    <text class="name" x="35" y="141">Small</text>
+    <text class="when" x="35" y="160">low-risk, local, no new data</text>
+    <g fill="#34d399">
+      <circle cx="41" cy="184" r="6" opacity=".18"/><path d="M38 184l2 2 3.5-4" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="205" r="6" opacity=".18"/><path d="M38 205l2 2 3.5-4" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="226" r="6" opacity=".18"/><path d="M38 226l2 2 3.5-4" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="247" r="6" opacity=".18"/><path d="M38 247l2 2 3.5-4" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text class="item" x="55" y="188">typo, copy, small bug fix</text>
+    <text class="item" x="55" y="209">phases kept brief</text>
+    <text class="item" x="55" y="230">automated checks run</text>
+    <text class="item" x="55" y="251">one real run + transcript</text>
+    <rect class="bar" x="35" y="269" width="48" height="5" rx="2.5" fill="#34d399"/>
+    <rect class="bar" x="89" y="269" width="48" height="5" rx="2.5"/>
+    <rect class="bar" x="143" y="269" width="48" height="5" rx="2.5"/>
+  </g>
+
+  <!-- Tier 2 -->
+  <g>
+    <rect class="card" x="305" y="88" width="270" height="208" rx="13"/>
+    <rect x="305" y="88" width="270" height="4" rx="2" fill="#fbbf24"/>
+    <text class="tier" x="325" y="116" fill="#fbbf24">TIER 2</text>
+    <text class="name" x="325" y="141">Standard</text>
+    <text class="when" x="325" y="160">new feature, endpoint, schema</text>
+    <g fill="#fbbf24">
+      <circle cx="331" cy="184" r="6" opacity=".18"/><path d="M328 184l2 2 3.5-4" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="331" cy="205" r="6" opacity=".18"/><path d="M328 205l2 2 3.5-4" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="331" cy="226" r="6" opacity=".18"/><path d="M328 226l2 2 3.5-4" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="331" cy="247" r="6" opacity=".18"/><path d="M328 247l2 2 3.5-4" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text class="item" x="345" y="188">new feature or endpoint</text>
+    <text class="item" x="345" y="209">written plan and risks</text>
+    <text class="item" x="345" y="230">tests that can fail</text>
+    <text class="item" x="345" y="251">live preview + walkthrough</text>
+    <rect class="bar" x="325" y="269" width="48" height="5" rx="2.5" fill="#fbbf24"/>
+    <rect class="bar" x="379" y="269" width="48" height="5" rx="2.5" fill="#fbbf24"/>
+    <rect class="bar" x="433" y="269" width="48" height="5" rx="2.5"/>
+  </g>
+
+  <!-- Tier 3 -->
+  <g>
+    <rect class="card" x="595" y="88" width="270" height="208" rx="13"/>
+    <rect x="595" y="88" width="270" height="4" rx="2" fill="#f87171"/>
+    <text class="tier" x="615" y="116" fill="#f87171">TIER 3</text>
+    <text class="name" x="615" y="141">Critical</text>
+    <text class="when" x="615" y="160">auth, money, PII, hot paths</text>
+    <g fill="#f87171">
+      <circle cx="621" cy="184" r="6" opacity=".18"/><path d="M618 184l2 2 3.5-4" stroke="#f87171" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="621" cy="205" r="6" opacity=".18"/><path d="M618 205l2 2 3.5-4" stroke="#f87171" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="621" cy="226" r="6" opacity=".18"/><path d="M618 226l2 2 3.5-4" stroke="#f87171" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="621" cy="247" r="6" opacity=".18"/><path d="M618 247l2 2 3.5-4" stroke="#f87171" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text class="item" x="635" y="188">auth, payments, PII, health</text>
+    <text class="item" x="635" y="209">hot paths and migrations</text>
+    <text class="item" x="635" y="230">measured before and after</text>
+    <text class="item" x="635" y="251">negative tests + review</text>
+    <rect class="bar" x="615" y="269" width="48" height="5" rx="2.5" fill="#f87171"/>
+    <rect class="bar" x="669" y="269" width="48" height="5" rx="2.5" fill="#f87171"/>
+    <rect class="bar" x="723" y="269" width="48" height="5" rx="2.5" fill="#f87171"/>
+  </g>
+
+  <path class="axis" d="M24 322h832"/>
+  <text class="axis-label" x="24" y="335">LOW RISK</text>
+  <text class="axis-label" x="856" y="335" text-anchor="end">HIGH RISK</text>
+</svg>
+
+  <figcaption>Three tiers. The tier is chosen before the plan, not after the work.</figcaption>
+</figure>
+
+<div class="callout callout-info">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  <p><b>Unsure? Take the higher tier.</b> The cost of over-preparing is a few minutes. The cost of under-preparing is a production incident that nobody can reconstruct.</p>
+</div>
+
+<h2>Choose the tier before the plan</h2>
+<p>
+  The tier decides which evidence the task owes. It is not a measure of how hard
+  the code is to write; it is a measure of what happens if the change is wrong.
+  A one-line authorization check is Tier 3. A three-day copy refactor is Tier 1.
+</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Tier</th><th>Typical change</th><th>Blast radius</th><th>Evidence owed</th></tr></thead>
+  <tbody>
+    <tr><td><b>1 &middot; Small</b></td><td>Typo, copy, docs, a small bug fix, a config value with no new behavior</td><td>Local and reversible</td><td>Gate + one real run + short report</td></tr>
+    <tr><td><b>2 &middot; Standard</b></td><td>New feature, endpoint, UI flow, schema addition, integration</td><td>Contained, user-visible</td><td>Tier 1 + written plan + preview + threat model + full report</td></tr>
+    <tr><td><b>3 &middot; Critical</b></td><td>Auth, payments, PII, health data, permissions, migrations, hot paths, infrastructure, dependencies, secrets</td><td>Wide, hard to reverse, or regulated</td><td>Tier 2 + measured performance + negative security tests + independent review where possible + rollback plan</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Tier 1 &mdash; Small</h2>
+<p>
+  A change that is local, reversible, and does not create a new data path, a new
+  permission, or a new dependency. The process stays short, but it does not vanish.
+</p>
+<ul>
+  <li>All eight phases, each kept to a sentence or a bullet.</li>
+  <li>Lint, types, the relevant tests, the full suite, and a build.</li>
+  <li>One real run of the changed behavior. For a copy change, a screenshot of the rendered text.</li>
+  <li>Security items marked <code>N/A</code> with a specific reason, or run if applicable.</li>
+  <li>A short report: what changed, what ran, what did not.</li>
+</ul>
+<p><b>Examples:</b> fix a typo in an error message; correct a broken link; add a missing <code>alt</code> attribute; adjust a documented timeout constant with no change to load behavior.</p>
+
+<h2>Tier 2 &mdash; Standard</h2>
+<p>
+  The default for real work: a new feature or endpoint, a schema addition, a new
+  integration, or anything a user can see. This is where most changes live.
+</p>
+<ul>
+  <li>Everything in Tier 1.</li>
+  <li>A written plan with acceptance criteria, files, risks, and tests.</li>
+  <li>Tests written from the criteria and proven to fail first.</li>
+  <li>Happy path, at least two edges, and one failure, driven for real.</li>
+  <li>A live preview and a walkthrough the human can follow without asking questions.</li>
+  <li>A threat-model paragraph: what can go wrong, who can trigger it, what stops it.</li>
+  <li>A performance estimate and, if a target exists, a measurement.</li>
+  <li>The full report, including <code>NOT RUN</code> lines and decisions needed.</li>
+</ul>
+<p><b>Examples:</b> add a settings page; add a paginated list endpoint; add a CSV export; add a webhook with retries; add a nullable column with no backfill.</p>
+
+<h2>Tier 3 &mdash; Critical</h2>
+<p>
+  A change where being wrong is expensive, dangerous, or public. Assume it will be
+  attacked, assume the migration will run on data you did not expect, and assume
+  the rollback will be needed at the worst possible time.
+</p>
+<ul>
+  <li>Everything in Tier 2.</li>
+  <li>A design note with the threat model, the data flow, and the trust boundaries.</li>
+  <li><b>Measured</b> before/after performance on the same environment and dataset, at the target load.</li>
+  <li>Negative security tests: unauthorized access, malicious input, replay, privilege escalation.</li>
+  <li>Migrations run <b>up and down</b> on a copy of real-shaped data, with timing and row counts.</li>
+  <li>Independent review, or an explicit &ldquo;no independent review performed&rdquo; with the reason.</li>
+  <li>A rollback plan, feature flag or kill switch, and observability for the first ten minutes.</li>
+  <li>Operational notes: what to watch, what to do if it degrades, who to call.</li>
+</ul>
+<p><b>Examples:</b> change password hashing; add a payment provider; alter a permissions model; add a foreign key to a large table; change a rate limiter; rotate a signing key; touch health data; change a public API contract.</p>
+
+<h2>Escalate when&hellip;</h2>
+<ul>
+  <li>The change touches authentication, authorization, sessions, or secrets.</li>
+  <li>It handles money, personal data, health data, or data you would not want leaked.</li>
+  <li>It changes a public contract, a database schema, or an on-disk format.</li>
+  <li>It is on a hot path, a startup path, or a path with an SLO.</li>
+  <li>It adds or upgrades a dependency, a build tool, or a CI action.</li>
+  <li>It cannot be rolled back with a single revert.</li>
+  <li>You are not sure. That is a Tier 3 signal on its own.</li>
+</ul>
+
+<h2>Common misclassifications</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Change</th><th>Looks like</th><th>Actually</th></tr></thead>
+  <tbody>
+    <tr><td>Add <code>is_admin</code> to a user payload</td><td>Tier 1, one field</td><td><b>Tier 3</b>: authorization and PII exposure</td></tr>
+    <tr><td>Change a default timeout</td><td>Tier 1, one constant</td><td><b>Tier 2</b>: behavior and load characteristics change</td></tr>
+    <tr><td>Refactor a module with no behavior change</td><td>Tier 3, large diff</td><td><b>Tier 2</b> if tests are strong; the size is not the risk</td></tr>
+    <tr><td>Add an index</td><td>Tier 1, one line of SQL</td><td><b>Tier 3</b> on a large table: lock time, disk, write amplification</td></tr>
+    <tr><td>Upgrade a patch version</td><td>Tier 1, routine</td><td><b>Tier 3</b>: supply-chain change; verify the publisher, the diff, and the lockfile</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p style="margin-top:2rem;"><a class="btn btn-ghost" href="verification.html">Next: the verification gate &rarr;</a></p>
+</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="workflow.html"><span>Previous</span>Workflow</a><a class="pager-next" href="verification.html"><span>Next</span>Verify</a></nav></main><aside class="toc-col"></aside></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.svg" alt="" width="26" height="26">
+          <span>AGENTS.md <b>Standard</b></span>
+        </a>
+        <p>A workflow and verification standard for AI coding agents.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="footer-title">Method</p>
+          <a href="workflow.html">Workflow</a>
+          <a href="tiers.html">Tiers</a>
+          <a href="verification.html">Verification gate</a>
+          <a href="report.html">Report format</a>
+        </div>
+        <div>
+          <p class="footer-title">Reference</p>
+          <a href="security.html">Security</a>
+          <a href="standard.html">The standard</a>
+          <a href="examples.html">Examples</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div>
+          <p class="footer-title">Project</p>
+          <a href="https://github.com/Joey727/agents-md-standard">GitHub</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="contributing.html">Contributing</a>
+          <a href="https://github.com/Joey727/agents-md-standard/blob/main/LICENSE">License</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>v1.0.0</span>
+      <span>AGENTS.md sha256 <code>edb6f376d5ad&hellip;</code></span>
+      <span>Text CC BY 4.0 &middot; Code MIT</span>
+      <span>&copy; 2026 Joshua Sackey</span>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-label="Search the documentation">
+    <div class="search-form">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="search-input" type="search" placeholder="Search the standard&hellip;" autocomplete="off" spellcheck="false" aria-label="Search query">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
+    <p class="search-hint">Search titles, sections, and page text. <kbd>&uarr;</kbd> <kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open.</p>
+  </dialog>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

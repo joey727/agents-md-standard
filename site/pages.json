@@ -1,0 +1,143 @@
+[
+  {
+    "slug": "index",
+    "title": "AGENTS.md Standard",
+    "nav": "Home",
+    "description": "A workflow and verification standard for AI coding agents. Make the agent plan in the open, prove the change runs, and report what it could not verify.",
+    "layout": "home",
+    "section": "",
+    "top": false,
+    "sidebar": false
+  },
+  {
+    "slug": "why",
+    "title": "Why this exists",
+    "nav": "Why",
+    "description": "The failure mode: an agent says \u201cit should work\u201d, and nobody can tell what actually ran.",
+    "layout": "doc",
+    "section": "Start here",
+    "top": false
+  },
+  {
+    "slug": "adoption",
+    "title": "Adoption guide",
+    "nav": "Adoption",
+    "description": "Install the standard in a repository and wire it into the agent you already use.",
+    "layout": "doc",
+    "section": "Start here",
+    "top": false
+  },
+  {
+    "slug": "workflow",
+    "title": "The workflow",
+    "nav": "Workflow",
+    "description": "Eight phases, in order, scaled to risk. No phase is skipped; trivial work just makes each one short.",
+    "layout": "doc",
+    "section": "The method",
+    "top": true
+  },
+  {
+    "slug": "tiers",
+    "title": "Tiers",
+    "nav": "Tiers",
+    "description": "Scale the process to the risk. A typo fix should not get a load test; a payments change should.",
+    "layout": "doc",
+    "section": "The method",
+    "top": true
+  },
+  {
+    "slug": "verification",
+    "title": "Verification gate",
+    "nav": "Verify",
+    "description": "What \u201cdone\u201d actually means: commands that ran, behavior that was observed, security that was tested.",
+    "layout": "doc",
+    "section": "The method",
+    "top": true
+  },
+  {
+    "slug": "preview",
+    "title": "Live preview",
+    "nav": "Live preview",
+    "description": "Every visible change runs, is driven end to end, and comes with a walkthrough the human can follow.",
+    "layout": "doc",
+    "section": "The method"
+  },
+  {
+    "slug": "report",
+    "title": "Report format",
+    "nav": "Report",
+    "description": "The end-of-task report that makes gaps visible instead of silent.",
+    "layout": "doc",
+    "section": "The method"
+  },
+  {
+    "slug": "security",
+    "title": "Security engineering",
+    "nav": "Security",
+    "description": "Assume a hostile environment. Treat the agent as a target as well as a tool.",
+    "layout": "doc",
+    "section": "Reference",
+    "top": true
+  },
+  {
+    "slug": "modular",
+    "title": "The modular variant",
+    "nav": "Modular variant",
+    "description": "A load-on-demand split of the standard for repositories with a tighter context budget.",
+    "layout": "doc",
+    "section": "Reference"
+  },
+  {
+    "slug": "examples",
+    "title": "Examples",
+    "nav": "Examples",
+    "description": "Filled-in PROJECT.md files for a web app, an API, a monorepo, and a CLI.",
+    "layout": "doc",
+    "section": "Reference"
+  },
+  {
+    "slug": "standard",
+    "title": "The standard",
+    "nav": "The standard",
+    "description": "The complete AGENTS.md text, browsable and searchable, with a checksum.",
+    "layout": "doc",
+    "section": "Reference",
+    "top": true,
+    "generated": "standard"
+  },
+  {
+    "slug": "faq",
+    "title": "FAQ",
+    "nav": "FAQ",
+    "description": "Short answers to the questions people ask before adopting the standard.",
+    "layout": "doc",
+    "section": "Reference"
+  },
+  {
+    "slug": "changelog",
+    "title": "Changelog",
+    "nav": "Changelog",
+    "description": "Every release of the standard and the site.",
+    "layout": "doc",
+    "section": "Project"
+  },
+  {
+    "slug": "contributing",
+    "title": "Contributing",
+    "nav": "Contributing",
+    "description": "How to propose a rule change, improve the docs, or report a problem.",
+    "layout": "doc",
+    "section": "Project"
+  },
+  {
+    "slug": "404",
+    "title": "Page not found",
+    "nav": "Not found",
+    "description": "That page does not exist.",
+    "layout": "bare",
+    "section": "",
+    "top": false,
+    "sidebar": false,
+    "sitemap": false
+  }
+]

@@ -1,0 +1,64 @@
+<div class="callout callout-warn reveal">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  <p><b>AGENTS.md is human-owned.</b> Agents may read it, follow it, and propose changes. They may never edit it. Open a rule-change issue, not a pull request that edits the file.</p>
+</div>
+
+<h2>Two ways to contribute</h2>
+<div class="card-grid two">
+  <div class="card">
+    <span class="num">A</span>
+    <h3>Change a rule</h3>
+    <p>A rule-change issue. State the section, the problem, the exact wording, and a real example where the current rule fails. Discussion, decision, then a maintainer applies the change by hand with a version bump and a new checksum.</p>
+  </div>
+  <div class="card">
+    <span class="num">B</span>
+    <h3>Improve everything else</h3>
+    <p>A normal pull request for the docs site, examples, scripts, CI, or the report validator. Run <code>make gate</code>, keep the diff focused, and fill in the PR template.</p>
+  </div>
+</div>
+
+<h2>The rule-change process</h2>
+<ol class="steps">
+  <li><h3>Open the issue</h3><p>Quote the current text. Explain the failure mode, not just the preference. Include a concrete case.</p></li>
+  <li><h3>Discussion</h3><p>Give people a reasonable window. Breaking changes need more time than clarifications.</p></li>
+  <li><h3>Decision</h3><p>The maintainer accepts, rejects, or asks for a revision, and records the reasoning in the issue.</p></li>
+  <li><h3>Pull request</h3><p>A maintainer applies the change by hand. The standard, the checksum, the version, the changelog, and the rendered docs change together.</p></li>
+  <li><h3>Release</h3><p>A new tag, a new checksum, and migration notes for a major version.</p></li>
+</ol>
+
+<h2>Development</h2>
+<p>No npm, pip, or network access is needed to build or check the site.</p>
+<div class="code-block"><pre><code class="language-bash">make build      # generate docs/ from site/ and AGENTS.md
+make gate       # lint, tests, integrity, links, structure, and HTTP smoke test
+make serve      # preview at http://localhost:8000
+make test       # unit tests for the scripts</code></pre></div>
+<p>
+  Requirements: Python 3.9+ (standard library only) and <code>git</code>. The site
+  source lives in <code>site/</code>. <code>docs/</code> is generated; do not edit
+  it by hand.
+</p>
+
+<h2>Before you open a pull request</h2>
+<ul>
+  <li><code>make gate</code> passes.</li>
+  <li>The diff contains no unrelated files, generated junk, secrets, or personal data.</li>
+  <li>Commits are focused, with <code>type(scope): imperative summary</code> messages.</li>
+  <li>The PR description follows the template, including the verification report.</li>
+  <li>If the change is user-visible, include a preview or a screenshot in the description.</li>
+</ul>
+
+<h2>Contribution license</h2>
+<p>
+  Code, scripts, and configuration are contributed under the
+  <a href="https://github.com/Joey727/agents-md-standard/blob/main/LICENSE">MIT License</a>.
+  Prose and documentation are contributed under
+  <a href="https://github.com/Joey727/agents-md-standard/blob/main/LICENSE-docs">CC BY 4.0</a>.
+  You confirm you have the right to license the contribution this way.
+</p>
+
+<h2>Code of conduct</h2>
+<p>
+  Participation is governed by the
+  <a href="https://github.com/Joey727/agents-md-standard/blob/main/CODE_OF_CONDUCT.md">Contributor Covenant 2.1</a>.
+  Report incidents privately to the maintainer.
+</p>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ · AGENTS.md Standard</title>
+  <meta name="description" content="Short answers to the questions people ask before adopting the standard.">
+  <link rel="canonical" href="https://joey727.github.io/agents-md-standard/faq.html">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AGENTS.md Standard">
+  <meta property="og:title" content="FAQ · AGENTS.md Standard">
+  <meta property="og:description" content="Short answers to the questions people ask before adopting the standard.">
+  <meta property="og:url" content="https://joey727.github.io/agents-md-standard/faq.html">
+  <meta property="og:image" content="https://joey727.github.io/agents-md-standard/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FAQ · AGENTS.md Standard">
+  <meta name="twitter:description" content="Short answers to the questions people ask before adopting the standard.">
+  <meta name="twitter:image" content="https://joey727.github.io/agents-md-standard/assets/img/social-preview.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="alternate" type="text/markdown" href="AGENTS.md" title="AGENTS.md">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var stored = localStorage.getItem("agents-theme");
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          stored === "light" || stored === "dark" ? stored : dark ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"FAQ","name":"FAQ","description":"Short answers to the questions people ask before adopting the standard.","url":"https://joey727.github.io/agents-md-standard/faq.html","inLanguage":"en","author":{"@type":"Person","name":"Joshua Sackey","url":"https://github.com/Joey727"},"publisher":{"@type":"Person","name":"Joshua Sackey","url":"https://github.com/Joey727"},"isPartOf":{"@type":"WebSite","name":"AGENTS.md Standard","url":"https://joey727.github.io/agents-md-standard/"}}</script>
+</head>
+<body class="layout-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="AGENTS.md Standard home">
+        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        <span>AGENTS.md <b>Standard</b></span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary"><a class="nav-link" href="workflow.html">Workflow</a>
+<a class="nav-link" href="tiers.html">Tiers</a>
+<a class="nav-link" href="verification.html">Verify</a>
+<a class="nav-link" href="security.html">Security</a>
+<a class="nav-link" href="standard.html">The standard</a></nav>
+
+      <div class="header-actions">
+        <button class="icon-btn js-search" type="button" aria-label="Search" title="Search (Ctrl or Cmd + K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        </button>
+        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" title="Toggle light and dark">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
+        </a>
+        <button class="icon-btn js-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-panel" id="mobile-panel" hidden>
+      <nav aria-label="Mobile primary"><a class="nav-link" href="workflow.html">Workflow</a>
+<a class="nav-link" href="tiers.html">Tiers</a>
+<a class="nav-link" href="verification.html">Verify</a>
+<a class="nav-link" href="security.html">Security</a>
+<a class="nav-link" href="standard.html">The standard</a></nav>
+      <div class="mobile-docs"><nav class="sidebar-nav" aria-label="Documentation">
+<p class="sidebar-title">Start here</p><ul>
+<li><a href="why.html">Why</a></li>
+<li><a href="adoption.html">Adoption</a></li>
+</ul>
+<p class="sidebar-title">The method</p><ul>
+<li><a href="workflow.html">Workflow</a></li>
+<li><a href="tiers.html">Tiers</a></li>
+<li><a href="verification.html">Verify</a></li>
+<li><a href="preview.html">Live preview</a></li>
+<li><a href="report.html">Report</a></li>
+</ul>
+<p class="sidebar-title">Reference</p><ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="modular.html">Modular variant</a></li>
+<li><a href="examples.html">Examples</a></li>
+<li><a href="standard.html">The standard</a></li>
+<li class="current"><a href="faq.html">FAQ</a></li>
+</ul>
+<p class="sidebar-title">Project</p><ul>
+<li><a href="changelog.html">Changelog</a></li>
+<li><a href="contributing.html">Contributing</a></li>
+</ul>
+</nav></div>
+      <a class="mobile-docs-link" href="why.html">All documentation &rarr;</a>
+    </div>
+  </header>
+
+  <div class="shell"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
+<p class="sidebar-title">Start here</p><ul>
+<li><a href="why.html">Why</a></li>
+<li><a href="adoption.html">Adoption</a></li>
+</ul>
+<p class="sidebar-title">The method</p><ul>
+<li><a href="workflow.html">Workflow</a></li>
+<li><a href="tiers.html">Tiers</a></li>
+<li><a href="verification.html">Verify</a></li>
+<li><a href="preview.html">Live preview</a></li>
+<li><a href="report.html">Report</a></li>
+</ul>
+<p class="sidebar-title">Reference</p><ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="modular.html">Modular variant</a></li>
+<li><a href="examples.html">Examples</a></li>
+<li><a href="standard.html">The standard</a></li>
+<li class="current"><a href="faq.html">FAQ</a></li>
+</ul>
+<p class="sidebar-title">Project</p><ul>
+<li><a href="changelog.html">Changelog</a></li>
+<li><a href="contributing.html">Contributing</a></li>
+</ul>
+</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">Reference</p><h1>FAQ</h1><p class="lede">Short answers to the questions people ask before adopting the standard.</p></header><div class="prose-flow"><h2>Is this just a prompt?</h2>
+<p>
+  No. A prompt asks the model to behave. This standard defines a process, a
+  verification gate, and a report format, and it tells the agent what evidence it
+  owes. The prompt is the smallest part.
+</p>
+
+<h2>Does it work with Claude Code, Cursor, Codex, Gemini CLI, or Aider?</h2>
+<p>
+  Yes, with a pointer file where the tool does not read <code>AGENTS.md</code>
+  natively. The <a href="adoption.html">adoption guide</a> has the exact file for
+  each tool. Never duplicate the standard; point to it.
+</p>
+
+<h2>Is it too heavy for a small change?</h2>
+<p>
+  That is what the tiers are for. A typo fix is Tier 1: every phase is kept brief,
+  and the evidence is a gate run plus one real check. The process is proportional,
+  not absent.
+</p>
+
+<h2>Does it replace tests, CI, or code review?</h2>
+<p>
+  No. It tells the agent how to use them and what to report. Your test suite, CI,
+  and reviewers remain the source of truth. The standard is a layer above them, not
+  a replacement.
+</p>
+
+<h2>Why can&rsquo;t the agent edit AGENTS.md?</h2>
+<p>
+  Because a standard that the agent can rewrite is not a standard. The lock is the
+  point: it prevents a model from weakening the rules mid-task, whether by
+  accident, by drift, or because a file it read told it to. Project facts go in
+  <code>PROJECT.md</code>, which the agent may maintain.
+</p>
+
+<h2>How is the lock enforced?</h2>
+<p>
+  At several levels: the rule text, a read-only file mode on the installed copy,
+  a SHA-256 checksum, a pre-commit hook, CODEOWNERS, and a CI integrity check that
+  fails when the file and its checksum drift apart. None of them is magic; together
+  they make a silent edit unlikely and a deliberate one visible.
+</p>
+
+<h2>What is PROJECT.md for?</h2>
+<p>
+  The facts an agent cannot infer reliably: the real commands, the baseline, the
+  targets, the constraints, and the decisions already made. It is short, current,
+  and maintained by the agent within limits. The standard wins on conflict.
+</p>
+
+<h2>What if the agent cannot run the app?</h2>
+<p>
+  Say so, with the exact commands a human can run and what was verified instead.
+  <code>NONE: no browser in this environment</code> plus a headless render and unit
+  tests is honest. Silence is not.
+</p>
+
+<h2>How do I know the standard was not changed?</h2>
+<p>
+  Run <code>shasum -a 256 -c AGENTS.sha256</code> and compare with the release
+  notes. The docs site renders the same file, and CI checks that the rendered page
+  matches it.
+</p>
+
+<h2>Can I use it in a monorepo?</h2>
+<p>
+  Yes. Keep one root <code>AGENTS.md</code> and one root <code>PROJECT.md</code>.
+  Put package-specific commands in the project file, scoped by directory. If a
+  package needs a different process, use a nested <code>AGENTS.md</code> that
+  points back to the root and adds only what is different.
+</p>
+
+<h2>Does it work for non-code work?</h2>
+<p>
+  Most of it does: clarify, plan, verify, report, and the evidence discipline apply
+  to docs, data, and operations. Some sections (build, types, migrations) become
+  <code>N/A</code> with a reason. The lock and the report still apply.
+</p>
+
+<h2>Is it free?</h2>
+<p>
+  Yes. The prose is CC BY 4.0; the code and scripts are MIT. Use it commercially,
+  modify it, and distribute it, with attribution for the prose. See
+  <a href="https://github.com/Joey727/agents-md-standard/blob/main/LICENSE-docs">LICENSE-docs</a>.
+</p>
+
+<h2>How do I propose a change to the standard?</h2>
+<p>
+  Open a <b>feature request or rule-change issue</b>, not a pull request that
+  edits <code>AGENTS.md</code>. State the section, the problem, the exact wording,
+  and a real example. The maintainer decides, and the change ships with a version bump
+  and a new checksum. See <a href="contributing.html">Contributing</a>.
+</p>
+
+<h2>Why semantic versioning?</h2>
+<p>
+  Adopters pin a release. A major version means a rule changed in a way that can
+  invalidate existing work. A minor adds a rule or a section. A patch is a
+  clarification that does not change meaning. Without that contract, &ldquo;latest&rdquo;
+  is the only version, and every update is a surprise.
+</p>
+
+<h2>Does it slow agents down?</h2>
+<p>
+  It adds ceremony up front and removes rework later. On a small change, the
+  overhead is a few minutes. On a large one, the plan and the failing test usually
+  save more time than they cost. If a phase is pure ceremony for your change, the
+  tier is probably too high, not the standard too heavy.
+</p>
+
+<h2>What about multi-agent setups?</h2>
+<p>
+  The standard includes a handoff protocol: the implementing agent leaves a report
+  and a diff, and the reviewing agent gets a fresh context and the same inputs. The
+  implementing agent does not sign off alone. See Section 9 of the standard.
+</p>
+
+<h2>What is the modular variant?</h2>
+<p>
+  A generated split of the same rules for repositories with a tight context budget.
+  The core stays loaded; the long reference sections load on demand. The monolith
+  remains canonical. See <a href="modular.html">the modular variant</a>.
+</p>
+
+<h2>How do I report a security issue?</h2>
+<p>
+  Privately, through GitHub&rsquo;s advisory flow. Do not open a public issue.
+  Details are in
+  <a href="https://github.com/Joey727/agents-md-standard/blob/main/SECURITY.md">SECURITY.md</a>.
+</p>
+</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="standard.html"><span>Previous</span>The standard</a><a class="pager-next" href="changelog.html"><span>Next</span>Changelog</a></nav></main><aside class="toc-col"></aside></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.svg" alt="" width="26" height="26">
+          <span>AGENTS.md <b>Standard</b></span>
+        </a>
+        <p>A workflow and verification standard for AI coding agents.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="footer-title">Method</p>
+          <a href="workflow.html">Workflow</a>
+          <a href="tiers.html">Tiers</a>
+          <a href="verification.html">Verification gate</a>
+          <a href="report.html">Report format</a>
+        </div>
+        <div>
+          <p class="footer-title">Reference</p>
+          <a href="security.html">Security</a>
+          <a href="standard.html">The standard</a>
+          <a href="examples.html">Examples</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div>
+          <p class="footer-title">Project</p>
+          <a href="https://github.com/Joey727/agents-md-standard">GitHub</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="contributing.html">Contributing</a>
+          <a href="https://github.com/Joey727/agents-md-standard/blob/main/LICENSE">License</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>v1.0.0</span>
+      <span>AGENTS.md sha256 <code>edb6f376d5ad&hellip;</code></span>
+      <span>Text CC BY 4.0 &middot; Code MIT</span>
+      <span>&copy; 2026 Joshua Sackey</span>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-label="Search the documentation">
+    <div class="search-form">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="search-input" type="search" placeholder="Search the standard&hellip;" autocomplete="off" spellcheck="false" aria-label="Search query">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
+    <p class="search-hint">Search titles, sections, and page text. <kbd>&uarr;</kbd> <kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open.</p>
+  </dialog>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<div class="callout callout-warn reveal">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  <p><b>The failure mode is not a wrong answer.</b> It is a confident answer with no evidence behind it. The diff looks reasonable, the summary sounds certain, and the one behavior that mattered was never run.</p>
+</div>
+
+<h2>What goes wrong without a standard</h2>
+<p>
+  Coding agents are optimizers. Ask for a change and they will produce a change.
+  The trouble starts when &ldquo;produce a change&rdquo; quietly becomes the whole
+  objective: the agent stops exploring once the code looks plausible, stops testing
+  once something passes, and stops reporting once the summary reads well.
+</p>
+
+<div class="card-grid">
+  <div class="card">
+    <span class="num">01</span>
+    <h3>The confident summary</h3>
+    <p>&ldquo;Implemented and tested.&rdquo; No command, no output, no date. The claim is unfalsifiable, so the reviewer has to redo the work to trust it.</p>
+  </div>
+  <div class="card">
+    <span class="num">02</span>
+    <h3>The unreproducible claim</h3>
+    <p>&ldquo;Works locally.&rdquo; On a database the agent seeded by hand, with a cache warmed by an earlier attempt, and a test that was skipped.</p>
+  </div>
+  <div class="card">
+    <span class="num">03</span>
+    <h3>The hidden scope</h3>
+    <p>Three unrelated files changed, a dependency was added, and a migration was written. None of it appears in the summary.</p>
+  </div>
+  <div class="card">
+    <span class="num">04</span>
+    <h3>The untested failure path</h3>
+    <p>The happy path works. The expired token, empty list, duplicate key, and 10x input were never exercised.</p>
+  </div>
+  <div class="card">
+    <span class="num">05</span>
+    <h3>The invented dependency</h3>
+    <p>A package name that does not exist, or one character off from the real one. An eager model will install whatever sounds right.</p>
+  </div>
+  <div class="card">
+    <span class="num">06</span>
+    <h3>The silent omission</h3>
+    <p>The load test was skipped, the preview was never opened, the security scan failed to start. Nothing in the report says so.</p>
+  </div>
+</div>
+
+<h2>What the standard changes</h2>
+<ol class="steps">
+  <li>
+    <h3>It makes the work visible before it happens</h3>
+    <p>A tier, a restatement of the task, acceptance criteria, and a written plan. Small enough to read in a minute, specific enough to disagree with.</p>
+  </li>
+  <li>
+    <h3>It makes the evidence mandatory</h3>
+    <p>Commands and outputs, not adjectives. A failing test first. A real run of the changed behavior. A preview that was actually driven.</p>
+  </li>
+  <li>
+    <h3>It makes the gaps explicit</h3>
+    <p><code>NOT RUN</code> is a valid, expected line in the report. What is forbidden is leaving it out. Silent omission is the failure the standard is built to catch.</p>
+  </li>
+  <li>
+    <h3>It makes the human the decision point</h3>
+    <p>Anything the agent cannot decide safely &mdash; a product tradeoff, a schema change, a new dependency, a security exception &mdash; comes back as a question, not a <em>fait accompli</em>.</p>
+  </li>
+</ol>
+
+<h2>What this is not</h2>
+<ul>
+  <li><b>Not a prompt pack.</b> It is a process with a verification gate and a report format. Prompts help; they do not close the loop.</li>
+  <li><b>Not a framework or a runtime.</b> There is nothing to install in your application, no SDK, no dependency. The standard is a Markdown file.</li>
+  <li><b>Not a guarantee.</b> A determined agent can still be wrong, and a careless human can still approve. The standard makes both harder and makes the failure visible.</li>
+  <li><b>Not a replacement for tests, review, or CI.</b> It tells the agent how to use them. Your existing tools remain the source of truth.</li>
+  <li><b>Not one-size-fits-all.</b> The tiers exist so that a two-line fix does not inherit a payments-grade process.</li>
+</ul>
+
+<h2>Who it is for</h2>
+<p>
+  Teams using coding agents on real repositories: product code, internal tools,
+  infrastructure, data pipelines, and libraries. It is written for the moment when
+  an agent&rsquo;s output stops being a curiosity and starts being merged.
+</p>
+<p>
+  It is also for solo developers who want the same discipline without a reviewer
+  in the room. The report becomes the reviewer.
+</p>
+
+<h2>Where to go next</h2>
+<div class="card-grid">
+  <a class="card" href="adoption.html" style="text-decoration:none;">
+    <h3>Adopt it &rarr;</h3>
+    <p>Two files, one installer, and a pointer for the agent you already use.</p>
+  </a>
+  <a class="card" href="workflow.html" style="text-decoration:none;">
+    <h3>Read the workflow &rarr;</h3>
+    <p>The eight phases, what each one produces, and how they fail.</p>
+  </a>
+  <a class="card" href="standard.html" style="text-decoration:none;">
+    <h3>Open the standard &rarr;</h3>
+    <p>The complete text, browsable and searchable, with a checksum.</p>
+  </a>
+</div>

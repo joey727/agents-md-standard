@@ -1,0 +1,66 @@
+<p class="lede" style="font-size:1.08rem;color:var(--muted);">
+  Releases of the standard, the site, and the tooling. The standard follows
+  semantic versioning; the full history lives in
+  <a href="https://github.com/Joey727/agents-md-standard/blob/main/CHANGELOG.md">CHANGELOG.md</a>.
+</p>
+
+<div class="card" style="margin-top:2rem;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;">
+    <span class="pill pill-ok">Latest</span>
+    <span class="pill">v1.0.0</span>
+    <span class="pill">2026-12-08</span>
+  </div>
+  <h2 style="margin:0 0 8px;">The first public release</h2>
+  <p style="margin-bottom:1.2rem;">
+    The complete standard, a template and review prompt, a dependency-free docs
+    site, and a set of scripts that verify integrity and reports.
+  </p>
+  <h3>Added</h3>
+  <ul>
+    <li>The standard, in 14 sections: the hard lock, the project file, the bootstrap, three risk tiers, the eight-phase workflow, the verification gate, the live preview, performance and load, debugging, code standards, boundaries, the report, multi-agent review, the definition of done, security, and the reference library.</li>
+    <li><code>PROJECT.template.md</code> for repository facts.</li>
+    <li><code>REVIEW-PROMPT.md</code> for a fresh-context independent review.</li>
+    <li>A static documentation site with the full standard rendered as HTML.</li>
+    <li><code>scripts/install.sh</code> with checksum verification and a <code>--modular</code> variant.</li>
+    <li>Examples of filled-in <code>PROJECT.md</code> files.</li>
+    <li>CI for integrity, unit tests, site/link checks, Markdown structure, and releases.</li>
+    <li>A pre-commit hook that blocks accidental edits to the standard.</li>
+  </ul>
+  <h3>Security</h3>
+  <ul>
+    <li>Published <code>AGENTS.sha256</code> so adopters can verify their copy.</li>
+    <li>Pre-commit and CI integrity checks fail if <code>AGENTS.md</code> and <code>AGENTS.sha256</code> drift apart.</li>
+  </ul>
+  <div class="hero-cta" style="justify-content:flex-start;margin:18px 0 0;">
+    <a class="btn btn-primary" href="https://github.com/Joey727/agents-md-standard/releases/tag/v1.0.0">Release notes</a>
+    <a class="btn btn-ghost" href="https://github.com/Joey727/agents-md-standard/releases/download/v1.0.0/agents-md-standard-v1.0.0.zip">Download .zip</a>
+  </div>
+</div>
+
+<h2>Versioning</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Change</th><th>Version</th></tr></thead>
+  <tbody>
+    <tr><td>A rule agents must follow changes in a way that can invalidate existing work</td><td><b>Major</b></td></tr>
+    <tr><td>A new rule, section, checklist item, or stricter default</td><td><b>Minor</b></td></tr>
+    <tr><td>A typo, a clarification that does not change meaning, formatting</td><td><b>Patch</b></td></tr>
+  </tbody>
+</table>
+</div>
+<p>
+  Every release publishes the SHA-256 of <code>AGENTS.md</code>. Major releases
+  include migration notes.
+</p>
+
+<h2>Unreleased</h2>
+<p>
+  Work in progress is tracked on <code>main</code> and in the issue tracker. The
+  standard itself only changes through the rule-change process described in
+  <a href="contributing.html">Contributing</a>.
+</p>
+
+<h2>Verify a release</h2>
+<div class="code-block"><pre><code class="language-bash">shasum -a 256 -c AGENTS.sha256
+# AGENTS.md: OK</code></pre></div>
+<p>If the hash does not match the release notes, the copy is not the published standard.</p>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-labelledby="t-title t-desc">
+  <title id="t-title">Three risk tiers</title>
+  <desc id="t-desc">Tier 1 Small: low-risk local changes. Tier 2 Standard: new features and endpoints. Tier 3 Critical: auth, payments, PII, hot paths, migrations and infrastructure.</desc>
+  <style>
+    .bg { fill: #0a1020; stroke: #1c2942; }
+    .eyebrow { fill: #7c8aa8; font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; }
+    .head { fill: #e8eefb; font: 650 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .card { fill: #0d1424; stroke: #223049; stroke-width: 1.2; }
+    .tier { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.2px; }
+    .name { fill: #eef3ff; font: 650 19px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .when { fill: #93a1bb; font: 400 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .item { fill: #c3cee2; font: 400 10.4px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .bar { fill: #223049; }
+    .axis { stroke: #2a3a5a; stroke-width: 1.2; }
+    .axis-label { fill: #64748b; font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="879" height="339" rx="20"/>
+  <text class="eyebrow" x="24" y="34">RISK TIERS</text>
+  <text class="head" x="24" y="59">Scale the process to the risk.</text>
+
+  <!-- Tier 1 -->
+  <g>
+    <rect class="card" x="15" y="88" width="270" height="208" rx="13"/>
+    <rect x="15" y="88" width="270" height="4" rx="2" fill="#34d399"/>
+    <text class="tier" x="35" y="116" fill="#34d399">TIER 1</text>
+    <text class="name" x="35" y="141">Small</text>
+    <text class="when" x="35" y="160">low-risk, local, no new data</text>
+    <g fill="#34d399">
+      <circle cx="41" cy="184" r="6" opacity=".18"/><path d="M38 184l2 2 3.5-4" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="205" r="6" opacity=".18"/><path d="M38 205l2 2 3.5-4" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="226" r="6" opacity=".18"/><path d="M38 226l2 2 3.5-4" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="247" r="6" opacity=".18"/><path d="M38 247l2 2 3.5-4" stroke="#34d399" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text class="item" x="55" y="188">typo, copy, small bug fix</text>
+    <text class="item" x="55" y="209">phases kept brief</text>
+    <text class="item" x="55" y="230">automated checks run</text>
+    <text class="item" x="55" y="251">one real run + transcript</text>
+    <rect class="bar" x="35" y="269" width="48" height="5" rx="2.5" fill="#34d399"/>
+    <rect class="bar" x="89" y="269" width="48" height="5" rx="2.5"/>
+    <rect class="bar" x="143" y="269" width="48" height="5" rx="2.5"/>
+  </g>
+
+  <!-- Tier 2 -->
+  <g>
+    <rect class="card" x="305" y="88" width="270" height="208" rx="13"/>
+    <rect x="305" y="88" width="270" height="4" rx="2" fill="#fbbf24"/>
+    <text class="tier" x="325" y="116" fill="#fbbf24">TIER 2</text>
+    <text class="name" x="325" y="141">Standard</text>
+    <text class="when" x="325" y="160">new feature, endpoint, schema</text>
+    <g fill="#fbbf24">
+      <circle cx="331" cy="184" r="6" opacity=".18"/><path d="M328 184l2 2 3.5-4" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="331" cy="205" r="6" opacity=".18"/><path d="M328 205l2 2 3.5-4" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="331" cy="226" r="6" opacity=".18"/><path d="M328 226l2 2 3.5-4" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="331" cy="247" r="6" opacity=".18"/><path d="M328 247l2 2 3.5-4" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text class="item" x="345" y="188">new feature or endpoint</text>
+    <text class="item" x="345" y="209">written plan and risks</text>
+    <text class="item" x="345" y="230">tests that can fail</text>
+    <text class="item" x="345" y="251">live preview + walkthrough</text>
+    <rect class="bar" x="325" y="269" width="48" height="5" rx="2.5" fill="#fbbf24"/>
+    <rect class="bar" x="379" y="269" width="48" height="5" rx="2.5" fill="#fbbf24"/>
+    <rect class="bar" x="433" y="269" width="48" height="5" rx="2.5"/>
+  </g>
+
+  <!-- Tier 3 -->
+  <g>
+    <rect class="card" x="595" y="88" width="270" height="208" rx="13"/>
+    <rect x="595" y="88" width="270" height="4" rx="2" fill="#f87171"/>
+    <text class="tier" x="615" y="116" fill="#f87171">TIER 3</text>
+    <text class="name" x="615" y="141">Critical</text>
+    <text class="when" x="615" y="160">auth, money, PII, hot paths</text>
+    <g fill="#f87171">
+      <circle cx="621" cy="184" r="6" opacity=".18"/><path d="M618 184l2 2 3.5-4" stroke="#f87171" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="621" cy="205" r="6" opacity=".18"/><path d="M618 205l2 2 3.5-4" stroke="#f87171" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="621" cy="226" r="6" opacity=".18"/><path d="M618 226l2 2 3.5-4" stroke="#f87171" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="621" cy="247" r="6" opacity=".18"/><path d="M618 247l2 2 3.5-4" stroke="#f87171" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text class="item" x="635" y="188">auth, payments, PII, health</text>
+    <text class="item" x="635" y="209">hot paths and migrations</text>
+    <text class="item" x="635" y="230">measured before and after</text>
+    <text class="item" x="635" y="251">negative tests + review</text>
+    <rect class="bar" x="615" y="269" width="48" height="5" rx="2.5" fill="#f87171"/>
+    <rect class="bar" x="669" y="269" width="48" height="5" rx="2.5" fill="#f87171"/>
+    <rect class="bar" x="723" y="269" width="48" height="5" rx="2.5" fill="#f87171"/>
+  </g>
+
+  <path class="axis" d="M24 322h832"/>
+  <text class="axis-label" x="24" y="335">LOW RISK</text>
+  <text class="axis-label" x="856" y="335" text-anchor="end">HIGH RISK</text>
+</svg>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" role="img" aria-labelledby="wf-title wf-desc">
+  <title id="wf-title">The eight-phase agent workflow</title>
+  <desc id="wf-desc">A snake-shaped diagram of eight phases: clarify, explore, plan, test-first, implement, verify, review, report. Each phase pulses in sequence.</desc>
+  <style>
+    .bg { fill: #0a1020; stroke: #1c2942; }
+    .grid { stroke: #141d30; stroke-width: 1; }
+    .eyebrow { fill: #7c8aa8; font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; }
+    .head { fill: #e8eefb; font: 650 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .note { fill: #64748b; font: 500 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .card { fill: #0d1424; stroke: #223049; stroke-width: 1.2; }
+    .card-hot { animation: hot 8s ease-in-out infinite; }
+    .num-bg { fill: rgba(139,147,255,.13); stroke: #8b93ff; stroke-width: 1; }
+    .num { fill: #a5b4fc; font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .phase { fill: #eef3ff; font: 640 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .sub { fill: #93a1bb; font: 400 9.8px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .wire { fill: none; stroke: #2a3a5a; stroke-width: 1.4; stroke-dasharray: 4 6; animation: dash 1.4s linear infinite; }
+    .arrow { fill: none; stroke: #3b4c70; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .dot { fill: #22d3ee; filter: drop-shadow(0 0 4px #22d3ee); }
+    @keyframes hot {
+      0%, 100% { stroke: #223049; }
+      5%, 10% { stroke: #8b93ff; }
+      18% { stroke: #223049; }
+    }
+    @keyframes dash { to { stroke-dashoffset: -20; } }
+    @keyframes travel {
+      0% { offset-distance: 0%; opacity: 0; }
+      8% { opacity: 1; }
+      92% { opacity: 1; }
+      100% { offset-distance: 100%; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-hot, .wire, .dot { animation: none !important; }
+    }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="879" height="379" rx="20"/>
+  <g class="grid" opacity=".55">
+    <path d="M0 76h880M0 304h880"/>
+    <path d="M220 0v380M440 0v380M660 0v380"/>
+  </g>
+
+  <text class="eyebrow" x="24" y="34">THE WORKFLOW</text>
+  <text class="head" x="24" y="59">Eight phases. No silent skips.</text>
+  <text class="note" x="856" y="34" text-anchor="end">risk-tiered · evidence-first</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect class="card card-hot" x="21" y="96" width="196" height="92" rx="13" style="animation-delay:0s"/>
+    <circle class="num-bg" cx="45" cy="122" r="12"/>
+    <text class="num" x="45" y="126" text-anchor="middle">1</text>
+    <text class="phase" x="67" y="127">Clarify</text>
+    <text class="sub" x="37" y="157">Restate the task and define</text>
+    <text class="sub" x="37" y="172">what “done” looks like.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="235" y="96" width="196" height="92" rx="13" style="animation-delay:1s"/>
+    <circle class="num-bg" cx="259" cy="122" r="12"/>
+    <text class="num" x="259" y="126" text-anchor="middle">2</text>
+    <text class="phase" x="281" y="127">Explore</text>
+    <text class="sub" x="251" y="157">Read the code, tests and</text>
+    <text class="sub" x="251" y="172">PROJECT.md before changing.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="449" y="96" width="196" height="92" rx="13" style="animation-delay:2s"/>
+    <circle class="num-bg" cx="473" cy="122" r="12"/>
+    <text class="num" x="473" y="126" text-anchor="middle">3</text>
+    <text class="phase" x="495" y="127">Plan</text>
+    <text class="sub" x="465" y="157">Files, approach, risks,</text>
+    <text class="sub" x="465" y="172">tests. In writing.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="663" y="96" width="196" height="92" rx="13" style="animation-delay:3s"/>
+    <circle class="num-bg" cx="687" cy="122" r="12"/>
+    <text class="num" x="687" y="126" text-anchor="middle">4</text>
+    <text class="phase" x="709" y="127">Test-first</text>
+    <text class="sub" x="679" y="157">A failing test before the fix,</text>
+    <text class="sub" x="679" y="172">for the right reason.</text>
+  </g>
+
+  <!-- Row 1 connectors -->
+  <path class="wire" d="M217 142h18"/>
+  <path class="wire" d="M431 142h18"/>
+  <path class="wire" d="M645 142h18"/>
+  <path class="arrow" d="M228 138l4 4-4 4M442 138l4 4-4 4M656 138l4 4-4 4"/>
+
+  <!-- Snake down -->
+  <path class="wire" d="M761 188v50"/>
+  <path class="arrow" d="M757 234l4 4-4 4"/>
+
+  <!-- Row 2: right to left -->
+  <g>
+    <rect class="card card-hot" x="663" y="238" width="196" height="92" rx="13" style="animation-delay:4s"/>
+    <circle class="num-bg" cx="687" cy="264" r="12"/>
+    <text class="num" x="687" y="268" text-anchor="middle">5</text>
+    <text class="phase" x="709" y="269">Implement</text>
+    <text class="sub" x="679" y="299">Small increments. Fast checks</text>
+    <text class="sub" x="679" y="314">after each one.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="449" y="238" width="196" height="92" rx="13" style="animation-delay:5s"/>
+    <circle class="num-bg" cx="473" cy="264" r="12"/>
+    <text class="num" x="473" y="268" text-anchor="middle">6</text>
+    <text class="phase" x="495" y="269">Verify</text>
+    <text class="sub" x="465" y="299">Run the gate. Drive the real</text>
+    <text class="sub" x="465" y="314">app, don't judge the diff.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="235" y="238" width="196" height="92" rx="13" style="animation-delay:6s"/>
+    <circle class="num-bg" cx="259" cy="264" r="12"/>
+    <text class="num" x="259" y="268" text-anchor="middle">7</text>
+    <text class="phase" x="281" y="269">Review</text>
+    <text class="sub" x="251" y="299">Read your own diff like a</text>
+    <text class="sub" x="251" y="314">skeptical reviewer.</text>
+  </g>
+  <g>
+    <rect class="card card-hot" x="21" y="238" width="196" height="92" rx="13" style="animation-delay:7s"/>
+    <circle class="num-bg" cx="45" cy="264" r="12"/>
+    <text class="num" x="45" y="268" text-anchor="middle">8</text>
+    <text class="phase" x="67" y="269">Report</text>
+    <text class="sub" x="37" y="299">What ran, what didn't,</text>
+    <text class="sub" x="37" y="314">what needs a decision.</text>
+  </g>
+
+  <!-- Row 2 connectors (leftward) -->
+  <path class="wire" d="M645 284h-18"/>
+  <path class="wire" d="M431 284h-18"/>
+  <path class="wire" d="M217 284h-18"/>
+  <path class="arrow" d="M634 280l-4 4 4 4M420 280l-4 4 4 4M206 280l-4 4 4 4"/>
+
+  <circle class="dot" cx="761" cy="220" r="3"/>
+</svg>

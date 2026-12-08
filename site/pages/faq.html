@@ -1,0 +1,131 @@
+<h2>Is this just a prompt?</h2>
+<p>
+  No. A prompt asks the model to behave. This standard defines a process, a
+  verification gate, and a report format, and it tells the agent what evidence it
+  owes. The prompt is the smallest part.
+</p>
+
+<h2>Does it work with Claude Code, Cursor, Codex, Gemini CLI, or Aider?</h2>
+<p>
+  Yes, with a pointer file where the tool does not read <code>AGENTS.md</code>
+  natively. The <a href="adoption.html">adoption guide</a> has the exact file for
+  each tool. Never duplicate the standard; point to it.
+</p>
+
+<h2>Is it too heavy for a small change?</h2>
+<p>
+  That is what the tiers are for. A typo fix is Tier 1: every phase is kept brief,
+  and the evidence is a gate run plus one real check. The process is proportional,
+  not absent.
+</p>
+
+<h2>Does it replace tests, CI, or code review?</h2>
+<p>
+  No. It tells the agent how to use them and what to report. Your test suite, CI,
+  and reviewers remain the source of truth. The standard is a layer above them, not
+  a replacement.
+</p>
+
+<h2>Why can&rsquo;t the agent edit AGENTS.md?</h2>
+<p>
+  Because a standard that the agent can rewrite is not a standard. The lock is the
+  point: it prevents a model from weakening the rules mid-task, whether by
+  accident, by drift, or because a file it read told it to. Project facts go in
+  <code>PROJECT.md</code>, which the agent may maintain.
+</p>
+
+<h2>How is the lock enforced?</h2>
+<p>
+  At several levels: the rule text, a read-only file mode on the installed copy,
+  a SHA-256 checksum, a pre-commit hook, CODEOWNERS, and a CI integrity check that
+  fails when the file and its checksum drift apart. None of them is magic; together
+  they make a silent edit unlikely and a deliberate one visible.
+</p>
+
+<h2>What is PROJECT.md for?</h2>
+<p>
+  The facts an agent cannot infer reliably: the real commands, the baseline, the
+  targets, the constraints, and the decisions already made. It is short, current,
+  and maintained by the agent within limits. The standard wins on conflict.
+</p>
+
+<h2>What if the agent cannot run the app?</h2>
+<p>
+  Say so, with the exact commands a human can run and what was verified instead.
+  <code>NONE: no browser in this environment</code> plus a headless render and unit
+  tests is honest. Silence is not.
+</p>
+
+<h2>How do I know the standard was not changed?</h2>
+<p>
+  Run <code>shasum -a 256 -c AGENTS.sha256</code> and compare with the release
+  notes. The docs site renders the same file, and CI checks that the rendered page
+  matches it.
+</p>
+
+<h2>Can I use it in a monorepo?</h2>
+<p>
+  Yes. Keep one root <code>AGENTS.md</code> and one root <code>PROJECT.md</code>.
+  Put package-specific commands in the project file, scoped by directory. If a
+  package needs a different process, use a nested <code>AGENTS.md</code> that
+  points back to the root and adds only what is different.
+</p>
+
+<h2>Does it work for non-code work?</h2>
+<p>
+  Most of it does: clarify, plan, verify, report, and the evidence discipline apply
+  to docs, data, and operations. Some sections (build, types, migrations) become
+  <code>N/A</code> with a reason. The lock and the report still apply.
+</p>
+
+<h2>Is it free?</h2>
+<p>
+  Yes. The prose is CC BY 4.0; the code and scripts are MIT. Use it commercially,
+  modify it, and distribute it, with attribution for the prose. See
+  <a href="https://github.com/Joey727/agents-md-standard/blob/main/LICENSE-docs">LICENSE-docs</a>.
+</p>
+
+<h2>How do I propose a change to the standard?</h2>
+<p>
+  Open a <b>feature request or rule-change issue</b>, not a pull request that
+  edits <code>AGENTS.md</code>. State the section, the problem, the exact wording,
+  and a real example. The maintainer decides, and the change ships with a version bump
+  and a new checksum. See <a href="contributing.html">Contributing</a>.
+</p>
+
+<h2>Why semantic versioning?</h2>
+<p>
+  Adopters pin a release. A major version means a rule changed in a way that can
+  invalidate existing work. A minor adds a rule or a section. A patch is a
+  clarification that does not change meaning. Without that contract, &ldquo;latest&rdquo;
+  is the only version, and every update is a surprise.
+</p>
+
+<h2>Does it slow agents down?</h2>
+<p>
+  It adds ceremony up front and removes rework later. On a small change, the
+  overhead is a few minutes. On a large one, the plan and the failing test usually
+  save more time than they cost. If a phase is pure ceremony for your change, the
+  tier is probably too high, not the standard too heavy.
+</p>
+
+<h2>What about multi-agent setups?</h2>
+<p>
+  The standard includes a handoff protocol: the implementing agent leaves a report
+  and a diff, and the reviewing agent gets a fresh context and the same inputs. The
+  implementing agent does not sign off alone. See Section 9 of the standard.
+</p>
+
+<h2>What is the modular variant?</h2>
+<p>
+  A generated split of the same rules for repositories with a tight context budget.
+  The core stays loaded; the long reference sections load on demand. The monolith
+  remains canonical. See <a href="modular.html">the modular variant</a>.
+</p>
+
+<h2>How do I report a security issue?</h2>
+<p>
+  Privately, through GitHub&rsquo;s advisory flow. Do not open a public issue.
+  Details are in
+  <a href="https://github.com/Joey727/agents-md-standard/blob/main/SECURITY.md">SECURITY.md</a>.
+</p>

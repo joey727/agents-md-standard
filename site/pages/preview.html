@@ -1,0 +1,106 @@
+<div class="callout callout-info reveal">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  <p><b>If the user can see it, the agent must run it.</b> A visible change without a preview is an unverified claim. The preview is not a courtesy at the end; it is part of the definition of done.</p>
+</div>
+
+<h2>What the agent owes you</h2>
+<p>For every change that affects a user-visible surface, the report includes:</p>
+<ul>
+  <li><b>A running link</b> &mdash; the exact URL, host, and port.</li>
+  <li><b>Demo credentials</b> &mdash; a test account, never a real one. Fake data only.</li>
+  <li><b>A walkthrough</b> &mdash; what to open, what to click, what to type, and what you should see.</li>
+  <li><b>The edges</b> &mdash; the inputs that are easy to get wrong, and the response for each.</li>
+  <li><b>A reset</b> &mdash; one command to stop the server and restore the demo data.</li>
+  <li><b>The agent&rsquo;s own transcript</b> &mdash; proof it drove the path before handing it over.</li>
+</ul>
+
+<h2>The walkthrough format</h2>
+<div class="code-block"><pre><code class="language-markdown">## Live preview &amp; walkthrough
+
+- Link: http://127.0.0.1:8000/settings/limits
+- Demo login: demo@example.test / demo-password (seeded, not a real account)
+- Tier: 2
+
+1. Sign in with the demo account.
+2. Open Settings -> Limits.
+3. Set Default limit to 120, Burst to 30, Window to 60, save.
+4. Expected: a green "Saved" pill, and the values persist after a reload.
+5. Send 121 requests in a minute. Expected: the 121st returns 429 with Retry-After.
+6. Reset: `make down &amp;&amp; make seed-demo`.
+
+Console: no new errors. Network: one PUT /api/limits, 200, then 429 on the burst.
+</code></pre></div>
+
+<h2>Drive it, do not describe it</h2>
+<p>
+  The agent must operate the preview: click the button, submit the form, call the
+  endpoint, run the CLI. Reading the template and saying &ldquo;the page should
+  render&rdquo; is the exact failure the preview exists to catch.
+</p>
+<ul>
+  <li>Use a real browser or an HTTP client. Check the status code and the body.</li>
+  <li>Watch the console for new errors and the network for failed calls.</li>
+  <li>Test the empty, error, loading, and permission-denied states where they exist.</li>
+  <li>Check the viewport at a narrow width if the change is responsive.</li>
+  <li>Capture the transcript: command, action, observed result.</li>
+</ul>
+
+<h2>Sandbox rules</h2>
+<ul>
+  <li>Bind to loopback or a private address by default. If the sandbox provides a forwarded URL, share it only with the human and shut it down afterward.</li>
+  <li>Use seeded or synthetic data. No production data, no real customer records.</li>
+  <li>Use test credentials. Never paste a real secret into the preview or the report.</li>
+  <li>Do not send email, charges, or messages to real recipients. Use a sandbox or a fake provider.</li>
+  <li>Shut the server down when the task ends, unless the human asked you to keep it running.</li>
+</ul>
+
+<h2>When it cannot run</h2>
+<p>
+  Some environments cannot host a preview: a library with no app, a mobile build
+  that needs a device, a service that needs hardware. That is acceptable. Silence
+  is not. Write:
+</p>
+<div class="code-block"><pre><code class="language-text">Live preview: NONE: no browser or device is available in this environment.
+Exact commands to reproduce:
+  npm run build &amp;&amp; npx serve dist
+  open http://127.0.0.1:3000
+What I verified instead:
+  - unit tests (42 passed)
+  - a headless render of the component to HTML (snapshot attached)
+  - the built bundle loads in jsdom without console errors
+Not verified:
+  - actual layout at 1280px and 375px
+  - the drag interaction on a touch device</code></pre></div>
+
+<h2>What &ldquo;verified&rdquo; looks like</h2>
+<div class="terminal" aria-label="Example preview transcript">
+  <div class="terminal-bar"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span><span class="terminal-title">preview · rate limits</span></div>
+  <pre><code>$ make dev
+  ready on http://127.0.0.1:8000
+
+$ curl -s -o /dev/null -w "%{http_code}\n" localhost:8000/settings/limits
+200
+
+$ curl -s -X PUT localhost:8000/api/limits -d '{"limit":120}'
+{"limit":120,"burst":30,"window":60}
+
+$ for i in $(seq 1 121); do curl -s -o /dev/null -w "%{http_code} " localhost:8000/api/ping; done
+200 ... 200 429
+retry-after: 12
+
+console: 0 errors, 0 warnings
+network: PUT 200, GET 200, GET 429 x1
+</code></pre>
+</div>
+
+<h2>Common failures</h2>
+<ul>
+  <li><b>The preview is a screenshot of a static mock.</b> Not a running app; not verified.</li>
+  <li><b>The happy path is driven, the error state is not.</b> The error state is where the bugs live.</li>
+  <li><b>The server is running but the agent never opened it.</b> A process is not a preview.</li>
+  <li><b>Real data or real credentials.</b> A privacy incident disguised as a demo.</li>
+  <li><b>The link works only on the agent&rsquo;s machine.</b> Say so, and give the exact commands.</li>
+  <li><b>No reset.</b> The next person inherits a broken sandbox.</li>
+</ul>
+
+<p style="margin-top:2rem;"><a class="btn btn-ghost" href="report.html">Next: the report format &rarr;</a></p>

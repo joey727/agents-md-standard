@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="sp-title sp-desc">
+  <title id="sp-title">AGENTS.md Standard</title>
+  <desc id="sp-desc">Make the agent prove it. A workflow and verification standard for AI coding agents.</desc>
+  <defs>
+    <linearGradient id="sp-bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070b16"/>
+      <stop offset="1" stop-color="#0b1224"/>
+    </linearGradient>
+    <linearGradient id="sp-mark" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="sp-grad" x1="0" y1="0" x2="620" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a5b4fc"/>
+      <stop offset=".55" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <radialGradient id="sp-glow" cx="0" cy="0" r="1" gradientTransform="translate(250 180) rotate(20) scale(620 420)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4f46e5" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sp-glow2" cx="0" cy="0" r="1" gradientTransform="translate(1040 520) rotate(-120) scale(520 380)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#22d3ee" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="sp-grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0v64" fill="none" stroke="#1a2438" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#sp-bg)"/>
+  <rect width="1280" height="640" fill="url(#sp-grid)" opacity=".55"/>
+  <rect width="1280" height="640" fill="url(#sp-glow)"/>
+  <rect width="1280" height="640" fill="url(#sp-glow2)"/>
+
+  <!-- Mark -->
+  <rect x="80" y="76" width="64" height="64" rx="18" fill="url(#sp-mark)"/>
+  <path d="M98 109l10 10 22-23" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="162" y="120" fill="#e8eefb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="26" font-weight="650" letter-spacing="-.4">AGENTS.md <tspan fill="#a5b4fc">Standard</tspan></text>
+
+  <!-- Copy -->
+  <text x="80" y="232" fill="#22d3ee" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="600" letter-spacing="2.4">OPEN STANDARD · v1.0.0</text>
+
+  <text x="80" y="320" fill="#e8eefb" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="64" font-weight="700" letter-spacing="-2.2">Make the agent</text>
+  <text x="80" y="396" fill="url(#sp-grad)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="78" font-weight="750" letter-spacing="-3">prove it.</text>
+
+  <text x="80" y="458" fill="#9aa8c2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="24" font-weight="400">Plan in the open. Run the change. Report the gaps.</text>
+
+  <!-- Chips -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="600">
+    <rect x="80" y="496" width="164" height="38" rx="19" fill="#0d1424" stroke="#2a3a5a"/>
+    <text x="162" y="520" fill="#c7d3ea" text-anchor="middle">Tiered workflow</text>
+    <rect x="256" y="496" width="176" height="38" rx="19" fill="#0d1424" stroke="#2a3a5a"/>
+    <text x="344" y="520" fill="#c7d3ea" text-anchor="middle">Verification gate</text>
+    <rect x="444" y="496" width="150" height="38" rx="19" fill="#0d1424" stroke="#2a3a5a"/>
+    <text x="519" y="520" fill="#c7d3ea" text-anchor="middle">Live preview</text>
+    <rect x="606" y="496" width="168" height="38" rx="19" fill="#0d1424" stroke="#2a3a5a"/>
+    <text x="690" y="520" fill="#c7d3ea" text-anchor="middle">Required report</text>
+  </g>
+
+  <text x="80" y="588" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing=".4">joey727.github.io/agents-md-standard</text>
+
+  <!-- Proof card -->
+  <g>
+    <rect x="890" y="150" width="310" height="340" rx="20" fill="#0a1020" stroke="#223049" stroke-width="1.4"/>
+    <rect x="890" y="150" width="310" height="4" rx="2" fill="#34d399"/>
+    <text x="918" y="188" fill="#7c8aa8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" letter-spacing="1.4">TASK REPORT</text>
+    <text x="918" y="214" fill="#eef3ff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="650">Add per-user rate limiting</text>
+    <text x="918" y="236" fill="#93a1bb" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">tier 2 · 3 files · +186 −12</text>
+
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="12" fill="#c3cee2">
+      <path d="M920 264l4 4 7-8" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="940" y="269">lint, types, tests, build</text>
+      <path d="M920 290l4 4 7-8" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="940" y="295">happy + 2 edges + failure</text>
+      <path d="M920 316l4 4 7-8" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="940" y="321">preview driven end-to-end</text>
+      <path d="M920 342l4 4 7-8" fill="none" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="940" y="347">negative auth tests</text>
+    </g>
+
+    <rect x="918" y="366" width="254" height="46" rx="9" fill="#05080f" stroke="#1c2942"/>
+    <text x="932" y="386" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">$ make check</text>
+    <text x="932" y="402" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">all checks passed · 0 not run</text>
+
+    <rect x="918" y="428" width="254" height="34" rx="8" fill="rgba(251,191,36,.08)" stroke="#fbbf24"/>
+    <text x="932" y="449" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600">NEEDS YOUR DECISION</text>
+  </g>
+</svg>

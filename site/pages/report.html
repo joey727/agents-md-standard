@@ -1,0 +1,190 @@
+<figure class="figure reveal">
+  {{include:assets/img/report.svg}}
+  <figcaption>The report is the artifact the human reviews and the next agent inherits.</figcaption>
+</figure>
+
+<div class="callout callout-info reveal">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  <p><b>The report is not paperwork.</b> It is how the agent proves the work and how the next person knows what is safe to touch. A short report with real evidence beats a long one with adjectives.</p>
+</div>
+
+<h2>Tier 1 &mdash; short form</h2>
+<p>For small, local, reversible changes. Five sections, still no silent gaps.</p>
+<div class="code-block"><pre><code class="language-markdown">## Summary
+Fix the broken "Forgot password" link on the sign-in page.
+
+## Changes
+- `app/templates/signin.html`: corrected the route from `/reset` to `/password/reset`.
+- `tests/test_templates.py`: added a link assertion.
+
+## Verification
+- `pytest -q` -> 43 passed (1 new).
+- Rendered the page and clicked the link -> 200, reset form loads.
+
+## Not run
+- Full browser matrix: only Chromium available.
+
+## Needs your decision
+None.
+</code></pre></div>
+
+<h2>Tier 2 and 3 &mdash; full form</h2>
+<p>
+  Every section applies unless it is genuinely <code>N/A</code>, and then the
+  reason is specific. Use the same headings every time so the report can be scanned,
+  diffed, and checked.
+</p>
+<div class="code-block"><pre><code class="language-markdown"># Add per-user rate limiting
+
+## Summary
+Limit API requests per authenticated key. Adds a token bucket, enforces it in
+middleware, and returns 429 with Retry-After.
+
+## Tier and assumptions
+Tier 2. Assumed the limit is per API key, not per IP. If wrong, the keying change
+is isolated in `middleware.py`.
+
+## Changes
+- `api/rate_limit.py` (new): token bucket, per key.
+- `api/middleware.py`: enforce on `/api/*`.
+- `tests/test_rate_limit.py`: 6 cases.
+- No new dependencies.
+
+## Verification
+| Check | Command | Result |
+|---|---|---|
+| Lint | `ruff check .` | clean |
+| Types | `mypy api` | clean |
+| Tests | `pytest -q` | 42 passed, 6 new |
+| Build | `make build` | ok from a clean state |
+| Secret scan | `gitleaks detect` | no leaks |
+| Dependency scan | `pip-audit` | 0 new findings |
+
+## Behavioral evidence
+- Happy: 120 requests/min -> 200; 121st -> 429, `Retry-After: 12`.
+- Edge: empty key -> 401; clock skew +2s -> still limited.
+- Failure: Redis unavailable -> 503, fail closed (tested).
+
+## Live preview &amp; walkthrough
+- Link: http://127.0.0.1:8000/settings/limits
+- Demo login: demo@example.test / demo-password (seeded)
+- Steps: sign in -> Settings -> Limits -> set 120 -> save -> reload.
+- Expected: values persist; 121st request returns 429.
+- Reset: `make down &amp;&amp; make seed-demo`.
+- Console: no new errors. Network: PUT 200, GET 200, GET 429 x1.
+
+## Performance &amp; load
+p99 41 ms -> 44 ms at 120 rps, 10k keys, same host. Target 100 ms.
+No regression beyond the 5% budget.
+
+## Security notes
+- Threat: limit bypass by spoofing a header. Mitigation: key comes from the
+  authenticated context, never from a client header.
+- Negative tests: 4 added (missing key, invalid key, expired key, over limit).
+- Scan: clean. One pre-existing finding unchanged, tracked in PROJECT.md.
+
+## Not run / gaps
+- 10x load test: no load generator in this environment.
+- Firefox and Safari: only Chromium available.
+
+## Needs your decision
+- Raise the default from 60 to 120 req/min? This changes behavior for existing keys.
+
+## Rollback
+Revert the commit. The middleware is feature-flagged (`RATE_LIMIT_ENABLED`);
+disable the flag for an immediate rollback without a deploy.
+
+## PROJECT.md updated
+Commands verified 2026-12-05. Baseline unchanged.
+
+## Next step
+Merge, then watch the 429 rate and p99 for 10 minutes.
+</code></pre></div>
+
+<h2>Section by section</h2>
+
+<h3>Summary</h3>
+<p>One or two sentences. What changed, for whom, and why. No marketing.</p>
+
+<h3>Tier and assumptions</h3>
+<p>The tier, and every assumption that could invalidate the work. If the assumption is wrong, say what would need to change.</p>
+
+<h3>Changes</h3>
+<p>Files, behavior, and dependencies. Call out anything a reviewer would not expect: a new package, a migration, a config change, a deleted file.</p>
+
+<h3>Verification</h3>
+<p>A table of check, command, and result. Every command is copy-pasteable. Every result is the actual output or a count, not &ldquo;passed&rdquo;.</p>
+
+<h3>Behavioral evidence</h3>
+<p>The happy path, two edges, and one failure, with the observed result. For a UI, include the console and network state.</p>
+
+<h3>Live preview &amp; walkthrough</h3>
+<p>Link, credentials, steps, expected result, reset. Or <code>NONE: &lt;reason&gt;</code> plus the exact commands and what was verified instead.</p>
+
+<h3>Performance &amp; load</h3>
+<p>Numbers, load, dataset, and target. Or <code>N/A: &lt;specific reason&gt;</code>. Never a vibe.</p>
+
+<h3>Security notes</h3>
+<p>The threat you considered, the mitigation, the negative tests, and the scan results. Existing findings are noted as unchanged, not hidden.</p>
+
+<h3>Not run / gaps</h3>
+<p>Every check that did not run, with the reason. This section is mandatory even when it says &ldquo;none&rdquo;.</p>
+
+<h3>Needs your decision</h3>
+<p>Product tradeoffs, irreversible choices, new dependencies, security exceptions, and anything the agent should not decide alone.</p>
+
+<h3>Rollback</h3>
+<p>How to undo it. For Tier 3, include the feature flag or kill switch and the data implications.</p>
+
+<h3>PROJECT.md updated</h3>
+<p>What changed in the project facts: a new command, a new baseline, a decision. If nothing changed, say so.</p>
+
+<h3>Next step</h3>
+<p>One sentence. What should happen now, and what should be watched.</p>
+
+<h2>Good and bad lines</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Bad</th><th>Why</th><th>Good</th></tr></thead>
+  <tbody>
+    <tr><td>&ldquo;Tests pass.&rdquo;</td><td>No command, no count, no scope.</td><td><code>pytest -q</code> &rarr; 42 passed, 6 new.</td></tr>
+    <tr><td>&ldquo;It works.&rdquo;</td><td>Unfalsifiable.</td><td><code>curl</code> 200; 121st request &rarr; 429, <code>Retry-After: 12</code>.</td></tr>
+    <tr><td>&ldquo;No security issues.&rdquo;</td><td>No scan, no test.</td><td><code>gitleaks</code> clean; 4 negative auth tests added.</td></tr>
+    <tr><td>&ldquo;Performance is fine.&rdquo;</td><td>No number, no load.</td><td>p99 44 ms at 120 rps, 10k keys; target 100 ms.</td></tr>
+    <tr><td>&ldquo;N/A.&rdquo;</td><td>Not a reason.</td><td><code>N/A: no hot path; this change only renders the settings page.</code></td></tr>
+    <tr><td>&ldquo;Preview: localhost.&rdquo;</td><td>No steps, no proof.</td><td>Link, demo login, 4 steps, expected result, reset command.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>The NOT RUN rule</h2>
+<p>
+  A check that did not run is not a failure. Hiding it is. Use one of these forms,
+  and use it every time:
+</p>
+<div class="code-block"><pre><code class="language-text">NOT RUN: 10x load test - no load generator in this environment.
+N/A: no database in this repository; the change is a pure template edit.
+BLOCKED: the security scanner needs a token I do not have; CI will run it.</code></pre></div>
+<p>
+  &ldquo;Blocked&rdquo; is honest. &ldquo;Probably fine&rdquo; is not. If a check is
+  required by the tier and cannot run, the task is not done; it is ready for a
+  human to unblock it.
+</p>
+
+<h2>Machine check</h2>
+<p>
+  This repository ships a small validator that checks the report contains the
+  required sections and the evidence format. It checks presence and format, not
+  truth; truth is the reviewer&rsquo;s job.
+</p>
+<div class="code-block"><pre><code class="language-bash">python3 scripts/verify-agent-report.py report.md
+# exit 0: required sections present
+# exit 1: missing section, unexplained gap, or leftover placeholder</code></pre></div>
+
+<h2>Independent review</h2>
+<p>
+  For Tier 3, or whenever the implementing agent cannot review its own work
+  credibly, use the fresh-context review prompt. It is written to find violations,
+  not to approve.
+</p>
+<p><a class="btn btn-ghost" href="https://github.com/Joey727/agents-md-standard/blob/main/REVIEW-PROMPT.md">Open REVIEW-PROMPT.md &rarr;</a></p>

@@ -1,0 +1,103 @@
+<figure class="figure reveal">
+  {{include:assets/img/tiers.svg}}
+  <figcaption>Three tiers. The tier is chosen before the plan, not after the work.</figcaption>
+</figure>
+
+<div class="callout callout-info">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  <p><b>Unsure? Take the higher tier.</b> The cost of over-preparing is a few minutes. The cost of under-preparing is a production incident that nobody can reconstruct.</p>
+</div>
+
+<h2>Choose the tier before the plan</h2>
+<p>
+  The tier decides which evidence the task owes. It is not a measure of how hard
+  the code is to write; it is a measure of what happens if the change is wrong.
+  A one-line authorization check is Tier 3. A three-day copy refactor is Tier 1.
+</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Tier</th><th>Typical change</th><th>Blast radius</th><th>Evidence owed</th></tr></thead>
+  <tbody>
+    <tr><td><b>1 &middot; Small</b></td><td>Typo, copy, docs, a small bug fix, a config value with no new behavior</td><td>Local and reversible</td><td>Gate + one real run + short report</td></tr>
+    <tr><td><b>2 &middot; Standard</b></td><td>New feature, endpoint, UI flow, schema addition, integration</td><td>Contained, user-visible</td><td>Tier 1 + written plan + preview + threat model + full report</td></tr>
+    <tr><td><b>3 &middot; Critical</b></td><td>Auth, payments, PII, health data, permissions, migrations, hot paths, infrastructure, dependencies, secrets</td><td>Wide, hard to reverse, or regulated</td><td>Tier 2 + measured performance + negative security tests + independent review where possible + rollback plan</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Tier 1 &mdash; Small</h2>
+<p>
+  A change that is local, reversible, and does not create a new data path, a new
+  permission, or a new dependency. The process stays short, but it does not vanish.
+</p>
+<ul>
+  <li>All eight phases, each kept to a sentence or a bullet.</li>
+  <li>Lint, types, the relevant tests, the full suite, and a build.</li>
+  <li>One real run of the changed behavior. For a copy change, a screenshot of the rendered text.</li>
+  <li>Security items marked <code>N/A</code> with a specific reason, or run if applicable.</li>
+  <li>A short report: what changed, what ran, what did not.</li>
+</ul>
+<p><b>Examples:</b> fix a typo in an error message; correct a broken link; add a missing <code>alt</code> attribute; adjust a documented timeout constant with no change to load behavior.</p>
+
+<h2>Tier 2 &mdash; Standard</h2>
+<p>
+  The default for real work: a new feature or endpoint, a schema addition, a new
+  integration, or anything a user can see. This is where most changes live.
+</p>
+<ul>
+  <li>Everything in Tier 1.</li>
+  <li>A written plan with acceptance criteria, files, risks, and tests.</li>
+  <li>Tests written from the criteria and proven to fail first.</li>
+  <li>Happy path, at least two edges, and one failure, driven for real.</li>
+  <li>A live preview and a walkthrough the human can follow without asking questions.</li>
+  <li>A threat-model paragraph: what can go wrong, who can trigger it, what stops it.</li>
+  <li>A performance estimate and, if a target exists, a measurement.</li>
+  <li>The full report, including <code>NOT RUN</code> lines and decisions needed.</li>
+</ul>
+<p><b>Examples:</b> add a settings page; add a paginated list endpoint; add a CSV export; add a webhook with retries; add a nullable column with no backfill.</p>
+
+<h2>Tier 3 &mdash; Critical</h2>
+<p>
+  A change where being wrong is expensive, dangerous, or public. Assume it will be
+  attacked, assume the migration will run on data you did not expect, and assume
+  the rollback will be needed at the worst possible time.
+</p>
+<ul>
+  <li>Everything in Tier 2.</li>
+  <li>A design note with the threat model, the data flow, and the trust boundaries.</li>
+  <li><b>Measured</b> before/after performance on the same environment and dataset, at the target load.</li>
+  <li>Negative security tests: unauthorized access, malicious input, replay, privilege escalation.</li>
+  <li>Migrations run <b>up and down</b> on a copy of real-shaped data, with timing and row counts.</li>
+  <li>Independent review, or an explicit &ldquo;no independent review performed&rdquo; with the reason.</li>
+  <li>A rollback plan, feature flag or kill switch, and observability for the first ten minutes.</li>
+  <li>Operational notes: what to watch, what to do if it degrades, who to call.</li>
+</ul>
+<p><b>Examples:</b> change password hashing; add a payment provider; alter a permissions model; add a foreign key to a large table; change a rate limiter; rotate a signing key; touch health data; change a public API contract.</p>
+
+<h2>Escalate when&hellip;</h2>
+<ul>
+  <li>The change touches authentication, authorization, sessions, or secrets.</li>
+  <li>It handles money, personal data, health data, or data you would not want leaked.</li>
+  <li>It changes a public contract, a database schema, or an on-disk format.</li>
+  <li>It is on a hot path, a startup path, or a path with an SLO.</li>
+  <li>It adds or upgrades a dependency, a build tool, or a CI action.</li>
+  <li>It cannot be rolled back with a single revert.</li>
+  <li>You are not sure. That is a Tier 3 signal on its own.</li>
+</ul>
+
+<h2>Common misclassifications</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Change</th><th>Looks like</th><th>Actually</th></tr></thead>
+  <tbody>
+    <tr><td>Add <code>is_admin</code> to a user payload</td><td>Tier 1, one field</td><td><b>Tier 3</b>: authorization and PII exposure</td></tr>
+    <tr><td>Change a default timeout</td><td>Tier 1, one constant</td><td><b>Tier 2</b>: behavior and load characteristics change</td></tr>
+    <tr><td>Refactor a module with no behavior change</td><td>Tier 3, large diff</td><td><b>Tier 2</b> if tests are strong; the size is not the risk</td></tr>
+    <tr><td>Add an index</td><td>Tier 1, one line of SQL</td><td><b>Tier 3</b> on a large table: lock time, disk, write amplification</td></tr>
+    <tr><td>Upgrade a patch version</td><td>Tier 1, routine</td><td><b>Tier 3</b>: supply-chain change; verify the publisher, the diff, and the lockfile</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p style="margin-top:2rem;"><a class="btn btn-ghost" href="verification.html">Next: the verification gate &rarr;</a></p>

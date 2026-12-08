@@ -1,0 +1,113 @@
+<div class="callout callout-info reveal">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  <p><b>Do not pipe this repository into a shell.</b> The standard itself forbids <code>curl | sh</code>. Clone it, read the installer, then run it. The installer verifies the checksum of <code>AGENTS.md</code> before it copies anything.</p>
+</div>
+
+<h2>Install</h2>
+<p>From the root of the repository you want to adopt the standard in:</p>
+<div class="code-block"><pre><code class="language-bash">git clone --depth 1 https://github.com/Joey727/agents-md-standard /tmp/agents-md
+sh /tmp/agents-md/scripts/install.sh .</code></pre></div>
+
+<p>The installer:</p>
+<ul>
+  <li>refuses to overwrite an existing <code>AGENTS.md</code>, or <code>.agents/</code> when you use <code>--modular</code>, unless you pass <code>--force</code>;</li>
+  <li>verifies <code>AGENTS.md</code> against the published SHA-256;</li>
+  <li>copies <code>AGENTS.md</code>, the checksum, and <code>PROJECT.template.md</code>; creates <code>PROJECT.md</code> from the template only if it is missing;</li>
+  <li>prints the next step: fill in the commands and baseline in <code>PROJECT.md</code>.</li>
+</ul>
+
+<h2>Manual install</h2>
+<p>If you prefer to see every byte, copy two files:</p>
+<div class="code-block"><pre><code class="language-bash">cp /tmp/agents-md/AGENTS.md .
+cp /tmp/agents-md/PROJECT.template.md PROJECT.md
+shasum -a 256 -c /tmp/agents-md/AGENTS.sha256</code></pre></div>
+<p>Then edit <code>PROJECT.md</code>. The checksum line will only pass from the directory that contains <code>AGENTS.md</code>.</p>
+
+<h2>After install</h2>
+<div class="code-block"><pre><code class="language-text">your-repo/
+  AGENTS.md          # the locked standard. Agents read it, never edit it.
+  PROJECT.md         # the agent-maintained facts: stack, commands, baseline.
+  .agents/           # optional: only if you chose the modular variant
+  src/ ...</code></pre></div>
+
+<div class="callout callout-warn">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+  <p><b>Fill in <code>PROJECT.md</code> before the first real task.</b> An empty command table forces the agent to guess, and guessing is what the standard exists to stop. If a command is unknown, write <code>UNVERIFIED</code>, not a plausible guess.</p>
+</div>
+
+<h2>Wire it into your agent</h2>
+<p>
+  <code>AGENTS.md</code> is read natively by a growing set of tools. For tools that
+  look for a different filename, add a small pointer file. Do not duplicate the
+  standard: a copy will drift.
+</p>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Tool</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Codex</td><td>Nothing. It reads <code>AGENTS.md</code> from the repository root.</td></tr>
+    <tr><td>opencode</td><td>Nothing. It reads <code>AGENTS.md</code>.</td></tr>
+    <tr><td>Cursor</td><td>Nothing in current versions. If your version does not read it, add <code>.cursor/rules/agents.mdc</code> with a pointer to <code>AGENTS.md</code>.</td></tr>
+    <tr><td>Claude Code</td><td>Add <code>CLAUDE.md</code> containing: &ldquo;Read <code>AGENTS.md</code> and <code>PROJECT.md</code> before starting. <code>AGENTS.md</code> wins on conflict.&rdquo;</td></tr>
+    <tr><td>Gemini CLI</td><td>Add <code>GEMINI.md</code> with the same pointer.</td></tr>
+    <tr><td>GitHub Copilot</td><td>Add <code>.github/copilot-instructions.md</code> with the same pointer.</td></tr>
+    <tr><td>Aider</td><td>Add <code>AGENTS.md</code> to the files it reads (for example <code>aider --read AGENTS.md --read PROJECT.md</code>), or put the pointer in <code>CONVENTIONS.md</code>.</td></tr>
+    <tr><td>Zed</td><td>Add <code>AGENTS.md</code> to the agent&rsquo;s rules, or use a <code>.rules</code> pointer file.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>A pointer file is three lines. It should never restate a rule, because two copies of a rule become two different rules.</p>
+<div class="code-block"><pre><code class="language-markdown">Read AGENTS.md and PROJECT.md before starting any task.
+AGENTS.md is the locked standard; follow it exactly.
+If a rule conflicts with a direct user instruction, the user wins; say so.</code></pre></div>
+
+<h2>Fill in PROJECT.md</h2>
+<p>
+  <code>PROJECT.md</code> is the only project-specific file. It holds the things an
+  agent cannot infer reliably: the real commands, the scale targets, the compliance
+  regime, the known failures, and the decisions already made.
+</p>
+<ul>
+  <li><b>Commands</b> &mdash; the exact command for install, dev server, lint, types, tests, build, preview, scans, and the full gate. Mark each <code>verified &lt;date&gt;</code> only after running it.</li>
+  <li><b>Targets</b> &mdash; performance, scale, SLOs, and the compliance regime. A human writes these.</li>
+  <li><b>Baseline</b> &mdash; failing tests, lint warnings, open vulnerabilities before the agent touches anything. Without a baseline, &ldquo;zero new findings&rdquo; is meaningless.</li>
+  <li><b>Decisions</b> &mdash; a short log of choices that would otherwise be re-litigated.</li>
+</ul>
+<p><a href="examples.html">See filled-in examples &rarr;</a></p>
+
+<h2>Verify the copy</h2>
+<div class="code-block"><pre><code class="language-bash">shasum -a 256 -c AGENTS.sha256
+# AGENTS.md: OK</code></pre></div>
+<p>
+  Compare the hash with the release notes. If it differs, the file is not the
+  published standard. Replace it; do not &ldquo;fix&rdquo; it by hand.
+</p>
+
+<h2>Team setup</h2>
+<ul>
+  <li>Add <code>AGENTS.md</code> to <code>CODEOWNERS</code> and require a maintainer review for changes to it.</li>
+  <li>Protect the branch. A rule that any agent can merge around is not a rule.</li>
+  <li>Run the integrity check in CI. This repository ships one you can copy.</li>
+  <li>Agree on who may apply the <code>rule-change</code> label, if you use the same workflow.</li>
+  <li>Keep <code>PROJECT.md</code> in normal review. It is expected to change often.</li>
+</ul>
+
+<h2>Use the modular variant (optional)</h2>
+<p>
+  If your repository is large and the full standard crowds the context window, use
+  the split version instead. The monolith stays canonical; the modules are a
+  loading strategy, not a fork.
+</p>
+<div class="code-block"><pre><code class="language-bash">sh /tmp/agents-md/scripts/install.sh --modular .</code></pre></div>
+<p><a href="modular.html">How the modular variant works &rarr;</a></p>
+
+<h2>Uninstall</h2>
+<p>
+  Delete <code>AGENTS.md</code>, <code>AGENTS.sha256</code>,
+  <code>PROJECT.template.md</code>, <code>REVIEW-PROMPT.md</code>, any pointer file
+  you added, and <code>.agents/</code> if you used the modular variant.
+  <code>PROJECT.md</code> is your project data; keep it or delete it yourself.
+  Nothing else was installed, and no application code depends on the standard.
+</p>

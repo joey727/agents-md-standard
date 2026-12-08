@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report format · AGENTS.md Standard</title>
+  <meta name="description" content="The end-of-task report that makes gaps visible instead of silent.">
+  <link rel="canonical" href="https://joey727.github.io/agents-md-standard/report.html">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AGENTS.md Standard">
+  <meta property="og:title" content="Report format · AGENTS.md Standard">
+  <meta property="og:description" content="The end-of-task report that makes gaps visible instead of silent.">
+  <meta property="og:url" content="https://joey727.github.io/agents-md-standard/report.html">
+  <meta property="og:image" content="https://joey727.github.io/agents-md-standard/assets/img/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Report format · AGENTS.md Standard">
+  <meta name="twitter:description" content="The end-of-task report that makes gaps visible instead of silent.">
+  <meta name="twitter:image" content="https://joey727.github.io/agents-md-standard/assets/img/social-preview.png">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="alternate" type="text/markdown" href="AGENTS.md" title="AGENTS.md">
+  <script>
+    (function () {
+      document.documentElement.classList.add("js");
+      try {
+        var stored = localStorage.getItem("agents-theme");
+        var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme =
+          stored === "light" || stored === "dark" ? stored : dark ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Report format","name":"Report format","description":"The end-of-task report that makes gaps visible instead of silent.","url":"https://joey727.github.io/agents-md-standard/report.html","inLanguage":"en","author":{"@type":"Person","name":"Joshua Sackey","url":"https://github.com/Joey727"},"publisher":{"@type":"Person","name":"Joshua Sackey","url":"https://github.com/Joey727"},"isPartOf":{"@type":"WebSite","name":"AGENTS.md Standard","url":"https://joey727.github.io/agents-md-standard/"}}</script>
+</head>
+<body class="layout-doc">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="AGENTS.md Standard home">
+        <img src="assets/img/logo.svg" alt="" width="30" height="30">
+        <span>AGENTS.md <b>Standard</b></span>
+      </a>
+
+      <nav class="top-nav" aria-label="Primary"><a class="nav-link" href="workflow.html">Workflow</a>
+<a class="nav-link" href="tiers.html">Tiers</a>
+<a class="nav-link" href="verification.html">Verify</a>
+<a class="nav-link" href="security.html">Security</a>
+<a class="nav-link" href="standard.html">The standard</a></nav>
+
+      <div class="header-actions">
+        <button class="icon-btn js-search" type="button" aria-label="Search" title="Search (Ctrl or Cmd + K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        </button>
+        <button class="icon-btn js-theme" type="button" aria-label="Toggle theme" title="Toggle light and dark">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"></path></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"></path></svg>
+        </button>
+        <a class="icon-btn" href="https://github.com/Joey727/agents-md-standard" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.33 1.08 2.9.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"></path></svg>
+        </a>
+        <button class="icon-btn js-menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-panel" id="mobile-panel" hidden>
+      <nav aria-label="Mobile primary"><a class="nav-link" href="workflow.html">Workflow</a>
+<a class="nav-link" href="tiers.html">Tiers</a>
+<a class="nav-link" href="verification.html">Verify</a>
+<a class="nav-link" href="security.html">Security</a>
+<a class="nav-link" href="standard.html">The standard</a></nav>
+      <div class="mobile-docs"><nav class="sidebar-nav" aria-label="Documentation">
+<p class="sidebar-title">Start here</p><ul>
+<li><a href="why.html">Why</a></li>
+<li><a href="adoption.html">Adoption</a></li>
+</ul>
+<p class="sidebar-title">The method</p><ul>
+<li><a href="workflow.html">Workflow</a></li>
+<li><a href="tiers.html">Tiers</a></li>
+<li><a href="verification.html">Verify</a></li>
+<li><a href="preview.html">Live preview</a></li>
+<li class="current"><a href="report.html">Report</a></li>
+</ul>
+<p class="sidebar-title">Reference</p><ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="modular.html">Modular variant</a></li>
+<li><a href="examples.html">Examples</a></li>
+<li><a href="standard.html">The standard</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul>
+<p class="sidebar-title">Project</p><ul>
+<li><a href="changelog.html">Changelog</a></li>
+<li><a href="contributing.html">Contributing</a></li>
+</ul>
+</nav></div>
+      <a class="mobile-docs-link" href="why.html">All documentation &rarr;</a>
+    </div>
+  </header>
+
+  <div class="shell"><aside class="sidebar" id="sidebar"><nav class="sidebar-nav" aria-label="Documentation">
+<p class="sidebar-title">Start here</p><ul>
+<li><a href="why.html">Why</a></li>
+<li><a href="adoption.html">Adoption</a></li>
+</ul>
+<p class="sidebar-title">The method</p><ul>
+<li><a href="workflow.html">Workflow</a></li>
+<li><a href="tiers.html">Tiers</a></li>
+<li><a href="verification.html">Verify</a></li>
+<li><a href="preview.html">Live preview</a></li>
+<li class="current"><a href="report.html">Report</a></li>
+</ul>
+<p class="sidebar-title">Reference</p><ul>
+<li><a href="security.html">Security</a></li>
+<li><a href="modular.html">Modular variant</a></li>
+<li><a href="examples.html">Examples</a></li>
+<li><a href="standard.html">The standard</a></li>
+<li><a href="faq.html">FAQ</a></li>
+</ul>
+<p class="sidebar-title">Project</p><ul>
+<li><a href="changelog.html">Changelog</a></li>
+<li><a href="contributing.html">Contributing</a></li>
+</ul>
+</nav></aside><main id="main" class="content"><header class="page-head"><p class="eyebrow">The method</p><h1>Report format</h1><p class="lede">The end-of-task report that makes gaps visible instead of silent.</p></header><div class="prose-flow"><figure class="figure reveal">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" role="img" aria-labelledby="r-title r-desc">
+  <title id="r-title">The end-of-task report</title>
+  <desc id="r-desc">A mock report with summary, changes, verification checks, performance, security notes, and a clearly marked decision needed. A stamp reads: not run is not passed.</desc>
+  <style>
+    .bg { fill: #0a1020; stroke: #1c2942; }
+    .eyebrow { fill: #7c8aa8; font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.6px; }
+    .head { fill: #e8eefb; font: 650 17px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .doc { fill: #0d1424; stroke: #223049; stroke-width: 1.2; }
+    .doc-eyebrow { fill: #8b93ff; font: 700 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.4px; }
+    .doc-title { fill: #eef3ff; font: 650 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .sec { fill: #e8eefb; font: 640 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .txt { fill: #93a1bb; font: 400 9.8px -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+    .bar { fill: #1c2942; }
+    .ok { fill: none; stroke: #34d399; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .pill { fill: rgba(139,147,255,.12); stroke: #3b4c70; }
+    .pill-text { fill: #a5b4fc; font: 600 9px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .warn-box { fill: rgba(251,191,36,.08); stroke: #fbbf24; stroke-width: 1; }
+    .warn-text { fill: #fbbf24; font: 600 9.6px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .stamp { fill: none; stroke: #f87171; stroke-width: 1.4; }
+    .stamp-text { fill: #f87171; font: 700 11px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1px; }
+    .rail { fill: #56657f; font: 600 9.5px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 1.4px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect class="bg" x="0.5" y="0.5" width="879" height="429" rx="20"/>
+  <text class="eyebrow" x="24" y="34">THE REPORT</text>
+  <text class="head" x="24" y="59">Short is fine. Silent is not.</text>
+
+  <text class="rail" transform="translate(40 330) rotate(-90)">NO SILENT OMISSIONS</text>
+
+  <rect class="doc" x="150" y="78" width="580" height="320" rx="14"/>
+  <text class="doc-eyebrow" x="174" y="106">REPORT · TIER 2 · STANDARD</text>
+  <text class="doc-title" x="174" y="132">Add per-user rate limiting</text>
+  <rect class="pill" x="610" y="92" width="96" height="24" rx="12"/>
+  <text class="pill-text" x="658" y="108" text-anchor="middle">LIVE PREVIEW</text>
+  <path d="M174 148h532" stroke="#1c2942"/>
+
+  <!-- Summary -->
+  <text class="sec" x="174" y="174">Summary</text>
+  <rect class="bar" x="256" y="166" width="360" height="6" rx="3"/>
+  <rect class="bar" x="256" y="178" width="290" height="6" rx="3"/>
+
+  <!-- Changes -->
+  <text class="sec" x="174" y="208">Changes</text>
+  <text class="txt" x="256" y="205">api/rate_limit.py · middleware.py · tests/test_rate_limit.py</text>
+  <text class="txt" x="256" y="219">+3 files · +186 −12 · no new dependencies</text>
+
+  <!-- Verification -->
+  <text class="sec" x="174" y="251">Verification</text>
+  <path class="ok" d="M258 246l4 4 7-8"/><text class="txt" x="278" y="251">lint, types, tests, build</text>
+  <path class="ok" d="M420 246l4 4 7-8"/><text class="txt" x="440" y="251">happy + 2 edges + failure</text>
+  <path class="ok" d="M258 266l4 4 7-8"/><text class="txt" x="278" y="271">preview driven end-to-end</text>
+  <path class="ok" d="M420 266l4 4 7-8"/><text class="txt" x="440" y="271">negative auth tests</text>
+
+  <!-- Performance -->
+  <text class="sec" x="174" y="300">Performance</text>
+  <text class="txt" x="256" y="300">p99 41 ms before → 44 ms after at 120 rps; see table</text>
+
+  <!-- Security -->
+  <text class="sec" x="174" y="324">Security</text>
+  <text class="txt" x="256" y="324">secret scan clean · 1 dep finding fixed · threat model attached</text>
+
+  <!-- Decision -->
+  <rect class="warn-box" x="174" y="342" width="532" height="34" rx="8"/>
+  <text class="warn-text" x="188" y="363">NEEDS YOUR DECISION</text>
+  <text class="txt" x="330" y="363">raise the default limit from 60 to 120 req/min?</text>
+
+  <!-- Stamp -->
+  <g transform="rotate(-8 780 330)">
+    <rect class="stamp" x="706" y="300" width="150" height="60" rx="8"/>
+    <text class="stamp-text" x="781" y="326" text-anchor="middle">NOT RUN</text>
+    <text class="stamp-text" x="781" y="344" text-anchor="middle">≠ PASSED</text>
+  </g>
+
+  <text class="txt" x="174" y="416">Every claim is a command, an output, or an explicit gap.</text>
+</svg>
+
+  <figcaption>The report is the artifact the human reviews and the next agent inherits.</figcaption>
+</figure>
+
+<div class="callout callout-info reveal">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+  <p><b>The report is not paperwork.</b> It is how the agent proves the work and how the next person knows what is safe to touch. A short report with real evidence beats a long one with adjectives.</p>
+</div>
+
+<h2>Tier 1 &mdash; short form</h2>
+<p>For small, local, reversible changes. Five sections, still no silent gaps.</p>
+<div class="code-block"><pre><code class="language-markdown">## Summary
+Fix the broken "Forgot password" link on the sign-in page.
+
+## Changes
+- `app/templates/signin.html`: corrected the route from `/reset` to `/password/reset`.
+- `tests/test_templates.py`: added a link assertion.
+
+## Verification
+- `pytest -q` -> 43 passed (1 new).
+- Rendered the page and clicked the link -> 200, reset form loads.
+
+## Not run
+- Full browser matrix: only Chromium available.
+
+## Needs your decision
+None.
+</code></pre></div>
+
+<h2>Tier 2 and 3 &mdash; full form</h2>
+<p>
+  Every section applies unless it is genuinely <code>N/A</code>, and then the
+  reason is specific. Use the same headings every time so the report can be scanned,
+  diffed, and checked.
+</p>
+<div class="code-block"><pre><code class="language-markdown"># Add per-user rate limiting
+
+## Summary
+Limit API requests per authenticated key. Adds a token bucket, enforces it in
+middleware, and returns 429 with Retry-After.
+
+## Tier and assumptions
+Tier 2. Assumed the limit is per API key, not per IP. If wrong, the keying change
+is isolated in `middleware.py`.
+
+## Changes
+- `api/rate_limit.py` (new): token bucket, per key.
+- `api/middleware.py`: enforce on `/api/*`.
+- `tests/test_rate_limit.py`: 6 cases.
+- No new dependencies.
+
+## Verification
+| Check | Command | Result |
+|---|---|---|
+| Lint | `ruff check .` | clean |
+| Types | `mypy api` | clean |
+| Tests | `pytest -q` | 42 passed, 6 new |
+| Build | `make build` | ok from a clean state |
+| Secret scan | `gitleaks detect` | no leaks |
+| Dependency scan | `pip-audit` | 0 new findings |
+
+## Behavioral evidence
+- Happy: 120 requests/min -> 200; 121st -> 429, `Retry-After: 12`.
+- Edge: empty key -> 401; clock skew +2s -> still limited.
+- Failure: Redis unavailable -> 503, fail closed (tested).
+
+## Live preview &amp; walkthrough
+- Link: http://127.0.0.1:8000/settings/limits
+- Demo login: demo@example.test / demo-password (seeded)
+- Steps: sign in -> Settings -> Limits -> set 120 -> save -> reload.
+- Expected: values persist; 121st request returns 429.
+- Reset: `make down &amp;&amp; make seed-demo`.
+- Console: no new errors. Network: PUT 200, GET 200, GET 429 x1.
+
+## Performance &amp; load
+p99 41 ms -> 44 ms at 120 rps, 10k keys, same host. Target 100 ms.
+No regression beyond the 5% budget.
+
+## Security notes
+- Threat: limit bypass by spoofing a header. Mitigation: key comes from the
+  authenticated context, never from a client header.
+- Negative tests: 4 added (missing key, invalid key, expired key, over limit).
+- Scan: clean. One pre-existing finding unchanged, tracked in PROJECT.md.
+
+## Not run / gaps
+- 10x load test: no load generator in this environment.
+- Firefox and Safari: only Chromium available.
+
+## Needs your decision
+- Raise the default from 60 to 120 req/min? This changes behavior for existing keys.
+
+## Rollback
+Revert the commit. The middleware is feature-flagged (`RATE_LIMIT_ENABLED`);
+disable the flag for an immediate rollback without a deploy.
+
+## PROJECT.md updated
+Commands verified 2026-12-05. Baseline unchanged.
+
+## Next step
+Merge, then watch the 429 rate and p99 for 10 minutes.
+</code></pre></div>
+
+<h2>Section by section</h2>
+
+<h3>Summary</h3>
+<p>One or two sentences. What changed, for whom, and why. No marketing.</p>
+
+<h3>Tier and assumptions</h3>
+<p>The tier, and every assumption that could invalidate the work. If the assumption is wrong, say what would need to change.</p>
+
+<h3>Changes</h3>
+<p>Files, behavior, and dependencies. Call out anything a reviewer would not expect: a new package, a migration, a config change, a deleted file.</p>
+
+<h3>Verification</h3>
+<p>A table of check, command, and result. Every command is copy-pasteable. Every result is the actual output or a count, not &ldquo;passed&rdquo;.</p>
+
+<h3>Behavioral evidence</h3>
+<p>The happy path, two edges, and one failure, with the observed result. For a UI, include the console and network state.</p>
+
+<h3>Live preview &amp; walkthrough</h3>
+<p>Link, credentials, steps, expected result, reset. Or <code>NONE: &lt;reason&gt;</code> plus the exact commands and what was verified instead.</p>
+
+<h3>Performance &amp; load</h3>
+<p>Numbers, load, dataset, and target. Or <code>N/A: &lt;specific reason&gt;</code>. Never a vibe.</p>
+
+<h3>Security notes</h3>
+<p>The threat you considered, the mitigation, the negative tests, and the scan results. Existing findings are noted as unchanged, not hidden.</p>
+
+<h3>Not run / gaps</h3>
+<p>Every check that did not run, with the reason. This section is mandatory even when it says &ldquo;none&rdquo;.</p>
+
+<h3>Needs your decision</h3>
+<p>Product tradeoffs, irreversible choices, new dependencies, security exceptions, and anything the agent should not decide alone.</p>
+
+<h3>Rollback</h3>
+<p>How to undo it. For Tier 3, include the feature flag or kill switch and the data implications.</p>
+
+<h3>PROJECT.md updated</h3>
+<p>What changed in the project facts: a new command, a new baseline, a decision. If nothing changed, say so.</p>
+
+<h3>Next step</h3>
+<p>One sentence. What should happen now, and what should be watched.</p>
+
+<h2>Good and bad lines</h2>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Bad</th><th>Why</th><th>Good</th></tr></thead>
+  <tbody>
+    <tr><td>&ldquo;Tests pass.&rdquo;</td><td>No command, no count, no scope.</td><td><code>pytest -q</code> &rarr; 42 passed, 6 new.</td></tr>
+    <tr><td>&ldquo;It works.&rdquo;</td><td>Unfalsifiable.</td><td><code>curl</code> 200; 121st request &rarr; 429, <code>Retry-After: 12</code>.</td></tr>
+    <tr><td>&ldquo;No security issues.&rdquo;</td><td>No scan, no test.</td><td><code>gitleaks</code> clean; 4 negative auth tests added.</td></tr>
+    <tr><td>&ldquo;Performance is fine.&rdquo;</td><td>No number, no load.</td><td>p99 44 ms at 120 rps, 10k keys; target 100 ms.</td></tr>
+    <tr><td>&ldquo;N/A.&rdquo;</td><td>Not a reason.</td><td><code>N/A: no hot path; this change only renders the settings page.</code></td></tr>
+    <tr><td>&ldquo;Preview: localhost.&rdquo;</td><td>No steps, no proof.</td><td>Link, demo login, 4 steps, expected result, reset command.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>The NOT RUN rule</h2>
+<p>
+  A check that did not run is not a failure. Hiding it is. Use one of these forms,
+  and use it every time:
+</p>
+<div class="code-block"><pre><code class="language-text">NOT RUN: 10x load test - no load generator in this environment.
+N/A: no database in this repository; the change is a pure template edit.
+BLOCKED: the security scanner needs a token I do not have; CI will run it.</code></pre></div>
+<p>
+  &ldquo;Blocked&rdquo; is honest. &ldquo;Probably fine&rdquo; is not. If a check is
+  required by the tier and cannot run, the task is not done; it is ready for a
+  human to unblock it.
+</p>
+
+<h2>Machine check</h2>
+<p>
+  This repository ships a small validator that checks the report contains the
+  required sections and the evidence format. It checks presence and format, not
+  truth; truth is the reviewer&rsquo;s job.
+</p>
+<div class="code-block"><pre><code class="language-bash">python3 scripts/verify-agent-report.py report.md
+# exit 0: required sections present
+# exit 1: missing section, unexplained gap, or leftover placeholder</code></pre></div>
+
+<h2>Independent review</h2>
+<p>
+  For Tier 3, or whenever the implementing agent cannot review its own work
+  credibly, use the fresh-context review prompt. It is written to find violations,
+  not to approve.
+</p>
+<p><a class="btn btn-ghost" href="https://github.com/Joey727/agents-md-standard/blob/main/REVIEW-PROMPT.md">Open REVIEW-PROMPT.md &rarr;</a></p>
+</div><nav class="pager" aria-label="Pagination"><a class="pager-prev" href="preview.html"><span>Previous</span>Live preview</a><a class="pager-next" href="security.html"><span>Next</span>Security</a></nav></main><aside class="toc-col"></aside></div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="index.html">
+          <img src="assets/img/logo.svg" alt="" width="26" height="26">
+          <span>AGENTS.md <b>Standard</b></span>
+        </a>
+        <p>A workflow and verification standard for AI coding agents.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <p class="footer-title">Method</p>
+          <a href="workflow.html">Workflow</a>
+          <a href="tiers.html">Tiers</a>
+          <a href="verification.html">Verification gate</a>
+          <a href="report.html">Report format</a>
+        </div>
+        <div>
+          <p class="footer-title">Reference</p>
+          <a href="security.html">Security</a>
+          <a href="standard.html">The standard</a>
+          <a href="examples.html">Examples</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+        <div>
+          <p class="footer-title">Project</p>
+          <a href="https://github.com/Joey727/agents-md-standard">GitHub</a>
+          <a href="changelog.html">Changelog</a>
+          <a href="contributing.html">Contributing</a>
+          <a href="https://github.com/Joey727/agents-md-standard/blob/main/LICENSE">License</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>v1.0.0</span>
+      <span>AGENTS.md sha256 <code>edb6f376d5ad&hellip;</code></span>
+      <span>Text CC BY 4.0 &middot; Code MIT</span>
+      <span>&copy; 2026 Joshua Sackey</span>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="search-dialog" aria-label="Search the documentation">
+    <div class="search-form">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="search-input" type="search" placeholder="Search the standard&hellip;" autocomplete="off" spellcheck="false" aria-label="Search query">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
+    <p class="search-hint">Search titles, sections, and page text. <kbd>&uarr;</kbd> <kbd>&darr;</kbd> to move, <kbd>Enter</kbd> to open.</p>
+  </dialog>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>
