@@ -417,7 +417,7 @@ kbd {
 .node-kind[data-kind="plan"] { background: #b08a3e; }
 .node-kind[data-kind="code"] { background: #4d7ad6; }
 .node-kind[data-kind="check"] { background: #3c9a6b; }
-.board-panel { padding: 18px; border-left: 1px solid var(--line); background: var(--bg); }
+.board-panel { padding: 18px; border-left: 1px solid var(--line); background: var(--bg); scroll-margin-top: calc(var(--header-h) + 12px); }
 .panel-label { margin: 0 0 10px; color: var(--faint); font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; }
 .board-panel h3 { margin: 0 0 6px; font-size: 0.95rem; }
 .board-panel p { margin: 0 0 14px; color: var(--muted); font-size: 11.5px; line-height: 1.5; }

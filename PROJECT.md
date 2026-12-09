@@ -66,4 +66,5 @@
   light and dark browser chrome; the social preview is regenerated to match.  [human]
 - 2026-12-09: Make the eight workflow frames real tabs instead of a static
   board, so the selected-frame styling is honest: click or use arrow keys to
-  inspect each phase, with Verify selected by default.  [agent]
+  inspect each phase, with Verify selected by default. Tapping a frame scrolls
+  the detail panel into view when it would otherwise be off-screen.  [agent]

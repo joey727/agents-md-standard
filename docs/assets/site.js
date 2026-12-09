@@ -94,8 +94,23 @@
       if (moveFocus) tab.focus();
     }
 
+    function panelIsVisible() {
+      var rect = boardPanel.getBoundingClientRect();
+      var viewport = window.innerHeight || document.documentElement.clientHeight;
+      return rect.top >= 0 && rect.bottom <= viewport;
+    }
+
     tabs.forEach(function (tab, index) {
-      tab.addEventListener("click", function () { showPhase(tab, false); });
+      tab.addEventListener("click", function () {
+        var changed = tab.getAttribute("aria-selected") !== "true";
+        showPhase(tab, false);
+        if (changed && !panelIsVisible()) {
+          boardPanel.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            block: "nearest"
+          });
+        }
+      });
       tab.addEventListener("keydown", function (event) {
         var next = null;
         if (event.key === "ArrowDown" || event.key === "ArrowRight") {
