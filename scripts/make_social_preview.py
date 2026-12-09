@@ -78,9 +78,13 @@ def main() -> int:
     image = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(image)
 
-    # Mark: a solid blue rounded square with a check.
-    draw.rounded_rectangle((72, 64, 120, 112), radius=11, fill=ACCENT)
-    draw.line([(84, 88), (92, 96), (109, 78)], fill=(255, 255, 255), width=4, joint="curve")
+    # Mark: a marked-up document, verified. Matches site/assets/img/logo.svg.
+    page = [(81.9, 67.6), (98.7, 67.6), (107.1, 76.0), (107.1, 108.4), (81.9, 108.4)]
+    fold = [(98.7, 67.6), (98.7, 76.0), (107.1, 76.0)]
+    tick = [(88.5, 88.8), (94.5, 94.8), (104.1, 83.4)]
+    draw.polygon(page, fill=ACCENT)
+    draw.line(fold, fill=(142, 167, 236), width=2, joint="curve")
+    draw.line(tick, fill=(255, 255, 255), width=4, joint="curve")
 
     wordmark = font(24, "Semibold")
     draw.text((134, 96), "AGENTS.md", font=wordmark, fill=TEXT, anchor="ls")

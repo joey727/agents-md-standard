@@ -60,3 +60,6 @@
   light-first editorial documentation system: off-white canvas, near-black
   text, one blue accent, thin rules, and HTML/CSS diagrams instead of
   decorative workflow SVGs. Keep the static build and all existing content.  [human]
+- 2026-12-09: Replace the generic checkmark-tile logo with a marked-up document
+  (folded page plus verification check), so the mark names both the `.md` file
+  and the verification gate. Update the favicon and social preview to match.  [human]
