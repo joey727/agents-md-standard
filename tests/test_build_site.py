@@ -54,6 +54,19 @@ class BuildSiteTests(unittest.TestCase):
         self.assertIn("https://joey727.github.io/agents-md-standard/", sitemap)
         self.assertIn("Sitemap: https://joey727.github.io/agents-md-standard/sitemap.xml", robots)
 
+    def test_workflow_board_is_interactive(self):
+        for name in ("index.html", "workflow.html"):
+            with self.subTest(page=name):
+                html = (self.dest / name).read_text(encoding="utf-8")
+                self.assertIn("data-workflow-board", html)
+                self.assertEqual(html.count('role="tab"'), 8, name)
+                self.assertEqual(html.count('role="tabpanel"'), 1, name)
+                self.assertEqual(html.count('aria-selected="true"'), 1, name)
+                self.assertIn('aria-selected="true" tabindex="0"', html)
+                self.assertIn('aria-labelledby="phase-6"', html)
+                self.assertEqual(html.count('id="phase-'), 8, name)
+                self.assertIn('id="phase-6"', html)
+
     def test_committed_docs_are_current(self):
         problems = build_site.compare_trees(self.dest, build_site.DOCS)
         self.assertEqual(problems, [], "\n".join(problems))

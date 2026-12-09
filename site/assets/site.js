@@ -58,6 +58,63 @@
     });
   }
 
+  /* ---------- Workflow board ---------- */
+  var board = document.querySelector("[data-workflow-board]");
+  if (board) {
+    var tabs = Array.prototype.slice.call(board.querySelectorAll('[role="tab"]'));
+    var boardPanel = board.querySelector('[role="tabpanel"]');
+    var panelTitle = boardPanel.querySelector(".panel-title");
+    var panelDesc = boardPanel.querySelector(".panel-desc");
+    var panelRows = Array.prototype.slice.call(boardPanel.querySelectorAll(".panel-rows > div"));
+    var panelPill = boardPanel.querySelector("[data-panel-pill]");
+
+    function showPhase(tab, moveFocus) {
+      var data = tab.dataset;
+      tabs.forEach(function (item) {
+        var active = item === tab;
+        item.setAttribute("aria-selected", active ? "true" : "false");
+        item.tabIndex = active ? 0 : -1;
+      });
+      boardPanel.setAttribute("aria-labelledby", tab.id);
+      panelTitle.textContent = data.num + " · " + data.title;
+      panelDesc.textContent = data.desc;
+
+      var values = [
+        [data.row1Label, data.row1Value],
+        [data.row2Label, data.row2Value],
+        [data.row3Label, data.row3Value]
+      ];
+      panelRows.forEach(function (row, index) {
+        row.querySelector(".panel-row-label").textContent = values[index][0];
+        row.querySelector(".panel-row-value").textContent = values[index][1];
+      });
+
+      panelPill.textContent = data.pill;
+      panelPill.className = "pill" + (data.pillKind ? " pill-" + data.pillKind : "");
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener("click", function () { showPhase(tab, false); });
+      tab.addEventListener("keydown", function (event) {
+        var next = null;
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+          next = tabs[(index + 1) % tabs.length];
+        } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+          next = tabs[(index - 1 + tabs.length) % tabs.length];
+        } else if (event.key === "Home") {
+          next = tabs[0];
+        } else if (event.key === "End") {
+          next = tabs[tabs.length - 1];
+        }
+        if (next) {
+          event.preventDefault();
+          showPhase(next, true);
+        }
+      });
+    });
+  }
+
   /* ---------- Copy buttons ---------- */
   function copyText(text, btn, label) {
     function done(ok) {

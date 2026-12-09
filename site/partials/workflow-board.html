@@ -1,4 +1,4 @@
-<div class="board" role="img" aria-label="A Figma-style workflow board with eight frames: clarify, explore, plan, test-first, implement, verify, review, and report. The verify frame is selected and shows the gate, evidence, and reported gaps.">
+<div class="board" data-workflow-board>
   <div class="board-bar">
     <span class="board-file">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M4 9h16M9 9v11"></path></svg>
@@ -8,58 +8,122 @@
     <span class="board-zoom">100%</span>
   </div>
   <div class="board-canvas">
-    <ol class="board-flow">
-      <li class="board-node">
-        <span class="node-num">01</span>
-        <span class="node-body"><b>Clarify</b><small>acceptance criteria</small></span>
-        <span class="node-kind" aria-hidden="true" data-kind="text"></span>
+    <ol class="board-flow" role="tablist" aria-label="Workflow phases">
+      <li role="presentation">
+        <button class="board-node" type="button" id="phase-1" role="tab" aria-controls="board-panel" aria-selected="false" tabindex="-1"
+          data-num="01" data-title="Clarify"
+          data-desc="Restate the task and define what done looks like before touching code."
+          data-row1-label="Produce" data-row1-value="2-5 acceptance criteria"
+          data-row2-label="Check" data-row2-value="observable behavior"
+          data-row3-label="Fails when" data-row3-value="the goal stays vague"
+          data-pill="Input">
+          <span class="node-num">01</span>
+          <span class="node-body"><b>Clarify</b><small>acceptance criteria</small></span>
+          <span class="node-kind" aria-hidden="true" data-kind="text"></span>
+        </button>
       </li>
-      <li class="board-node">
-        <span class="node-num">02</span>
-        <span class="node-body"><b>Explore</b><small>code, tests, PROJECT.md</small></span>
-        <span class="node-kind" aria-hidden="true" data-kind="text"></span>
+      <li role="presentation">
+        <button class="board-node" type="button" id="phase-2" role="tab" aria-controls="board-panel" aria-selected="false" tabindex="-1"
+          data-num="02" data-title="Explore"
+          data-desc="Read PROJECT.md, the code, the tests, and the conventions first."
+          data-row1-label="Produce" data-row1-value="files and boundaries"
+          data-row2-label="Check" data-row2-value="you can explain current behavior"
+          data-row3-label="Fails when" data-row3-value="a file is edited unread"
+          data-pill="Context">
+          <span class="node-num">02</span>
+          <span class="node-body"><b>Explore</b><small>code, tests, PROJECT.md</small></span>
+          <span class="node-kind" aria-hidden="true" data-kind="text"></span>
+        </button>
       </li>
-      <li class="board-node">
-        <span class="node-num">03</span>
-        <span class="node-body"><b>Plan</b><small>files, risks, tests</small></span>
-        <span class="node-kind" aria-hidden="true" data-kind="plan"></span>
+      <li role="presentation">
+        <button class="board-node" type="button" id="phase-3" role="tab" aria-controls="board-panel" aria-selected="false" tabindex="-1"
+          data-num="03" data-title="Plan"
+          data-desc="Write the files, the approach, the risks, the tests, and the rollback."
+          data-row1-label="Produce" data-row1-value="steps and test list"
+          data-row2-label="Check" data-row2-value="every risk has a mitigation"
+          data-row3-label="Fails when" data-row3-value="the plan repeats the request"
+          data-pill="Plan">
+          <span class="node-num">03</span>
+          <span class="node-body"><b>Plan</b><small>files, risks, tests</small></span>
+          <span class="node-kind" aria-hidden="true" data-kind="plan"></span>
+        </button>
       </li>
-      <li class="board-node">
-        <span class="node-num">04</span>
-        <span class="node-body"><b>Test-first</b><small>watch it fail</small></span>
-        <span class="node-kind" aria-hidden="true" data-kind="code"></span>
+      <li role="presentation">
+        <button class="board-node" type="button" id="phase-4" role="tab" aria-controls="board-panel" aria-selected="false" tabindex="-1"
+          data-num="04" data-title="Test-first"
+          data-desc="Write the test that should pass, then watch it fail for the right reason."
+          data-row1-label="Produce" data-row1-value="a failing test"
+          data-row2-label="Check" data-row2-value="it fails on current code"
+          data-row3-label="Fails when" data-row3-value="it passes before the change"
+          data-pill="Tests">
+          <span class="node-num">04</span>
+          <span class="node-body"><b>Test-first</b><small>watch it fail</small></span>
+          <span class="node-kind" aria-hidden="true" data-kind="code"></span>
+        </button>
       </li>
-      <li class="board-node">
-        <span class="node-num">05</span>
-        <span class="node-body"><b>Implement</b><small>smallest correct change</small></span>
-        <span class="node-kind" aria-hidden="true" data-kind="code"></span>
+      <li role="presentation">
+        <button class="board-node" type="button" id="phase-5" role="tab" aria-controls="board-panel" aria-selected="false" tabindex="-1"
+          data-num="05" data-title="Implement"
+          data-desc="Make the smallest correct change, in reviewable increments."
+          data-row1-label="Produce" data-row1-value="a focused diff"
+          data-row2-label="Check" data-row2-value="only what the plan called for"
+          data-row3-label="Fails when" data-row3-value="scope grows silently"
+          data-pill="Change">
+          <span class="node-num">05</span>
+          <span class="node-body"><b>Implement</b><small>smallest correct change</small></span>
+          <span class="node-kind" aria-hidden="true" data-kind="code"></span>
+        </button>
       </li>
-      <li class="board-node selected">
-        <span class="node-num">06</span>
-        <span class="node-body"><b>Verify</b><small>gate + real run</small></span>
-        <span class="node-kind" aria-hidden="true" data-kind="check"></span>
+      <li role="presentation">
+        <button class="board-node" type="button" id="phase-6" role="tab" aria-controls="board-panel" aria-selected="true" tabindex="0"
+          data-num="06" data-title="Verify"
+          data-desc="Run the gate, then drive the change the way a user will."
+          data-row1-label="Gate" data-row1-value="8 checks"
+          data-row2-label="Evidence" data-row2-value="commands + transcript"
+          data-row3-label="Gaps" data-row3-value="reported, not hidden"
+          data-pill="Gate" data-pill-kind="ok">
+          <span class="node-num">06</span>
+          <span class="node-body"><b>Verify</b><small>gate + real run</small></span>
+          <span class="node-kind" aria-hidden="true" data-kind="check"></span>
+        </button>
       </li>
-      <li class="board-node">
-        <span class="node-num">07</span>
-        <span class="node-body"><b>Review</b><small>read your own diff</small></span>
-        <span class="node-kind" aria-hidden="true" data-kind="check"></span>
+      <li role="presentation">
+        <button class="board-node" type="button" id="phase-7" role="tab" aria-controls="board-panel" aria-selected="false" tabindex="-1"
+          data-num="07" data-title="Review"
+          data-desc="Read your own diff as a skeptical reviewer."
+          data-row1-label="Produce" data-row1-value="findings and fixes"
+          data-row2-label="Check" data-row2-value="every changed line read"
+          data-row3-label="Fails when" data-row3-value="no specifics are named"
+          data-pill="Diff">
+          <span class="node-num">07</span>
+          <span class="node-body"><b>Review</b><small>read your own diff</small></span>
+          <span class="node-kind" aria-hidden="true" data-kind="check"></span>
+        </button>
       </li>
-      <li class="board-node">
-        <span class="node-num">08</span>
-        <span class="node-body"><b>Report</b><small>name every gap</small></span>
-        <span class="node-kind" aria-hidden="true" data-kind="text"></span>
+      <li role="presentation">
+        <button class="board-node" type="button" id="phase-8" role="tab" aria-controls="board-panel" aria-selected="false" tabindex="-1"
+          data-num="08" data-title="Report"
+          data-desc="Name what passed, what was skipped, and what needs a decision."
+          data-row1-label="Produce" data-row1-value="commands and numbers"
+          data-row2-label="Check" data-row2-value="every claim maps to evidence"
+          data-row3-label="Fails when" data-row3-value="a gap goes unnamed"
+          data-pill="Report">
+          <span class="node-num">08</span>
+          <span class="node-body"><b>Report</b><small>name every gap</small></span>
+          <span class="node-kind" aria-hidden="true" data-kind="text"></span>
+        </button>
       </li>
     </ol>
-    <aside class="board-panel">
+    <aside class="board-panel" id="board-panel" role="tabpanel" aria-labelledby="phase-6" tabindex="0">
       <p class="panel-label">Selected frame</p>
-      <h3>06 · Verify</h3>
-      <p>Run the gate, then drive the change the way a user will.</p>
+      <h3 class="panel-title">06 · Verify</h3>
+      <p class="panel-desc">Run the gate, then drive the change the way a user will.</p>
       <div class="panel-rows">
-        <div><span>Gate</span><span>8 checks</span></div>
-        <div><span>Evidence</span><span>commands + transcript</span></div>
-        <div><span>Gaps</span><span>reported, not hidden</span></div>
+        <div><span class="panel-row-label">Gate</span><span class="panel-row-value">8 checks</span></div>
+        <div><span class="panel-row-label">Evidence</span><span class="panel-row-value">commands + transcript</span></div>
+        <div><span class="panel-row-label">Gaps</span><span class="panel-row-value">reported, not hidden</span></div>
       </div>
-      <span class="pill pill-ok">Gate</span>
+      <span class="pill pill-ok" data-panel-pill>Gate</span>
     </aside>
   </div>
 </div>

@@ -64,3 +64,6 @@
   reads as a heading beside the wordmark ("# AGENTS.md Standard"): ink, no tile,
   no blue. The favicon sets the same hash on a paper chip so it stays legible in
   light and dark browser chrome; the social preview is regenerated to match.  [human]
+- 2026-12-09: Make the eight workflow frames real tabs instead of a static
+  board, so the selected-frame styling is honest: click or use arrow keys to
+  inspect each phase, with Verify selected by default.  [agent]
