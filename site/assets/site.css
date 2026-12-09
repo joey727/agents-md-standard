@@ -179,6 +179,7 @@ kbd {
 }
 .brand:hover { color: var(--text); }
 .brand img { display: block; width: 24px; height: 24px; }
+[data-theme="dark"] .brand img { filter: invert(1); }
 .brand b { font-weight: 400; color: var(--faint); }
 
 .top-nav { display: flex; align-items: center; gap: 2px; }

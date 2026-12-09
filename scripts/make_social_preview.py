@@ -78,13 +78,15 @@ def main() -> int:
     image = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(image)
 
-    # Mark: a marked-up document, verified. Matches site/assets/img/logo.svg.
-    page = [(81.9, 67.6), (98.7, 67.6), (107.1, 76.0), (107.1, 108.4), (81.9, 108.4)]
-    fold = [(98.7, 67.6), (98.7, 76.0), (107.1, 76.0)]
-    tick = [(88.5, 88.8), (94.5, 94.8), (104.1, 83.4)]
-    draw.polygon(page, fill=ACCENT)
-    draw.line(fold, fill=(142, 167, 236), width=2, joint="curve")
-    draw.line(tick, fill=(255, 255, 255), width=4, joint="curve")
+    # Mark: the markdown heading marker, in ink. Matches site/assets/img/logo.svg.
+    strokes = [
+        [(91.1, 70.8), (88.1, 105.2)],
+        [(104.0, 70.8), (101.0, 105.2)],
+        [(79.4, 83.2), (112.6, 83.2)],
+        [(78.2, 92.8), (111.4, 92.8)],
+    ]
+    for start, end in strokes:
+        draw.line([start, end], fill=TEXT, width=5)
 
     wordmark = font(24, "Semibold")
     draw.text((134, 96), "AGENTS.md", font=wordmark, fill=TEXT, anchor="ls")
