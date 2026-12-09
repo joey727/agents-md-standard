@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -99,6 +100,15 @@ class UnitTests(unittest.TestCase):
         self.assertIn('href="#a"', toc)
         self.assertIn('href="#b"', toc)
         self.assertNotIn('href="#c"', toc)
+
+    def test_toc_column_is_scrollable(self):
+        css = (ROOT / "site" / "assets" / "site.css").read_text(encoding="utf-8")
+        rule = re.search(r"\.toc-col\s*\{([^}]*)\}", css)
+        self.assertIsNotNone(rule)
+        body = rule.group(1)
+        self.assertIn("max-height:", body)
+        self.assertIn("overflow-y: auto", body)
+        self.assertIn("overscroll-behavior: contain", body)
 
     def test_heading_label_strips_anchor(self):
         self.assertEqual(

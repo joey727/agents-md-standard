@@ -568,7 +568,18 @@ kbd {
 .page-head h1 { margin-bottom: 12px; font-size: clamp(2rem, 3.6vw, 2.9rem); }
 .page-head .lede { margin: 0; max-width: 62ch; font-size: 1.05rem; }
 
-.toc-col { position: sticky; top: calc(var(--header-h) + 28px); align-self: start; font-size: 12px; }
+.toc-col {
+  position: sticky; top: calc(var(--header-h) + 28px); align-self: start;
+  max-height: calc(100vh - var(--header-h) - 56px);
+  max-height: calc(100dvh - var(--header-h) - 56px);
+  overflow-y: auto; overscroll-behavior: contain;
+  padding-right: 4px;
+  scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+  font-size: 12px;
+}
+.toc-col::-webkit-scrollbar { width: 6px; }
+.toc-col::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
+.toc-col::-webkit-scrollbar-track { background: transparent; }
 .toc { border-left: 1px solid var(--line); padding-left: 14px; }
 .toc-title { margin: 0 0 7px; color: var(--faint); font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.09em; }
 .toc ul { list-style: none; margin: 0; padding: 0; }

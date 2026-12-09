@@ -68,3 +68,6 @@
   board, so the selected-frame styling is honest: click or use arrow keys to
   inspect each phase, with Verify selected by default. Tapping a frame scrolls
   the detail panel into view when it would otherwise be off-screen.  [agent]
+- 2026-12-09: Give the desktop "On this page" column its own scroll area
+  (bounded by the viewport) so long documents expose every entry instead of
+  clipping the lower sections.  [agent]
