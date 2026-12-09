@@ -70,4 +70,5 @@
   the detail panel into view when it would otherwise be off-screen.  [agent]
 - 2026-12-09: Give the desktop "On this page" column its own scroll area
   (bounded by the viewport) so long documents expose every entry instead of
-  clipping the lower sections.  [agent]
+  clipping the lower sections. The column follows the active section while the
+  reader scrolls, keeping the current entry in view.  [agent]

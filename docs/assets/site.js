@@ -182,24 +182,67 @@
 
   /* ---------- Table of contents ---------- */
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
-  if (tocLinks.length && "IntersectionObserver" in window) {
-    var byHeading = new Map();
+  if (tocLinks.length) {
+    var tocCol = document.querySelector(".toc-col");
+    var tocEntries = [];
+
     tocLinks.forEach(function (link) {
       var id = decodeURIComponent(link.getAttribute("href").slice(1));
       var heading = document.getElementById(id);
-      if (heading) byHeading.set(heading, link);
+      if (heading) tocEntries.push({ heading: heading, link: link });
     });
-    if (byHeading.size) {
-      var tocObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          tocLinks.forEach(function (link) { link.classList.remove("active"); });
-          var link = byHeading.get(entry.target);
-          if (link) link.classList.add("active");
-        });
-      }, { rootMargin: "-80px 0px -70% 0px", threshold: 0 });
-      byHeading.forEach(function (_link, heading) { tocObserver.observe(heading); });
+
+    function revealTocLink(link) {
+      if (!tocCol || tocCol.scrollHeight <= tocCol.clientHeight) return;
+      var column = tocCol.getBoundingClientRect();
+      var item = link.getBoundingClientRect();
+      var margin = 8;
+      var delta = 0;
+      if (item.top < column.top + margin) {
+        delta = item.top - (column.top + margin);
+      } else if (item.bottom > column.bottom - margin) {
+        delta = item.bottom - (column.bottom - margin);
+      }
+      if (!delta) return;
+      tocCol.scrollTo({
+        top: tocCol.scrollTop + delta,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
     }
+
+    var activeTocLink = null;
+    var headerHeight = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 60;
+    var readingLine = headerHeight + 60;
+
+    function updateToc() {
+      if (!tocEntries.length || !tocCol || !tocCol.offsetParent) return;
+      var current = tocEntries[0];
+      for (var i = 1; i < tocEntries.length; i++) {
+        if (tocEntries[i].heading.getBoundingClientRect().top <= readingLine) {
+          current = tocEntries[i];
+        } else {
+          break;
+        }
+      }
+      if (current.link === activeTocLink) return;
+      activeTocLink = current.link;
+      tocEntries.forEach(function (entry) { entry.link.classList.remove("active"); });
+      current.link.classList.add("active");
+      revealTocLink(current.link);
+    }
+
+    var tocFrame = 0;
+    function queueTocUpdate() {
+      if (tocFrame) return;
+      tocFrame = window.requestAnimationFrame(function () {
+        tocFrame = 0;
+        updateToc();
+      });
+    }
+
+    window.addEventListener("scroll", queueTocUpdate, { passive: true });
+    window.addEventListener("resize", queueTocUpdate);
+    updateToc();
   }
 
   /* ---------- Search ---------- */
